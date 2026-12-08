@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GestorAi - Consórcios</title>
+  <style>
+    :root {
+      --primary: #b91c1c;
+      --primary-dark: #991b1b;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --success: #047857;
+      --success-bg: #ecfdf5;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 85px; }
+    
+    header {
+      background: var(--primary);
+      color: white;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    header h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.5px; }
+    .user-box select {
+      background: rgba(255,255,255,0.15);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.4);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      outline: none;
+    }
+    .user-box select option { color: var(--text); }
+
+    main { max-width: 800px; margin: 16px auto; padding: 0 14px; }
+    .screen { display: none; }
+    .screen.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+    h2 { font-size: 1.15rem; margin-bottom: 6px; color: var(--primary); }
+    p.sub { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
+
+    /* Formulários */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; color: var(--text); }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
+    input[readonly] { background: #f3f4f6; color: #374151; font-weight: 600; cursor: not-allowed; }
+
+    .btn {
+      width: 100%;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      width: auto;
+      display: inline-block;
+      margin-top: 8px;
+    }
+    .btn-green { background: var(--success); }
+    .btn-green:hover { background: #065f46; }
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    /* Resultados e Listas */
+    .item-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 12px;
+      background: #fafafa;
+    }
+    .item-box.match-top { border-color: var(--success); background: var(--success-bg); }
+    .item-box.boleto-pendente { border-left: 4px solid var(--warn); background: var(--warn-bg); }
+    .item-box.boleto-pago { border-left: 4px solid var(--success); background: var(--success-bg); }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--primary);
+      color: white;
+      margin-bottom: 6px;
+      margin-right: 4px;
+    }
+    .badge.green { background: var(--success); }
+    .badge.warn { background: var(--warn); }
+    .badge.dark { background: #374151; }
+    .item-title { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+    .item-meta { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+
+    .resumo-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .resumo-stat {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 6px;
+    }
+    .resumo-stat strong { display: block; font-size: 1.1rem; color: var(--primary); }
+    .resumo-stat span { font-size: 0.75rem; color: var(--muted); }
+
+    /* Barra de Navegação */
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px;
+      z-index: 20;
+    }
+    nav button {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 2px;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+    nav button span.icon { font-size: 1.3rem; }
+    nav button.active { color: var(--primary); background: #fef2f2; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>GestorAi</h1>
+    <div class="user-box">
+      <select id="currentUser" onchange="trocarUsuario()">
+        <option value="Eduardo">Consultor: Eduardo</option>
+        <option value="Consultor2">Consultor: Equipe 02</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <!-- TELA 1: NOVO ESTUDO -->
+    <section id="tela-estudo" class="screen active">
+      <div class="card">
+        <h2>Novo Estudo para Cliente</h2>
+        <p class="sub">Cruza o objetivo do cliente com os grupos reais cadastrados na aba <strong>Grupos</strong>.</p>
+        
+        <div class="form-grid">
+          <div>
+            <label>Nome do Cliente</label>
+            <input type="text" id="estudoNome" placeholder="Ex: João Silva">
+          </div>
+          <div>
+            <label>Segmento / Objetivo</label>
+            <select id="estudoSegmento">
+              <option value="Imóvel">Imóvel (Casa, Terreno, Construção)</option>
+              <option value="Veículo">Veículo (Carro, Moto, Pesados)</option>
+              <option value="Serviços">Serviços / Investimento</option>
+            </select>
+          </div>
+          <div>
+            <label>Crédito Desejado (R$)</label>
+            <input type="text" id="estudoCredito" placeholder="Ex: 300.000,00" oninput="mascaraMoeda(this)">
+          </div>
+          <div>
+            <label>Parcela Máxima que Cabe no Bolso (R$)</label>
+            <input type="text" id="estudoParcela" placeholder="Ex: 1.600,00" oninput="mascaraMoeda(this)">
+          </div>
+        </div>
+
+        <button class="btn" onclick="gerarEstudo()">🔍 Buscar Melhor Grupo</button>
+      </div>
+
+      <div id="resultadoEstudoArea"></div>
+    </section>
+
+    <!-- TELA 2: MEUS CLIENTES (CARTEIRA PRIVADA) -->
+    <section id="tela-clientes" class="screen">
+      <div class="card">
+        <h2>Carteira Privada: <span id="nomeConsultorBadge">Eduardo</span></h2>
+        <p class="sub">Apenas você visualiza e gerencia os clientes cadastrados no seu usuário.</p>
+
+        <div class="resumo-bar">
+          <div class="resumo-stat">
+            <strong id="statTotalClientes">0</strong>
+            <span>Clientes Ativos</span>
+          </div>
+          <div class="resumo-stat">
+            <strong id="statBoletosPagos" style="color: var(--success);">0</strong>
+            <span>Boletos Pagos</span>
+          </div>
+          <div class="resumo-stat">
+            <strong id="statBoletosPendentes" style="color: var(--warn);">0</strong>
+            <span>A Vencer / Pendentes</span>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div>
+            <label>Nome do Cliente</label>
+            <input type="text" id="cliNome" placeholder="Ex: Maria Souza">
+          </div>
+          <div>
+            <label>WhatsApp / Telefone</label>
+            <input type="text" id="cliTelefone" placeholder="Ex: (17) 99999-0000">
+          </div>
+          <div>
+            <label>Grupo</label>
+            <input type="text" id="cliGrupo" list="listaGruposDatalist" placeholder="Ex: Grupo 3010">
+            <datalist id="listaGruposDatalist"></datalist>
+          </div>
+          <div>
+            <label>Cota</label>
+            <input type="text" id="cliCota" placeholder="Ex: 145">
+          </div>
+          <div>
+            <label>Valor da Cota / Crédito (R$)</label>
+            <input type="text" id="cliValorCota" placeholder="0,00" oninput="mascaraMoeda(this)">
+          </div>
+          <div>
+            <label>Modalidade da Parcela</label>
+            <select id="cliTipoParcela">
+              <option value="Parcela Reduzida">Parcela Reduzida (Meia)</option>
+              <option value="Parcela Integral">Parcela Integral (Cheia)</option>
+            </select>
+          </div>
+          <div>
+            <label>Quantidade de Parcelas (Prazo)</label>
+            <input type="number" id="cliQtdParcelas" min="1" max="300" placeholder="Ex: 240" oninput="calcularDataFinal()">
+          </div>
+          <div>
+            <label>Status do Boleto Atual</label>
+            <select id="cliStatusBoleto">
+              <option value="Pendente">Pendente / A Vencer</option>
+              <option value="Pago">Pago no Mês</option>
+            </select>
+          </div>
+          <div>
+            <label>Data da 1ª Parcela</label>
+            <input type="date" id="cliDataPrimeira" onchange="calcularDataFinal()">
+          </div>
+          <div>
+            <label>Data da Última Parcela (Automática)</label>
+            <input type="date" id="cliDataUltima" readonly>
+          </div>
+        </div>
+
+        <button class="btn" onclick="salvarCliente()">➕ Cadastrar na Minha Carteira</button>
+      </div>
+
+      <div class="card">
+        <h2>Meus Clientes & Controle de Boletos</h2>
+        <div id="listaClientes"></div>
+      </div>
+    </section>
+
+    <!-- TELA 3: SORTEIOS -->
+    <section id="tela-sorteios" class="screen">
+      <div class="card">
+        <h2>Sorteios & Lances (Loteria Federal)</h2>
+        <p class="sub">Confira os números sorteados e acompanhe o momento ideal de lance.</p>
+        <p><em>Vamos ativar o painel da Loteria Federal no próximo passo.</em></p>
+      </div>
+    </section>
+
+    <!-- TELA 4: GRUPOS (BASE COMPARTILHADA) -->
+    <section id="tela-grupos" class="screen">
+      <div class="card">
+        <h2>Cadastrar Grupo na Base da Equipe</h2>
+        <p class="sub">Cadastre aqui os grupos reais vigentes da Ademicon para alimentar os estudos.</p>
+        
+        <div class="form-grid">
+          <div>
+            <label>Código do Grupo</label>
+            <input type="text" id="grpCodigo" placeholder="Ex: Grupo 2045">
+          </div>
+          <div>
+            <label>Segmento</label>
+            <select id="grpSegmento">
+              <option value="Imóvel">Imóvel</option>
+              <option value="Veículo">Veículo</option>
+              <option value="Serviços">Serviços</option>
+            </select>
+          </div>
+          <div>
+            <label>Crédito Mínimo (R$)</label>
+            <input type="text" id="grpMin" placeholder="Ex: 150.000,00" oninput="mascaraMoeda(this)">
+          </div>
+          <div>
+            <label>Crédito Máximo (R$)</label>
+            <input type="text" id="grpMax" placeholder="Ex: 500.000,00" oninput="mascaraMoeda(this)">
+          </div>
+          <div>
+            <label>Prazo Total (meses)</label>
+            <input type="number" id="grpPrazo" placeholder="Ex: 240">
+          </div>
+          <div>
+            <label>Média de Lance / Regra</label>
+            <input type="text" id="grpLance" placeholder="Ex: Lance fixo 40% ou livre ~48%">
+          </div>
+        </div>
+        <div style="margin-bottom: 12px;">
+          <label>Observações / Texto Colado da Tabela</label>
+          <textarea id="grpObs" rows="2" placeholder="Cole detalhes extras, taxa adm, meia parcela..."></textarea>
+        </div>
+
+        <button class="btn" onclick="salvarGrupo()">💾 Salvar Grupo na Base</button>
+      </div>
+
+      <div class="card">
+        <h2>Grupos Cadastrados (<span id="totalGrupos">0</span>)</h2>
+        <div id="listaGrupos"></div>
+      </div>
+    </section>
+
+    <!-- TELA 5: COPILOTO IA -->
+    <section id="tela-copiloto" class="screen">
+      <div class="card">
+        <h2>Copiloto IA (WhatsApp & Ads)</h2>
+        <p class="sub">Gere respostas seguras para clientes e anúncios de alta conversão.</p>
+        <p><em>Vamos ativar o gerador de mensagens e anúncios logo em seguida.</em></p>
+      </div>
+    </section>
+  </main>
+
+  <nav>
+    <button id="nav-estudo" class="active" onclick="abrirTela('tela-estudo', this)">
+      <span class="icon">🎯</span>
+      <span>Estudo</span>
+    </button>
+    <button id="nav-clientes" onclick="abrirTela('tela-clientes', this)">
+      <span class="icon">👥</span>
+      <span>Clientes</span>
+    </button>
+    <button id="nav-sorteios" onclick="abrirTela('tela-sorteios', this)">
+      <span class="icon">🎲</span>
+      <span>Sorteios</span>
+    </button>
+    <button id="nav-grupos" onclick="abrirTela('tela-grupos', this)">
+      <span class="icon">📂</span>
+      <span>Grupos</span>
+    </button>
+    <button id="nav-copiloto" onclick="abrirTela('tela-copiloto', this)">
+      <span class="icon">✨</span>
+      <span>Copiloto</span>
+    </button>
+  </nav>
+
+  <script>
+    // --- FORMATAÇÃO DE MOEDA (PONTOS E VÍRGULAS) ---
+    function mascaraMoeda(campo) {
+      let valor = campo.value.replace(/\D/g, '');
+      if (!valor) {
+        campo.value = '';
+        return;
+      }
+      valor = (Number(valor) / 100).toLocaleString('pt-BR', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+      campo.value = valor;
+    }
+
+    function lerMoeda(texto) {
+      if (!texto) return 0;
+      return Number(texto.replace(/\./g, '').replace(',', '.')) || 0;
+    }
+
+    function formatarMoeda(numero) {
+      return Number(numero || 0).toLocaleString('pt-BR', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function formatarDataBR(isoDate) {
+      if (!isoDate) return '-';
+      const [ano, mes, dia] = isoDate.split('-');
+      return `${dia}/${mes}/${ano}`;
+    }
+
+    // --- CÁLCULO AUTOMÁTICO DA ÚLTIMA PARCELA ---
+    function calcularDataFinal() {
+      const dataInicialStr = document.getElementById('cliDataPrimeira').value;
+      const qtdParcelas = parseInt(document.getElementById('cliQtdParcelas').value, 10);
+      const campoUltima = document.getElementById('cliDataUltima');
+
+      if (!dataInicialStr || !qtdParcelas || qtdParcelas < 1) {
+        campoUltima.value = '';
+        return;
+      }
+
+      const [ano, mes, dia] = dataInicialStr.split('-').map(Number);
+      // Soma (qtdParcelas - 1) meses à data da 1ª parcela
+      const dataFinal = new Date(ano, (mes - 1) + (qtdParcelas - 1), dia);
+      
+      // Ajuste caso o mês final não tenha o dia (ex: dia 31 em fevereiro)
+      const mesEsperado = ((mes - 1) + (qtdParcelas - 1)) % 12;
+      if (dataFinal.getMonth() !== mesEsperado) {
+        dataFinal.setDate(0); // Último dia do mês anterior
+      }
+
+      const yyyy = dataFinal.getFullYear();
+      const mm = String(dataFinal.getMonth() + 1).padStart(2, '0');
+      const dd = String(dataFinal.getDate()).padStart(2, '0');
+      campoUltima.value = `${yyyy}-${mm}-${dd}`;
+    }
+
+    // --- BASE COMPARTILHADA DE GRUPOS ---
+    const gruposPadrao = [
+      {
+        id: 1,
+        codigo: "Grupo 3010 (Exemplo)",
+        segmento: "Imóvel",
+        min: 150000,
+        max: 450000,
+        prazo: 240,
+        lance: "Lance Fixo 40% (2 contemplações/mês) | Livre média 46%",
+        obs: "Grupo fictício de exemplo. Cadastre os grupos reais da Ademicon acima."
+      },
+      {
+        id: 2,
+        codigo: "Grupo 4120 (Exemplo)",
+        segmento: "Veículo",
+        min: 60000,
+        max: 180000,
+        prazo: 100,
+        lance: "Lance Fixo 30% | Livre média 42%",
+        obs: "Grupo fictício de exemplo. Cadastre os grupos reais da Ademicon acima."
+      }
+    ];
+
+    function carregarGrupos() {
+      const salvos = localStorage.getItem('gestorai_grupos');
+      if (!salvos) {
+        localStorage.setItem('gestorai_grupos', JSON.stringify(gruposPadrao));
+        return gruposPadrao;
+      }
+      return JSON.parse(salvos);
+    }
+
+    function renderizarGrupos() {
+      const grupos = carregarGrupos();
+      document.getElementById('totalGrupos').innerText = grupos.length;
+      
+      // Atualiza sugestões de grupos no formulário de clientes
+      const datalist = document.getElementById('listaGruposDatalist');
+      datalist.innerHTML = grupos.map(g => `<option value="${g.codigo}">`).join('');
+
+      const container = document.getElementById('listaGrupos');
+      container.innerHTML = grupos.map(g => `
+        <div class="item-box">
+          <span class="badge">${g.segmento}</span>
+          <div class="item-title">${g.codigo} — R$ ${formatarMoeda(g.min)} a R$ ${formatarMoeda(g.max)}</div>
+          <div class="item-meta">
+            <strong>Prazo:</strong> ${g.prazo} meses | <strong>Lances:</strong> ${g.lance}<br>
+            ${g.obs ? `<em>${g.obs}</em>` : ''}
+          </div>
+          <button class="btn btn-sm btn-outline" style="color:#6b7280; border-color:#d1d5db;" onclick="removerGrupo(${g.id})">
+            Excluir Grupo
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function salvarGrupo() {
+      const codigo = document.getElementById('grpCodigo').value.trim();
+      const segmento = document.getElementById('grpSegmento').value;
+      const min = lerMoeda(document.getElementById('grpMin').value);
+      const max = lerMoeda(document.getElementById('grpMax').value);
+      const prazo = Number(document.getElementById('grpPrazo').value);
+      const lance = document.getElementById('grpLance').value.trim();
+      const obs = document.getElementById('grpObs').value.trim();
+
+      if (!codigo || !min || !max || !prazo) {
+        alert('Preencha Código, Crédito Mínimo, Crédito Máximo e Prazo.');
+        return;
+      }
+
+      const grupos = carregarGrupos();
+      grupos.unshift({ id: Date.now(), codigo, segmento, min, max, prazo, lance, obs });
+      localStorage.setItem('gestorai_grupos', JSON.stringify(grupos));
+
+      document.getElementById('grpCodigo').value = '';
+      document.getElementById('grpMin').value = '';
+      document.getElementById('grpMax').value = '';
+      document.getElementById('grpPrazo').value = '';
+      document.getElementById('grpLance').value = '';
+      document.getElementById('grpObs').value = '';
+
+      renderizarGrupos();
+      alert('Grupo salvo com sucesso na base da equipe!');
+    }
+
+    function removerGrupo(idGrupo) {
+      if (!confirm('Remover este grupo da base?')) return;
+      const grupos = carregarGrupos().filter(g => g.id !== idGrupo);
+      localStorage.setItem('gestorai_grupos', JSON.stringify(grupos));
+      renderizarGrupos();
+    }
+
+    // --- ESTUDO DE VIABILIDADE ---
+    function gerarEstudo() {
+      const nome = document.getElementById('estudoNome').value.trim() || 'Cliente';
+      const segmento = document.getElementById('estudoSegmento').value;
+      const credito = lerMoeda(document.getElementById('estudoCredito').value);
+      const parcelaMax = lerMoeda(document.getElementById('estudoParcela').value);
+
+      if (!credito || !parcelaMax) {
+        alert('Informe o Crédito Desejado e a Parcela Máxima.');
+        return;
+      }
+
+      const grupos = carregarGrupos();
+      const compativeis = grupos.filter(g => g.segmento === segmento && credito >= g.min && credito <= g.max);
+
+      const area = document.getElementById('resultadoEstudoArea');
+      if (compativeis.length === 0) {
+        area.innerHTML = `
+          <div class="card">
+            <h2>Nenhum grupo exato encontrado</h2>
+            <p class="sub">Não há grupo de <strong>${segmento}</strong> cadastrado na faixa de <strong>R$ ${formatarMoeda(credito)}</strong>. Cadastre um novo grupo na aba <strong>Grupos</strong>.</p>
+          </div>
+        `;
+        return;
+      }
+
+      area.innerHTML = `
+        <div class="card">
+          <h2>Estudo de Viabilidade: ${nome}</h2>
+          <p class="sub">Crédito: <strong>R$ ${formatarMoeda(credito)}</strong> | Parcela alvo: até <strong>R$ ${formatarMoeda(parcelaMax)}/mês</strong></p>
+          ${compativeis.map(g => {
+            const parcelaCheiaEst = (credito * 1.22) / g.prazo;
+            const meiaParcelaEst = parcelaCheiaEst * 0.55;
+            const cabeNoBolso = meiaParcelaEst <= parcelaMax;
+            return `
+              <div class="item-box ${cabeNoBolso ? 'match-top' : ''}">
+                <span class="badge ${cabeNoBolso ? 'green' : ''}">${cabeNoBolso ? '✔ DENTRO DO ORÇAMENTO' : '⚠ AJUSTAR PRAZO/CRÉDITO'}</span>
+                <div class="item-title">${g.codigo} (${g.prazo} meses)</div>
+                <div class="item-meta">
+                  <strong>Parcela Reduzida Estimada:</strong> ~R$ ${formatarMoeda(meiaParcelaEst)}/mês<br>
+                  <strong>Parcela Integral Estimada:</strong> ~R$ ${formatarMoeda(parcelaCheiaEst)}/mês<br>
+                  <strong>Estratégia de Contemplação:</strong> ${g.lance}<br>
+                  <em>${g.obs}</em>
+                </div>
+                <button class="btn btn-sm btn-green" onclick="enviarEstudoParaCarteira('${nome.replace(/'/g, "\\'")}', '${g.codigo.replace(/'/g, "\\'")}', ${credito}, ${g.prazo})">
+                  ➕ Salvar na Minha Carteira
+                </button>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function enviarEstudoParaCarteira(nome, grupoCodigo, credito, prazo) {
+      document.getElementById('cliNome').value = nome;
+      document.getElementById('cliGrupo').value = grupoCodigo;
+      document.getElementById('cliCota').value = '';
+      document.getElementById('cliValorCota').value = formatarMoeda(credito);
+      document.getElementById('cliQtdParcelas').value = prazo;
+      calcularDataFinal();
+      abrirTela('tela-clientes', document.getElementById('nav-clientes'));
+      document.getElementById('cliCota').focus();
+    }
+
+    // --- CARTEIRA PRIVADA DE CLIENTES ---
+    function carregarClientesDoConsultor() {
+      const consultor = document.getElementById('currentUser').value;
+      const todos = JSON.parse(localStorage.getItem('gestorai_clientes') || '[]');
+      return todos.filter(c => c.consultor === consultor);
+    }
+
+    function salvarCliente() {
+      const consultor = document.getElementById('currentUser').value;
+      const nome = document.getElementById('cliNome').value.trim();
+      const telefone = document.getElementById('cliTelefone').value.trim();
+      const grupo = document.getElementById('cliGrupo').value.trim();
+      const cota = document.getElementById('cliCota').value.trim();
+      const valorCota = lerMoeda(document.getElementById('cliValorCota').value);
+      const tipoParcela = document.getElementById('cliTipoParcela').value;
+      const qtdParcelas = Number(document.getElementById('cliQtdParcelas').value);
+      const dataPrimeira = document.getElementById('cliDataPrimeira').value;
+      const dataUltima = document.getElementById('cliDataUltima').value;
+      const statusBoleto = document.getElementById('cliStatusBoleto').value;
+
+      if (!nome || !grupo || !cota) {
+        alert('Preencha pelo menos Nome do Cliente, Grupo e Cota.');
+        return;
+      }
+
+      const todos = JSON.parse(localStorage.getItem('gestorai_clientes') || '[]');
+      todos.unshift({
+        id: Date.now(),
+        consultor,
+        nome,
+        telefone,
+        grupo,
+        cota,
+        valorCota,
+        tipoParcela,
+        qtdParcelas,
+        dataPrimeira,
+        dataUltima,
+        statusBoleto
+      });
+      localStorage.setItem('gestorai_clientes', JSON.stringify(todos));
+
+      document.getElementById('cliNome').value = '';
+      document.getElementById('cliTelefone').value = '';
+      document.getElementById('cliGrupo').value = '';
+      document.getElementById('cliCota').value = '';
+      document.getElementById('cliValorCota').value = '';
+      document.getElementById('cliQtdParcelas').value = '';
+      document.getElementById('cliDataPrimeira').value = '';
+      document.getElementById('cliDataUltima').value = '';
+
+      renderizarClientes();
+      alert(`Cliente salvo na carteira privada de ${consultor}!`);
+    }
+
+    function alternarStatusBoleto(idCliente) {
+      const todos = JSON.parse(localStorage.getItem('gestorai_clientes') || '[]');
+      const idx = todos.findIndex(c => c.id === idCliente);
+      if (idx !== -1) {
+        todos[idx].statusBoleto = todos[idx].statusBoleto === 'Pago' ? 'Pendente' : 'Pago';
+        localStorage.setItem('gestorai_clientes', JSON.stringify(todos));
+        renderizarClientes();
+      }
+    }
+
+    function removerCliente(idCliente) {
+      if (!confirm('Remover este cliente da sua carteira?')) return;
+      const todos = JSON.parse(localStorage.getItem('gestorai_clientes') || '[]');
+      const filtrados = todos.filter(c => c.id !== idCliente);
+      localStorage.setItem('gestorai_clientes', JSON.stringify(filtrados));
+      renderizarClientes();
+    }
+
+    function renderizarClientes() {
+      const meusClientes = carregarClientesDoConsultor();
+      const pagos = meusClientes.filter(c => c.statusBoleto === 'Pago').length;
+      const pendentes = meusClientes.filter(c => c.statusBoleto !== 'Pago').length;
+
+      document.getElementById('statTotalClientes').innerText = meusClientes.length;
+      document.getElementById('statBoletosPagos').innerText = pagos;
+      document.getElementById('statBoletosPendentes').innerText = pendentes;
+
+      const container = document.getElementById('listaClientes');
+      if (meusClientes.length === 0) {
+        container.innerHTML = `<p class="sub" style="margin-top:10px;">Nenhum cliente cadastrado ainda nesta carteira.</p>`;
+        return;
+      }
+
+      container.innerHTML = meusClientes.map(c => {
+        const isPago = c.statusBoleto === 'Pago';
+        const diaVenc = c.dataPrimeira ? c.dataPrimeira.split('-')[2] : '--';
+        return `
+          <div class="item-box ${isPago ? 'boleto-pago' : 'boleto-pendente'}">
+            <span class="badge ${isPago ? 'green' : 'warn'}">${isPago ? '✔ BOLETO PAGO' : '⏳ PENDENTE (Venc. dia ' + diaVenc + ')'}</span>
+            <span class="badge dark">${c.tipoParcela || 'Parcela Reduzida'}</span>
+            <div class="item-title">${c.nome} ${c.telefone ? '— ' + c.telefone : ''}</div>
+            <div class="item-meta">
+              <strong>Grupo:</strong> ${c.grupo || '-'} | <strong>Cota:</strong> ${c.cota || '-'} | <strong>Valor da Cota:</strong> R$ ${formatarMoeda(c.valorCota)}<br>
+              <strong>Plano:</strong> ${c.qtdParcelas || '-'} parcelas | <strong>1ª Parcela:</strong> ${formatarDataBR(c.dataPrimeira)} | <strong>Última Parcela:</strong> ${formatarDataBR(c.dataUltima)}
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-sm ${isPago ? 'btn-outline' : 'btn-green'}" onclick="alternarStatusBoleto(${c.id})">
+                ${isPago ? 'Marcar Pendente' : '✔ Confirmar Pagamento'}
+              </button>
+              <button class="btn btn-sm btn-outline" style="color:#6b7280; border-color:#d1d5db;" onclick="removerCliente(${c.id})">
+                Excluir
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- NAVEGAÇÃO E TROCA DE CONSULTOR ---
+    function abrirTela(idTela, botaoClicado) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      document.getElementById(idTela).classList.add('active');
+      botaoClicado.classList.add('active');
+    }
+
+    function trocarUsuario() {
+      const usuario = document.getElementById('currentUser').value;
+      document.getElementById('nomeConsultorBadge').innerText = usuario;
+      renderizarClientes();
+    }
+
+    // Inicializa telas
+    renderizarGrupos();
+    renderizarClientes();
+  </script>
+</body>
+</html>
