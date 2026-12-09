@@ -17,10 +17,44 @@
       --success-bg: #ecfdf5;
       --warn: #b45309;
       --warn-bg: #fffbeb;
+      --info: #1d4ed8;
+      --info-bg: #eff6ff;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); padding-bottom: 85px; }
     
+    /* TELA DE LOGIN ÚNICA */
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: linear-gradient(135deg, #991b1b 0%, #b91c1c 100%);
+    }
+    .login-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 28px 22px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    }
+    .login-brand { text-align: center; margin-bottom: 20px; }
+    .login-brand h1 { color: var(--primary); font-size: 1.7rem; font-weight: 800; }
+    .login-brand p { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+    .login-hint {
+      margin-top: 16px;
+      padding: 10px;
+      background: #f9fafb;
+      border: 1px dashed #d1d5db;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* TOPO DO SISTEMA */
     header {
       background: var(--primary);
       color: white;
@@ -32,18 +66,39 @@
       top: 0;
       z-index: 10;
       box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      gap: 8px;
     }
-    header h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.5px; }
-    .user-box select {
-      background: rgba(255,255,255,0.15);
+    header h1 { font-size: 1.2rem; font-weight: 700; letter-spacing: 0.5px; }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .btn-header {
+      background: rgba(255,255,255,0.18);
       color: white;
       border: 1px solid rgba(255,255,255,0.4);
       padding: 6px 10px;
       border-radius: 8px;
-      font-weight: 600;
-      outline: none;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
     }
-    .user-box select option { color: var(--text); }
+    .btn-header:hover { background: rgba(255,255,255,0.28); }
+    .btn-header-adm {
+      background: #111827;
+      color: #f9fafb;
+      border: 1px solid rgba(255,255,255,0.45);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .btn-header-adm:hover { background: #1f2937; }
+    .user-pill {
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: rgba(0,0,0,0.2);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
 
     main { max-width: 800px; margin: 16px auto; padding: 0 14px; }
     .screen { display: none; }
@@ -61,9 +116,43 @@
     h2 { font-size: 1.15rem; margin-bottom: 6px; color: var(--primary); }
     p.sub { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
 
+    /* Sub-abas dentro de Clientes */
+    .subtabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+      background: #e5e7eb;
+      padding: 4px;
+      border-radius: 10px;
+    }
+    .subtabs button {
+      border: none;
+      background: transparent;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .subtabs button.active {
+      background: var(--card);
+      color: var(--primary);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+    .subview { display: none; }
+    .subview.active { display: block; }
+
     /* Formulários */
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
-    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+    .premios-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 12px; }
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .premios-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .form-group { margin-bottom: 12px; }
     label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; color: var(--text); }
     input, select, textarea {
       width: 100%;
@@ -75,6 +164,7 @@
     }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
     input[readonly] { background: #f3f4f6; color: #374151; font-weight: 600; cursor: not-allowed; }
+    .char-counter { font-size: 0.75rem; color: var(--muted); text-align: right; margin-top: 3px; }
 
     .btn {
       width: 100%;
@@ -98,11 +188,33 @@
     }
     .btn-green { background: var(--success); }
     .btn-green:hover { background: #065f46; }
+    .btn-blue { background: var(--info); }
+    .btn-blue:hover { background: #1e40af; }
+    .btn-warn { background: var(--warn); }
+    .btn-warn:hover { background: #92400e; }
     .btn-outline {
       background: transparent;
       color: var(--primary);
       border: 1px solid var(--primary);
     }
+
+    /* Barra de Acesso Rápido à Caixa + Configurações */
+    .caixa-toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .config-link-box {
+      display: none;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .config-link-box.open { display: block; animation: fadeIn 0.2s ease; }
 
     /* Resultados e Listas */
     .item-box {
@@ -115,6 +227,7 @@
     .item-box.match-top { border-color: var(--success); background: var(--success-bg); }
     .item-box.boleto-pendente { border-left: 4px solid var(--warn); background: var(--warn-bg); }
     .item-box.boleto-pago { border-left: 4px solid var(--success); background: var(--success-bg); }
+    .item-box.prospecto-card { border-left: 4px solid var(--info); background: #f8fafc; }
 
     .badge {
       display: inline-block;
@@ -129,9 +242,78 @@
     }
     .badge.green { background: var(--success); }
     .badge.warn { background: var(--warn); }
+    .badge.blue { background: var(--info); }
     .badge.dark { background: #374151; }
     .item-title { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
     .item-meta { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+    .obs-cliente-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-top: 8px;
+      font-size: 0.84rem;
+      color: var(--text);
+      white-space: pre-wrap;
+    }
+
+    /* Pílulas de Prêmios da Loteria Federal */
+    .cotas-apuradas-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin: 12px 0;
+    }
+    @media (max-width: 600px) { .cotas-apuradas-bar { grid-template-columns: repeat(3, 1fr); } }
+    .cota-pill {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 4px;
+      text-align: center;
+    }
+    .cota-pill.premio1 {
+      background: #fef2f2;
+      border-color: var(--primary);
+    }
+    .cota-pill small { display: block; font-size: 0.7rem; color: var(--muted); font-weight: 600; }
+    .cota-pill strong { display: block; font-size: 1.05rem; color: var(--primary); margin-top: 2px; }
+    .cota-pill span { font-size: 0.68rem; color: var(--muted); }
+
+    /* Caixa de Texto Gerado pelo Copiloto */
+    .copiloto-output {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--text);
+      white-space: pre-wrap;
+      margin-top: 12px;
+    }
+
+    /* Histórico de Conversas no Prospecto */
+    .historico-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      margin-top: 10px;
+      font-size: 0.84rem;
+    }
+    .historico-item {
+      padding: 6px 0;
+      border-bottom: 1px dashed #e5e7eb;
+    }
+    .historico-item:last-child { border-bottom: none; }
+    .historico-data { font-weight: 700; color: var(--info); font-size: 0.78rem; }
+    .add-nota-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .add-nota-row input { padding: 7px 10px; font-size: 0.85rem; }
 
     .resumo-bar {
       display: grid;
@@ -148,6 +330,49 @@
     }
     .resumo-stat strong { display: block; font-size: 1.1rem; color: var(--primary); }
     .resumo-stat span { font-size: 0.75rem; color: var(--muted); }
+
+    /* Modais (Lembretes e Painel ADM) */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; animation: fadeIn 0.2s ease; }
+    .modal-box {
+      background: var(--card);
+      border-radius: 14px;
+      max-width: 540px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .modal-header h3 { color: var(--primary); font-size: 1.1rem; }
+    .alerta-secao { margin-bottom: 14px; }
+    .alerta-secao h4 { font-size: 0.9rem; margin-bottom: 6px; color: var(--text); }
+    .alerta-item {
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+      line-height: 1.45;
+    }
+    .alerta-item.contato { background: var(--info-bg); border-left: 4px solid var(--info); }
+    .alerta-item.boleto { background: var(--warn-bg); border-left: 4px solid var(--warn); }
 
     /* Barra de Navegação */
     nav {
@@ -183,226 +408,677 @@
 </head>
 <body>
 
-  <header>
-    <h1>GestorAi</h1>
-    <div class="user-box">
-      <select id="currentUser" onchange="trocarUsuario()">
-        <option value="Eduardo">Consultor: Eduardo</option>
-        <option value="Consultor2">Consultor: Equipe 02</option>
-      </select>
+  <!-- TELA DE AUTENTICAÇÃO ÚNICA (APENAS LOGIN) -->
+  <div id="authScreen" class="login-wrapper">
+    <div class="login-card">
+      <div class="login-brand">
+        <h1>GestorAi</h1>
+        <p>Acesso Restrito • Carteira de Consórcios</p>
+      </div>
+
+      <div class="form-group">
+        <label>Usuário</label>
+        <input type="text" id="loginUsuario" placeholder="Digite seu usuário" autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label>Senha</label>
+        <input type="password" id="loginSenha" placeholder="Digite sua senha" autocomplete="current-password" onkeydown="if(event.key==='Enter') realizarLogin()">
+      </div>
+      <button class="btn" onclick="realizarLogin()">🔐 Entrar no Sistema</button>
+      
+      <div class="login-hint">
+        Acesso exclusivo para consultores autorizados.<br>
+        Solicite seu usuário e senha ao administrador.
+      </div>
     </div>
-  </header>
+  </div>
 
-  <main>
-    <!-- TELA 1: NOVO ESTUDO -->
-    <section id="tela-estudo" class="screen active">
-      <div class="card">
-        <h2>Novo Estudo para Cliente</h2>
-        <p class="sub">Cruza o objetivo do cliente com os grupos reais cadastrados na aba <strong>Grupos</strong>.</p>
-        
-        <div class="form-grid">
-          <div>
-            <label>Nome do Cliente</label>
-            <input type="text" id="estudoNome" placeholder="Ex: João Silva">
-          </div>
-          <div>
-            <label>Segmento / Objetivo</label>
-            <select id="estudoSegmento">
-              <option value="Imóvel">Imóvel (Casa, Terreno, Construção)</option>
-              <option value="Veículo">Veículo (Carro, Moto, Pesados)</option>
-              <option value="Serviços">Serviços / Investimento</option>
-            </select>
-          </div>
-          <div>
-            <label>Crédito Desejado (R$)</label>
-            <input type="text" id="estudoCredito" placeholder="Ex: 300.000,00" oninput="mascaraMoeda(this)">
-          </div>
-          <div>
-            <label>Parcela Máxima que Cabe no Bolso (R$)</label>
-            <input type="text" id="estudoParcela" placeholder="Ex: 1.600,00" oninput="mascaraMoeda(this)">
-          </div>
+  <!-- SISTEMA PRINCIPAL (EXIBIDO APÓS LOGIN) -->
+  <div id="appContainer" style="display:none;">
+
+    <!-- POP-UP DE LEMBRETES AUTOMÁTICOS -->
+    <div id="modalLembretes" class="modal-overlay">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3>🔔 Agenda & Avisos (<span id="modalConsultorNome"></span>)</h3>
+          <button onclick="fecharModalLembretes()" style="background:none;border:none;font-size:1.3rem;cursor:pointer;">✖</button>
         </div>
-
-        <button class="btn" onclick="gerarEstudo()">🔍 Buscar Melhor Grupo</button>
+        <div id="conteudoModalLembretes"></div>
+        <button class="btn" onclick="fecharModalLembretes()">Entendi, ir para o sistema</button>
       </div>
+    </div>
 
-      <div id="resultadoEstudoArea"></div>
-    </section>
-
-    <!-- TELA 2: MEUS CLIENTES (CARTEIRA PRIVADA) -->
-    <section id="tela-clientes" class="screen">
-      <div class="card">
-        <h2>Carteira Privada: <span id="nomeConsultorBadge">Eduardo</span></h2>
-        <p class="sub">Apenas você visualiza e gerencia os clientes cadastrados no seu usuário.</p>
-
-        <div class="resumo-bar">
-          <div class="resumo-stat">
-            <strong id="statTotalClientes">0</strong>
-            <span>Clientes Ativos</span>
-          </div>
-          <div class="resumo-stat">
-            <strong id="statBoletosPagos" style="color: var(--success);">0</strong>
-            <span>Boletos Pagos</span>
-          </div>
-          <div class="resumo-stat">
-            <strong id="statBoletosPendentes" style="color: var(--warn);">0</strong>
-            <span>A Vencer / Pendentes</span>
-          </div>
+    <!-- MODAL EXCLUSIVO DO ADMINISTRADOR (CADASTRO DE USUÁRIOS E SENHAS) -->
+    <div id="modalAdmUsuarios" class="modal-overlay">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3>👥 Gestão de Consultores (ADM)</h3>
+          <button onclick="fecharModalAdmUsuarios()" style="background:none;border:none;font-size:1.3rem;cursor:pointer;">✖</button>
         </div>
+        <p class="sub">Cadastre novos usuários e defina suas senhas. Cada consultor verá exclusivamente a própria carteira.</p>
 
         <div class="form-grid">
           <div>
-            <label>Nome do Cliente</label>
-            <input type="text" id="cliNome" placeholder="Ex: Maria Souza">
+            <label>Novo Usuário (Login)</label>
+            <input type="text" id="admNovoUsuario" placeholder="Ex: Carlos">
           </div>
           <div>
-            <label>WhatsApp / Telefone</label>
-            <input type="text" id="cliTelefone" placeholder="Ex: (17) 99999-0000">
+            <label>Senha de Acesso</label>
+            <input type="text" id="admNovaSenha" placeholder="Mínimo 4 caracteres">
           </div>
-          <div>
-            <label>Grupo</label>
-            <input type="text" id="cliGrupo" list="listaGruposDatalist" placeholder="Ex: Grupo 3010">
-            <datalist id="listaGruposDatalist"></datalist>
+        </div>
+        <button class="btn btn-green" onclick="admCadastrarUsuario()">➕ Cadastrar Novo Consultor</button>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;">
+
+        <h4 style="font-size:0.95rem; margin-bottom:8px; color:var(--text);">Consultores Cadastrados (<span id="admTotalUsuarios">0</span>)</h4>
+        <div id="admListaUsuarios"></div>
+      </div>
+    </div>
+
+    <!-- BARRA SUPERIOR COM BOTÃO EXCLUSIVO DO ADM -->
+    <header>
+      <h1>GestorAi</h1>
+      <div class="header-actions">
+        <button id="btnHeaderAdm" class="btn-header-adm" style="display:none;" onclick="abrirModalAdmUsuarios()" title="Cadastrar consultores e senhas">👥 ADM</button>
+        <button class="btn-header" onclick="verificarLembretes(true)" title="Ver avisos de hoje">🔔 <span id="badgeAvisos">0</span></button>
+        <span class="user-pill">👤 <span id="headerUserNome"></span></span>
+        <button class="btn-header" onclick="realizarLogout()" title="Sair da conta">Sair</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- TELA 1: NOVO ESTUDO -->
+      <section id="tela-estudo" class="screen active">
+        <div class="card">
+          <h2>Novo Estudo para Cliente</h2>
+          <p class="sub">Cruza o objetivo do cliente com os grupos reais cadastrados na aba <strong>Grupos</strong>.</p>
+          
+          <div class="form-grid">
+            <div>
+              <label>Nome do Cliente</label>
+              <input type="text" id="estudoNome" placeholder="Ex: João Silva">
+            </div>
+            <div>
+              <label>Segmento / Objetivo</label>
+              <select id="estudoSegmento">
+                <option value="Imóvel">Imóvel (Casa, Terreno, Construção)</option>
+                <option value="Veículo">Veículo (Carro, Moto, Pesados)</option>
+                <option value="Serviços">Serviços / Investimento</option>
+              </select>
+            </div>
+            <div>
+              <label>Crédito Desejado (R$)</label>
+              <input type="text" id="estudoCredito" placeholder="0,00" oninput="mascaraMoeda(this)">
+            </div>
+            <div>
+              <label>Parcela Máxima que Cabe no Bolso (R$)</label>
+              <input type="text" id="estudoParcela" placeholder="0,00" oninput="mascaraMoeda(this)">
+            </div>
           </div>
-          <div>
-            <label>Cota</label>
-            <input type="text" id="cliCota" placeholder="Ex: 145">
+
+          <button class="btn" onclick="gerarEstudo()">🔍 Buscar Melhor Grupo</button>
+        </div>
+
+        <div id="resultadoEstudoArea"></div>
+      </section>
+
+      <!-- TELA 2: MEUS CLIENTES (ATIVOS + PROSPECÇÃO) -->
+      <section id="tela-clientes" class="screen">
+        <div class="subtabs">
+          <button id="subtab-ativos" class="active" onclick="trocarSubAbaClientes('ativos')">
+            ✅ Clientes Ativos (<span id="countAtivosTab">0</span>)
+          </button>
+          <button id="subtab-prospeccao" onclick="trocarSubAbaClientes('prospeccao')">
+            💬 Prospecção (<span id="countProspeccaoTab">0</span>)
+          </button>
+        </div>
+
+        <!-- SUB-ABA 2A: CLIENTES ATIVOS (COMPRADORES) -->
+        <div id="view-ativos" class="subview active">
+          <div class="card">
+            <h2>Clientes Ativos: <span id="nomeConsultorBadge"></span></h2>
+            <p class="sub">Base exclusiva do seu login com controle de cotas, parcelas e boletos.</p>
+
+            <div class="resumo-bar">
+              <div class="resumo-stat">
+                <strong id="statTotalClientes">0</strong>
+                <span>Cotas Ativas</span>
+              </div>
+              <div class="resumo-stat">
+                <strong id="statBoletosPagos" style="color: var(--success);">0</strong>
+                <span>Boletos Pagos</span>
+              </div>
+              <div class="resumo-stat">
+                <strong id="statBoletosPendentes" style="color: var(--warn);">0</strong>
+                <span>A Vencer / Pendentes</span>
+              </div>
+            </div>
+
+            <div id="avisoConversaoBanner" style="display:none; background:var(--info-bg); border:1px solid var(--info); padding:10px; border-radius:8px; margin-bottom:12px; font-size:0.85rem;">
+              🔄 <strong>Convertendo Prospecto em Comprador!</strong> Complete os dados da cota abaixo e clique em cadastrar para concluir a transferência.
+            </div>
+
+            <div class="form-grid">
+              <div>
+                <label>Nome do Cliente</label>
+                <input type="text" id="cliNome" placeholder="Ex: Maria Souza">
+              </div>
+              <div>
+                <label>WhatsApp / Telefone</label>
+                <input type="text" id="cliTelefone" placeholder="Ex: (17) 99999-0000">
+              </div>
+              <div>
+                <label>Grupo</label>
+                <input type="text" id="cliGrupo" list="listaGruposDatalist" placeholder="Ex: Grupo 3010">
+                <datalist id="listaGruposDatalist"></datalist>
+              </div>
+              <div>
+                <label>Cota</label>
+                <input type="text" id="cliCota" placeholder="Ex: 145">
+              </div>
+              <div>
+                <label>Valor da Cota / Crédito (R$)</label>
+                <input type="text" id="cliValorCota" placeholder="0,00" oninput="mascaraMoeda(this)">
+              </div>
+              <div>
+                <label>Valor da Parcela (R$)</label>
+                <input type="text" id="cliValorParcela" placeholder="0,00" oninput="mascaraMoeda(this)">
+              </div>
+              <div>
+                <label>Modalidade da Parcela</label>
+                <select id="cliTipoParcela">
+                  <option value="Parcela Reduzida">Parcela Reduzida (Meia)</option>
+                  <option value="Parcela Integral">Parcela Integral (Cheia)</option>
+                </select>
+              </div>
+              <div>
+                <label>Quantidade de Parcelas (Prazo)</label>
+                <input type="number" id="cliQtdParcelas" min="1" max="300" placeholder="Ex: 240" oninput="calcularDataFinal()">
+              </div>
+              <div>
+                <label>Data da 1ª Parcela</label>
+                <input type="date" id="cliDataPrimeira" onchange="calcularDataFinal()">
+              </div>
+              <div>
+                <label>Data da Última Parcela (Automática)</label>
+                <input type="date" id="cliDataUltima" readonly>
+              </div>
+              <div>
+                <label>Status do Boleto Atual</label>
+                <select id="cliStatusBoleto">
+                  <option value="Pendente">Pendente / A Vencer</option>
+                  <option value="Pago">Pago no Mês</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Observações do Cliente / Contrato (até 500 caracteres)</label>
+              <textarea id="cliObservacao" rows="4" maxlength="500" placeholder="Anote detalhes do contrato, estratégia de lance embutido ou recurso próprio, dia preferido para envio do boleto, combinados com o cliente..." oninput="atualizarContadorObs()"></textarea>
+              <div class="char-counter"><span id="contadorObsCli">0</span> / 500 caracteres</div>
+            </div>
+
+            <button class="btn" onclick="salvarCliente()">➕ Cadastrar Cliente Ativo</button>
           </div>
-          <div>
-            <label>Valor da Cota / Crédito (R$)</label>
-            <input type="text" id="cliValorCota" placeholder="0,00" oninput="mascaraMoeda(this)">
-          </div>
-          <div>
-            <label>Modalidade da Parcela</label>
-            <select id="cliTipoParcela">
-              <option value="Parcela Reduzida">Parcela Reduzida (Meia)</option>
-              <option value="Parcela Integral">Parcela Integral (Cheia)</option>
-            </select>
-          </div>
-          <div>
-            <label>Quantidade de Parcelas (Prazo)</label>
-            <input type="number" id="cliQtdParcelas" min="1" max="300" placeholder="Ex: 240" oninput="calcularDataFinal()">
-          </div>
-          <div>
-            <label>Status do Boleto Atual</label>
-            <select id="cliStatusBoleto">
-              <option value="Pendente">Pendente / A Vencer</option>
-              <option value="Pago">Pago no Mês</option>
-            </select>
-          </div>
-          <div>
-            <label>Data da 1ª Parcela</label>
-            <input type="date" id="cliDataPrimeira" onchange="calcularDataFinal()">
-          </div>
-          <div>
-            <label>Data da Última Parcela (Automática)</label>
-            <input type="date" id="cliDataUltima" readonly>
+
+          <div class="card">
+            <h2>Meus Clientes Ativos & Boletos</h2>
+            <div id="listaClientes"></div>
           </div>
         </div>
 
-        <button class="btn" onclick="salvarCliente()">➕ Cadastrar na Minha Carteira</button>
-      </div>
+        <!-- SUB-ABA 2B: PROSPECÇÃO (EM CONTATO / CLIENTES FUTUROS) -->
+        <div id="view-prospeccao" class="subview">
+          <div class="card">
+            <h2>Cadastrar Prospecção (Em Contato)</h2>
+            <p class="sub">Registre clientes em negociação, histórico de conversas e agende o próximo contato.</p>
 
-      <div class="card">
-        <h2>Meus Clientes & Controle de Boletos</h2>
-        <div id="listaClientes"></div>
-      </div>
-    </section>
+            <div class="form-grid">
+              <div>
+                <label>Nome do Interessado</label>
+                <input type="text" id="prosNome" placeholder="Ex: Carlos Andrade">
+              </div>
+              <div>
+                <label>WhatsApp / Telefone</label>
+                <input type="text" id="prosTelefone" placeholder="Ex: (17) 98888-7777">
+              </div>
+              <div>
+                <label>Interesse (Bem / Objetivo)</label>
+                <input type="text" id="prosInteresse" list="sugestoesInteresse" placeholder="Ex: Casa, Carro, Terreno, Investimento...">
+                <datalist id="sugestoesInteresse">
+                  <option value="Casa">
+                  <option value="Apartamento">
+                  <option value="Terreno">
+                  <option value="Construção / Reforma">
+                  <option value="Carro">
+                  <option value="Moto">
+                  <option value="Caminhão / Pesados">
+                  <option value="Investimento / Alavancagem">
+                </datalist>
+              </div>
+              <div>
+                <label>Valor da Carta Desejada (R$)</label>
+                <input type="text" id="prosValorDesejado" placeholder="0,00" oninput="mascaraMoeda(this)">
+              </div>
+              <div>
+                <label>Data para Próximo Contato (Opcional)</label>
+                <input type="date" id="prosDataContato">
+              </div>
+            </div>
 
-    <!-- TELA 3: SORTEIOS -->
-    <section id="tela-sorteios" class="screen">
-      <div class="card">
-        <h2>Sorteios & Lances (Loteria Federal)</h2>
-        <p class="sub">Confira os números sorteados e acompanhe o momento ideal de lance.</p>
-        <p><em>Vamos ativar o painel da Loteria Federal no próximo passo.</em></p>
-      </div>
-    </section>
+            <div class="form-group">
+              <label>Observação Inicial / Histórico da Conversa</label>
+              <textarea id="prosObsInicial" rows="3" placeholder="Ex: Conversamos pelo WhatsApp, está esperando vender o carro mês que vem para dar lance..."></textarea>
+            </div>
 
-    <!-- TELA 4: GRUPOS (BASE COMPARTILHADA) -->
-    <section id="tela-grupos" class="screen">
-      <div class="card">
-        <h2>Cadastrar Grupo na Base da Equipe</h2>
-        <p class="sub">Cadastre aqui os grupos reais vigentes da Ademicon para alimentar os estudos.</p>
-        
-        <div class="form-grid">
-          <div>
-            <label>Código do Grupo</label>
-            <input type="text" id="grpCodigo" placeholder="Ex: Grupo 2045">
+            <button class="btn btn-blue" onclick="salvarProspecto()">💬 Salvar na Base de Prospecção</button>
           </div>
-          <div>
-            <label>Segmento</label>
-            <select id="grpSegmento">
-              <option value="Imóvel">Imóvel</option>
-              <option value="Veículo">Veículo</option>
-              <option value="Serviços">Serviços</option>
-            </select>
+
+          <div class="card">
+            <h2>Em Negociação (<span id="totalProspectosLista">0</span>)</h2>
+            <div id="listaProspectos"></div>
           </div>
-          <div>
-            <label>Crédito Mínimo (R$)</label>
-            <input type="text" id="grpMin" placeholder="Ex: 150.000,00" oninput="mascaraMoeda(this)">
+        </div>
+      </section>
+
+      <!-- TELA 3: SORTEIOS (LOTERIA FEDERAL AUTOMÁTICO + LINK CAIXA) -->
+      <section id="tela-sorteios" class="screen">
+        <div class="card">
+          <h2>Sorteios Loteria Federal & Radar de Cotas</h2>
+          <p class="sub">Clique no botão azul para abrir o resultado oficial da Caixa, copie os números e cole abaixo para cruzar com suas cotas.</p>
+
+          <div class="caixa-toolbar">
+            <button class="btn btn-sm btn-blue" style="margin-top:0;" onclick="abrirSiteLoteriaCaixa()">
+              🌐 Abrir Resultado Oficial (Caixa)
+            </button>
+            <button class="btn btn-sm btn-outline" style="margin-top:0;" onclick="alternarConfigLinkCaixa()">
+              ⚙️ Configurar Link do Site
+            </button>
           </div>
-          <div>
-            <label>Crédito Máximo (R$)</label>
-            <input type="text" id="grpMax" placeholder="Ex: 500.000,00" oninput="mascaraMoeda(this)">
+
+          <div id="boxConfigLinkCaixa" class="config-link-box">
+            <label style="font-size:0.82rem;">Endereço (URL) do site da Loteria Federal:</label>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+              <input type="url" id="inputUrlLoteriaCaixa" style="flex:1; min-width:220px;" placeholder="https://loterias.caixa.gov.br/Paginas/Federal.aspx">
+              <button class="btn btn-sm btn-green" style="margin-top:0;" onclick="salvarUrlLoteriaCaixa()">💾 Salvar Link</button>
+              <button class="btn btn-sm btn-outline" style="margin-top:0; color:#6b7280; border-color:#d1d5db;" onclick="restaurarUrlPadraoCaixa()">Padrão</button>
+            </div>
+            <p style="font-size:0.75rem; color:var(--muted); margin-top:6px;">Se o endereço do portal da Caixa mudar no futuro, basta atualizar aqui e clicar em Salvar Link.</p>
           </div>
-          <div>
-            <label>Prazo Total (meses)</label>
-            <input type="number" id="grpPrazo" placeholder="Ex: 240">
+
+          <div class="form-group">
+            <label>📋 Colar Resultado Copiado do Site da Caixa (Preenchimento Automático)</label>
+            <textarea id="sortColarTexto" rows="2" placeholder="Cole aqui o texto copiado da página da Caixa (ex: 1º 048357 2º 019204 3º 073812...) que o sistema preenche os campos abaixo sozinho." oninput="extrairPremiosColados(this.value)"></textarea>
           </div>
-          <div>
-            <label>Média de Lance / Regra</label>
+
+          <div class="form-group" style="max-width: 260px;">
+            <label>Data do Sorteio</label>
+            <input type="date" id="sortData">
+          </div>
+
+          <label style="margin-bottom:6px;">Números Sorteados (1º ao 5º Prêmio da Loteria Federal)</label>
+          <div class="premios-grid">
+            <div>
+              <label style="font-size:0.75rem; color:var(--primary);">1º Prêmio</label>
+              <input type="text" id="sortP1" maxlength="6" placeholder="Ex: 048357" oninput="this.value=this.value.replace(/\D/g,'')">
+            </div>
+            <div>
+              <label style="font-size:0.75rem;">2º Prêmio</label>
+              <input type="text" id="sortP2" maxlength="6" placeholder="Ex: 019204" oninput="this.value=this.value.replace(/\D/g,'')">
+            </div>
+            <div>
+              <label style="font-size:0.75rem;">3º Prêmio</label>
+              <input type="text" id="sortP3" maxlength="6" placeholder="Ex: 073812" oninput="this.value=this.value.replace(/\D/g,'')">
+            </div>
+            <div>
+              <label style="font-size:0.75rem;">4º Prêmio</label>
+              <input type="text" id="sortP4" maxlength="6" placeholder="Ex: 060491" oninput="this.value=this.value.replace(/\D/g,'')">
+            </div>
+            <div>
+              <label style="font-size:0.75rem;">5º Prêmio</label>
+              <input type="text" id="sortP5" maxlength="6" placeholder="Ex: 085129" oninput="this.value=this.value.replace(/\D/g,'')">
+            </div>
+          </div>
+
+          <button class="btn" onclick="registrarEConferirSorteio()">🎲 Registrar Sorteio e Cruzar com Meus Clientes</button>
+        </div>
+
+        <!-- RESULTADO DO CRUZAMENTO DO SORTEIO ATUAL -->
+        <div id="resultadoSorteioArea"></div>
+
+        <!-- HISTÓRICO DOS ÚLTIMOS 12 SORTEIOS -->
+        <div class="card">
+          <h2>Histórico dos Últimos 12 Sorteios (<span id="totalHistoricoSorteios">0</span>/12)</h2>
+          <p class="sub">Clique em <strong>Conferir</strong> em qualquer extração salva para rever o cruzamento com suas cotas.</p>
+          <div id="listaHistoricoSorteios"></div>
+        </div>
+      </section>
+
+      <!-- TELA 4: GRUPOS (BASE COMPARTILHADA) -->
+      <section id="tela-grupos" class="screen">
+        <div class="card">
+          <h2>Cadastrar Grupo na Base da Equipe</h2>
+          <p class="sub">Base compartilhada: cadastre aqui os grupos reais vigentes da Ademicon.</p>
+          
+          <div class="form-grid">
+            <div>
+              <label>Código do Grupo</label>
+              <input type="text" id="grpCodigo" placeholder="Ex: Grupo 2045">
+            </div>
+            <div>
+              <label>Segmento</label>
+              <select id="grpSegmento">
+                <option value="Imóvel">Imóvel</option>
+                <option value="Veículo">Veículo</option>
+                <option value="Serviços">Serviços</option>
+              </select>
+            </div>
+            <div>
+              <label>Total de Cotas do Grupo (Regra Sorteio)</label>
+              <select id="grpTotalCotas">
+                <option value="1000">1.000 cotas (Centena)</option>
+                <option value="500">500 cotas (Centena)</option>
+                <option value="2000">2.000 cotas (Milhar)</option>
+                <option value="3333">3.333 cotas (Milhar)</option>
+              </select>
+            </div>
+            <div>
+              <label>Prazo Total (meses)</label>
+              <input type="number" id="grpPrazo" placeholder="Ex: 240">
+            </div>
+            <div>
+              <label>Crédito Mínimo (R$)</label>
+              <input type="text" id="grpMin" placeholder="0,00" oninput="mascaraMoeda(this)">
+            </div>
+            <div>
+              <label>Crédito Máximo (R$)</label>
+              <input type="text" id="grpMax" placeholder="0,00" oninput="mascaraMoeda(this)">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Média de Lance / Regra de Contemplação</label>
             <input type="text" id="grpLance" placeholder="Ex: Lance fixo 40% ou livre ~48%">
           </div>
+          <div class="form-group">
+            <label>Observações / Texto Colado da Tabela</label>
+            <textarea id="grpObs" rows="2" placeholder="Cole detalhes extras, taxa adm, meia parcela..."></textarea>
+          </div>
+
+          <button class="btn" onclick="salvarGrupo()">💾 Salvar Grupo na Base</button>
         </div>
-        <div style="margin-bottom: 12px;">
-          <label>Observações / Texto Colado da Tabela</label>
-          <textarea id="grpObs" rows="2" placeholder="Cole detalhes extras, taxa adm, meia parcela..."></textarea>
+
+        <div class="card">
+          <h2>Grupos Cadastrados (<span id="totalGrupos">0</span>)</h2>
+          <div id="listaGrupos"></div>
         </div>
+      </section>
 
-        <button class="btn" onclick="salvarGrupo()">💾 Salvar Grupo na Base</button>
-      </div>
+      <!-- TELA 5: COPILOTO IA (WHATSAPP & ANÚNCIOS) -->
+      <section id="tela-copiloto" class="screen">
+        <div class="card">
+          <h2>Copiloto IA — WhatsApp & Tráfego Pago</h2>
+          <p class="sub">Gere mensagens persuasivas para clientes e textos de anúncios para Instagram/Facebook prontos para copiar e enviar.</p>
 
-      <div class="card">
-        <h2>Grupos Cadastrados (<span id="totalGrupos">0</span>)</h2>
-        <div id="listaGrupos"></div>
-      </div>
-    </section>
+          <div class="form-grid">
+            <div>
+              <label>O que você precisa gerar?</label>
+              <select id="copTipo" onchange="atualizarOpcoesCopiloto()">
+                <option value="whatsapp">💬 Mensagem para WhatsApp</option>
+                <option value="anuncio">📢 Anúncio Instagram / Facebook Ads</option>
+              </select>
+            </div>
+            <div>
+              <label>Objetivo / Cenário</label>
+              <select id="copCenario"></select>
+            </div>
+          </div>
 
-    <!-- TELA 5: COPILOTO IA -->
-    <section id="tela-copiloto" class="screen">
-      <div class="card">
-        <h2>Copiloto IA (WhatsApp & Ads)</h2>
-        <p class="sub">Gere respostas seguras para clientes e anúncios de alta conversão.</p>
-        <p><em>Vamos ativar o gerador de mensagens e anúncios logo em seguida.</em></p>
-      </div>
-    </section>
-  </main>
+          <div class="form-grid" id="copDadosClienteRow">
+            <div>
+              <label>Puxar Dados da Sua Carteira (Opcional)</label>
+              <select id="copSelectContato" onchange="preencherDadosCopiloto()">
+                <option value="">-- Digitar manualmente abaixo --</option>
+              </select>
+            </div>
+            <div>
+              <label>Nome do Cliente / Público</label>
+              <input type="text" id="copNome" placeholder="Ex: João Silva ou Moradores de Olímpia">
+            </div>
+          </div>
 
-  <nav>
-    <button id="nav-estudo" class="active" onclick="abrirTela('tela-estudo', this)">
-      <span class="icon">🎯</span>
-      <span>Estudo</span>
-    </button>
-    <button id="nav-clientes" onclick="abrirTela('tela-clientes', this)">
-      <span class="icon">👥</span>
-      <span>Clientes</span>
-    </button>
-    <button id="nav-sorteios" onclick="abrirTela('tela-sorteios', this)">
-      <span class="icon">🎲</span>
-      <span>Sorteios</span>
-    </button>
-    <button id="nav-grupos" onclick="abrirTela('tela-grupos', this)">
-      <span class="icon">📂</span>
-      <span>Grupos</span>
-    </button>
-    <button id="nav-copiloto" onclick="abrirTela('tela-copiloto', this)">
-      <span class="icon">✨</span>
-      <span>Copiloto</span>
-    </button>
-  </nav>
+          <div class="form-grid">
+            <div>
+              <label>Objetivo / Bem (Casa, Carro, Terreno...)</label>
+              <input type="text" id="copObjetivo" placeholder="Ex: Compra de Casa ou Investimento">
+            </div>
+            <div>
+              <label>Valor de Referência (R$)</label>
+              <input type="text" id="copValor" placeholder="0,00" oninput="mascaraMoeda(this)">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Detalhe Extra / Contexto (Opcional)</label>
+            <input type="text" id="copDetalhe" placeholder="Ex: Vencimento dia 15, parcela reduzida, lance embutido...">
+          </div>
+
+          <button class="btn" onclick="gerarTextoCopiloto()">✨ Gerar Texto Pronto</button>
+
+          <div id="areaResultadoCopiloto" style="display:none;">
+            <div id="textoGeradoCopiloto" class="copiloto-output"></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+              <button class="btn btn-sm btn-green" onclick="copiarTextoCopiloto()">📋 Copiar Texto</button>
+              <button id="btnAbrirWhatsCopiloto" class="btn btn-sm btn-blue" onclick="abrirWhatsAppCopiloto()">📲 Abrir no WhatsApp</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav>
+      <button id="nav-estudo" class="active" onclick="abrirTela('tela-estudo', this)">
+        <span class="icon">🎯</span>
+        <span>Estudo</span>
+      </button>
+      <button id="nav-clientes" onclick="abrirTela('tela-clientes', this)">
+        <span class="icon">👥</span>
+        <span>Clientes</span>
+      </button>
+      <button id="nav-sorteios" onclick="abrirTela('tela-sorteios', this)">
+        <span class="icon">🎲</span>
+        <span>Sorteios</span>
+      </button>
+      <button id="nav-grupos" onclick="abrirTela('tela-grupos', this)">
+        <span class="icon">📂</span>
+        <span>Grupos</span>
+      </button>
+      <button id="nav-copiloto" onclick="abrirTela('tela-copiloto', this)">
+        <span class="icon">✨</span>
+        <span>Copiloto</span>
+      </button>
+    </nav>
+  </div>
 
   <script>
-    // --- FORMATAÇÃO DE MOEDA (PONTOS E VÍRGULAS) ---
+    const ADM_USUARIO = 'Eduardo';
+    const URL_LOTERIA_PADRAO = 'https://loterias.caixa.gov.br/Paginas/Federal.aspx';
+    let usuarioLogado = null;
+    let prospectoEmConversaoId = null;
+    let telefoneCopilotoAtual = '';
+
+    // --- AUTENTICAÇÃO E GESTÃO DE USUÁRIOS (EXCLUSIVO ADM) ---
+    function carregarUsuarios() {
+      const salvos = localStorage.getItem('gestorai_usuarios');
+      if (!salvos) {
+        const padrao = [{ usuario: ADM_USUARIO, senha: '1234', isAdm: true }];
+        localStorage.setItem('gestorai_usuarios', JSON.stringify(padrao));
+        return padrao;
+      }
+      return JSON.parse(salvos);
+    }
+
+    function usuarioAtualEhAdm() {
+      return usuarioLogado && usuarioLogado.toLowerCase() === ADM_USUARIO.toLowerCase();
+    }
+
+    function realizarLogin() {
+      const usuarioDigitado = document.getElementById('loginUsuario').value.trim();
+      const senhaDigitada = document.getElementById('loginSenha').value.trim();
+
+      if (!usuarioDigitado || !senhaDigitada) {
+        alert('Informe usuário e senha.');
+        return;
+      }
+
+      const lista = carregarUsuarios();
+      const encontrado = lista.find(
+        u => u.usuario.toLowerCase() === usuarioDigitado.toLowerCase() && u.senha === senhaDigitada
+      );
+
+      if (!encontrado) {
+        alert('Usuário ou senha incorretos.');
+        return;
+      }
+
+      usuarioLogado = encontrado.usuario;
+      sessionStorage.setItem('gestorai_sessao', usuarioLogado);
+      document.getElementById('loginSenha').value = '';
+      iniciarSessaoApp();
+    }
+
+    function realizarLogout() {
+      usuarioLogado = null;
+      sessionStorage.removeItem('gestorai_sessao');
+      document.getElementById('appContainer').style.display = 'none';
+      document.getElementById('btnHeaderAdm').style.display = 'none';
+      document.getElementById('authScreen').style.display = 'flex';
+    }
+
+    function iniciarSessaoApp() {
+      document.getElementById('authScreen').style.display = 'none';
+      document.getElementById('appContainer').style.display = 'block';
+      document.getElementById('headerUserNome').innerText = usuarioLogado + (usuarioAtualEhAdm() ? ' (ADM)' : '');
+      document.getElementById('nomeConsultorBadge').innerText = usuarioLogado;
+
+      // Exibe o botão ADM na barra superior APENAS para o usuário administrador
+      document.getElementById('btnHeaderAdm').style.display = usuarioAtualEhAdm() ? 'inline-block' : 'none';
+
+      if (!document.getElementById('sortData').value) {
+        document.getElementById('sortData').value = hojeISO(0);
+      }
+      document.getElementById('inputUrlLoteriaCaixa').value = obterUrlLoteriaCaixa();
+
+      renderizarGrupos();
+      renderizarClientes();
+      renderizarProspectos();
+      renderizarHistoricoSorteios();
+      atualizarOpcoesCopiloto();
+      atualizarListaContatosCopiloto();
+      verificarLembretes(false);
+    }
+
+    // --- FUNÇÕES DO PAINEL ADM ---
+    function abrirModalAdmUsuarios() {
+      if (!usuarioAtualEhAdm()) return;
+      renderizarListaUsuariosAdm();
+      document.getElementById('modalAdmUsuarios').classList.add('open');
+    }
+
+    function fecharModalAdmUsuarios() {
+      document.getElementById('modalAdmUsuarios').classList.remove('open');
+    }
+
+    function admCadastrarUsuario() {
+      if (!usuarioAtualEhAdm()) return;
+      const usuario = document.getElementById('admNovoUsuario').value.trim();
+      const senha = document.getElementById('admNovaSenha').value.trim();
+
+      if (!usuario || !senha) {
+        alert('Preencha o nome de usuário e a senha do novo consultor.');
+        return;
+      }
+      if (senha.length < 4) {
+        alert('A senha deve ter pelo menos 4 caracteres.');
+        return;
+      }
+
+      const lista = carregarUsuarios();
+      const existe = lista.some(u => u.usuario.toLowerCase() === usuario.toLowerCase());
+      if (existe) {
+        alert('Já existe um consultor cadastrado com este nome de usuário.');
+        return;
+      }
+
+      lista.push({ usuario, senha, isAdm: false });
+      localStorage.setItem('gestorai_usuarios', JSON.stringify(lista));
+
+      document.getElementById('admNovoUsuario').value = '';
+      document.getElementById('admNovaSenha').value = '';
+      renderizarListaUsuariosAdm();
+      alert(`Consultor "${usuario}" cadastrado com sucesso!`);
+    }
+
+    function admAlterarSenhaUsuario(nomeUsuario) {
+      if (!usuarioAtualEhAdm()) return;
+      const novaSenha = prompt(`Digite a nova senha para "${nomeUsuario}" (mínimo 4 caracteres):`);
+      if (novaSenha === null) return;
+      if (novaSenha.trim().length < 4) {
+        alert('A senha deve ter pelo menos 4 caracteres.');
+        return;
+      }
+
+      const lista = carregarUsuarios();
+      const idx = lista.findIndex(u => u.usuario.toLowerCase() === nomeUsuario.toLowerCase());
+      if (idx !== -1) {
+        lista[idx].senha = novaSenha.trim();
+        localStorage.setItem('gestorai_usuarios', JSON.stringify(lista));
+        renderizarListaUsuariosAdm();
+        alert(`Senha de "${nomeUsuario}" atualizada com sucesso!`);
+      }
+    }
+
+    function admRemoverUsuario(nomeUsuario) {
+      if (!usuarioAtualEhAdm()) return;
+      if (nomeUsuario.toLowerCase() === ADM_USUARIO.toLowerCase()) {
+        alert('O usuário Administrador principal não pode ser excluído.');
+        return;
+      }
+      if (!confirm(`Remover o acesso do consultor "${nomeUsuario}"?`)) return;
+
+      const lista = carregarUsuarios().filter(u => u.usuario.toLowerCase() !== nomeUsuario.toLowerCase());
+      localStorage.setItem('gestorai_usuarios', JSON.stringify(lista));
+      renderizarListaUsuariosAdm();
+    }
+
+    function renderizarListaUsuariosAdm() {
+      const lista = carregarUsuarios();
+      document.getElementById('admTotalUsuarios').innerText = lista.length;
+      const container = document.getElementById('admListaUsuarios');
+
+      container.innerHTML = lista.map(u => {
+        const ehAdm = u.usuario.toLowerCase() === ADM_USUARIO.toLowerCase();
+        return `
+          <div class="item-box" style="margin-top:8px;">
+            <span class="badge ${ehAdm ? '' : 'blue'}">${ehAdm ? '👑 ADMINISTRADOR' : '👤 CONSULTOR'}</span>
+            <div class="item-title">${u.usuario}</div>
+            <div class="item-meta">Senha atual: <strong>${u.senha}</strong></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+              <button class="btn btn-sm btn-outline" onclick="admAlterarSenhaUsuario('${u.usuario.replace(/'/g, "\\'")}')">
+                🔑 Alterar Senha
+              </button>
+              ${!ehAdm ? `
+                <button class="btn btn-sm btn-outline" style="color:#6b7280; border-color:#d1d5db;" onclick="admRemoverUsuario('${u.usuario.replace(/'/g, "\\'")}')">
+                  Excluir Acesso
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- FORMATAÇÃO DE MOEDA (PONTOS E VÍRGULAS) E DATAS ---
     function mascaraMoeda(campo) {
       let valor = campo.value.replace(/\D/g, '');
       if (!valor) {
@@ -434,6 +1110,42 @@
       return `${dia}/${mes}/${ano}`;
     }
 
+    function hojeISO(offsetDias = 0) {
+      const d = new Date();
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() + offsetDias);
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function somarDiasISO(isoBase, dias) {
+      const base = isoBase && isoBase >= hojeISO(0) ? isoBase : hojeISO(0);
+      const [ano, mes, dia] = base.split('-').map(Number);
+      const d = new Date(ano, mes - 1, dia);
+      d.setDate(d.getDate() + dias);
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function agoraFormatado() {
+      const d = new Date();
+      const dia = String(d.getDate()).padStart(2, '0');
+      const mes = String(d.getMonth() + 1).padStart(2, '0');
+      const ano = d.getFullYear();
+      const hora = String(d.getHours()).padStart(2, '0');
+      const min = String(d.getMinutes()).padStart(2, '0');
+      return `${dia}/${mes}/${ano} às ${hora}:${min}`;
+    }
+
+    function atualizarContadorObs() {
+      const len = document.getElementById('cliObservacao').value.length;
+      document.getElementById('contadorObsCli').innerText = len;
+    }
+
     // --- CÁLCULO AUTOMÁTICO DA ÚLTIMA PARCELA ---
     function calcularDataFinal() {
       const dataInicialStr = document.getElementById('cliDataPrimeira').value;
@@ -446,13 +1158,10 @@
       }
 
       const [ano, mes, dia] = dataInicialStr.split('-').map(Number);
-      // Soma (qtdParcelas - 1) meses à data da 1ª parcela
       const dataFinal = new Date(ano, (mes - 1) + (qtdParcelas - 1), dia);
-      
-      // Ajuste caso o mês final não tenha o dia (ex: dia 31 em fevereiro)
       const mesEsperado = ((mes - 1) + (qtdParcelas - 1)) % 12;
       if (dataFinal.getMonth() !== mesEsperado) {
-        dataFinal.setDate(0); // Último dia do mês anterior
+        dataFinal.setDate(0);
       }
 
       const yyyy = dataFinal.getFullYear();
@@ -467,6 +1176,7 @@
         id: 1,
         codigo: "Grupo 3010 (Exemplo)",
         segmento: "Imóvel",
+        totalCotas: 1000,
         min: 150000,
         max: 450000,
         prazo: 240,
@@ -477,6 +1187,7 @@
         id: 2,
         codigo: "Grupo 4120 (Exemplo)",
         segmento: "Veículo",
+        totalCotas: 500,
         min: 60000,
         max: 180000,
         prazo: 100,
@@ -494,11 +1205,20 @@
       return JSON.parse(salvos);
     }
 
+    function obterTotalCotasDoGrupo(nomeGrupoCliente) {
+      if (!nomeGrupoCliente) return 1000;
+      const grupos = carregarGrupos();
+      const alvo = nomeGrupoCliente.trim().toLowerCase();
+      const encontrado = grupos.find(g => {
+        const cod = g.codigo.trim().toLowerCase();
+        return cod === alvo || cod.includes(alvo) || alvo.includes(cod);
+      });
+      return encontrado && encontrado.totalCotas ? Number(encontrado.totalCotas) : 1000;
+    }
+
     function renderizarGrupos() {
       const grupos = carregarGrupos();
       document.getElementById('totalGrupos').innerText = grupos.length;
-      
-      // Atualiza sugestões de grupos no formulário de clientes
       const datalist = document.getElementById('listaGruposDatalist');
       datalist.innerHTML = grupos.map(g => `<option value="${g.codigo}">`).join('');
 
@@ -506,6 +1226,7 @@
       container.innerHTML = grupos.map(g => `
         <div class="item-box">
           <span class="badge">${g.segmento}</span>
+          <span class="badge dark">${Number(g.totalCotas || 1000).toLocaleString('pt-BR')} cotas</span>
           <div class="item-title">${g.codigo} — R$ ${formatarMoeda(g.min)} a R$ ${formatarMoeda(g.max)}</div>
           <div class="item-meta">
             <strong>Prazo:</strong> ${g.prazo} meses | <strong>Lances:</strong> ${g.lance}<br>
@@ -521,6 +1242,7 @@
     function salvarGrupo() {
       const codigo = document.getElementById('grpCodigo').value.trim();
       const segmento = document.getElementById('grpSegmento').value;
+      const totalCotas = Number(document.getElementById('grpTotalCotas').value) || 1000;
       const min = lerMoeda(document.getElementById('grpMin').value);
       const max = lerMoeda(document.getElementById('grpMax').value);
       const prazo = Number(document.getElementById('grpPrazo').value);
@@ -533,7 +1255,7 @@
       }
 
       const grupos = carregarGrupos();
-      grupos.unshift({ id: Date.now(), codigo, segmento, min, max, prazo, lance, obs });
+      grupos.unshift({ id: Date.now(), codigo, segmento, totalCotas, min, max, prazo, lance, obs });
       localStorage.setItem('gestorai_grupos', JSON.stringify(grupos));
 
       document.getElementById('grpCodigo').value = '';
@@ -598,9 +1320,14 @@
                   <strong>Estratégia de Contemplação:</strong> ${g.lance}<br>
                   <em>${g.obs}</em>
                 </div>
-                <button class="btn btn-sm btn-green" onclick="enviarEstudoParaCarteira('${nome.replace(/'/g, "\\'")}', '${g.codigo.replace(/'/g, "\\'")}', ${credito}, ${g.prazo})">
-                  ➕ Salvar na Minha Carteira
-                </button>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button class="btn btn-sm btn-green" onclick="enviarEstudoParaCarteira('${nome.replace(/'/g, "\\'")}', '${g.codigo.replace(/'/g, "\\'")}', ${credito}, ${meiaParcelaEst}, ${g.prazo})">
+                    ✅ Fechou (Cliente Ativo)
+                  </button>
+                  <button class="btn btn-sm btn-blue" onclick="enviarEstudoParaProspeccao('${nome.replace(/'/g, "\\'")}', '${segmento}', ${credito}, '${g.codigo.replace(/'/g, "\\'")}')">
+                    💬 Em Negociação (Prospecção)
+                  </button>
+                </div>
               </div>
             `;
           }).join('')}
@@ -608,36 +1335,50 @@
       `;
     }
 
-    function enviarEstudoParaCarteira(nome, grupoCodigo, credito, prazo) {
+    function enviarEstudoParaCarteira(nome, grupoCodigo, credito, parcelaEst, prazo) {
+      prospectoEmConversaoId = null;
+      document.getElementById('avisoConversaoBanner').style.display = 'none';
       document.getElementById('cliNome').value = nome;
       document.getElementById('cliGrupo').value = grupoCodigo;
       document.getElementById('cliCota').value = '';
       document.getElementById('cliValorCota').value = formatarMoeda(credito);
+      document.getElementById('cliValorParcela').value = formatarMoeda(parcelaEst);
       document.getElementById('cliQtdParcelas').value = prazo;
       calcularDataFinal();
       abrirTela('tela-clientes', document.getElementById('nav-clientes'));
+      trocarSubAbaClientes('ativos');
       document.getElementById('cliCota').focus();
     }
 
-    // --- CARTEIRA PRIVADA DE CLIENTES ---
+    function enviarEstudoParaProspeccao(nome, segmento, credito, grupoCodigo) {
+      document.getElementById('prosNome').value = nome;
+      document.getElementById('prosInteresse').value = segmento;
+      document.getElementById('prosValorDesejado').value = formatarMoeda(credito);
+      document.getElementById('prosObsInicial').value = `Estudo gerado no sistema para ${grupoCodigo} (${segmento}) no valor de R$ ${formatarMoeda(credito)}.`;
+      abrirTela('tela-clientes', document.getElementById('nav-clientes'));
+      trocarSubAbaClientes('prospeccao');
+      document.getElementById('prosTelefone').focus();
+    }
+
+    // --- CARTEIRA PRIVADA: CLIENTES ATIVOS ---
     function carregarClientesDoConsultor() {
-      const consultor = document.getElementById('currentUser').value;
       const todos = JSON.parse(localStorage.getItem('gestorai_clientes') || '[]');
-      return todos.filter(c => c.consultor === consultor);
+      return todos.filter(c => c.consultor && c.consultor.toLowerCase() === usuarioLogado.toLowerCase());
     }
 
     function salvarCliente() {
-      const consultor = document.getElementById('currentUser').value;
       const nome = document.getElementById('cliNome').value.trim();
       const telefone = document.getElementById('cliTelefone').value.trim();
       const grupo = document.getElementById('cliGrupo').value.trim();
       const cota = document.getElementById('cliCota').value.trim();
       const valorCota = lerMoeda(document.getElementById('cliValorCota').value);
+      const valorParcela = lerMoeda(document.getElementById('cliValorParcela').value);
       const tipoParcela = document.getElementById('cliTipoParcela').value;
       const qtdParcelas = Number(document.getElementById('cliQtdParcelas').value);
       const dataPrimeira = document.getElementById('cliDataPrimeira').value;
       const dataUltima = document.getElementById('cliDataUltima').value;
       const statusBoleto = document.getElementById('cliStatusBoleto').value;
+      const observacao = document.getElementById('cliObservacao').value.trim();
 
       if (!nome || !grupo || !cota) {
         alert('Preencha pelo menos Nome do Cliente, Grupo e Cota.');
@@ -647,31 +1388,47 @@
       const todos = JSON.parse(localStorage.getItem('gestorai_clientes') || '[]');
       todos.unshift({
         id: Date.now(),
-        consultor,
+        consultor: usuarioLogado,
         nome,
         telefone,
         grupo,
         cota,
         valorCota,
+        valorParcela,
         tipoParcela,
         qtdParcelas,
         dataPrimeira,
         dataUltima,
-        statusBoleto
+        statusBoleto,
+        observacao
       });
       localStorage.setItem('gestorai_clientes', JSON.stringify(todos));
+
+      if (prospectoEmConversaoId !== null) {
+        const todosPros = JSON.parse(localStorage.getItem('gestorai_prospectos') || '[]');
+        const filtradosPros = todosPros.filter(p => p.id !== prospectoEmConversaoId);
+        localStorage.setItem('gestorai_prospectos', JSON.stringify(filtradosPros));
+        prospectoEmConversaoId = null;
+        document.getElementById('avisoConversaoBanner').style.display = 'none';
+      }
 
       document.getElementById('cliNome').value = '';
       document.getElementById('cliTelefone').value = '';
       document.getElementById('cliGrupo').value = '';
       document.getElementById('cliCota').value = '';
       document.getElementById('cliValorCota').value = '';
+      document.getElementById('cliValorParcela').value = '';
       document.getElementById('cliQtdParcelas').value = '';
       document.getElementById('cliDataPrimeira').value = '';
       document.getElementById('cliDataUltima').value = '';
+      document.getElementById('cliObservacao').value = '';
+      atualizarContadorObs();
 
       renderizarClientes();
-      alert(`Cliente salvo na carteira privada de ${consultor}!`);
+      renderizarProspectos();
+      atualizarListaContatosCopiloto();
+      verificarLembretes(false);
+      alert(`Cliente cadastrado na carteira privada de ${usuarioLogado}!`);
     }
 
     function alternarStatusBoleto(idCliente) {
@@ -681,15 +1438,18 @@
         todos[idx].statusBoleto = todos[idx].statusBoleto === 'Pago' ? 'Pendente' : 'Pago';
         localStorage.setItem('gestorai_clientes', JSON.stringify(todos));
         renderizarClientes();
+        verificarLembretes(false);
       }
     }
 
     function removerCliente(idCliente) {
-      if (!confirm('Remover este cliente da sua carteira?')) return;
+      if (!confirm('Remover este cliente ativo da sua carteira?')) return;
       const todos = JSON.parse(localStorage.getItem('gestorai_clientes') || '[]');
       const filtrados = todos.filter(c => c.id !== idCliente);
       localStorage.setItem('gestorai_clientes', JSON.stringify(filtrados));
       renderizarClientes();
+      atualizarListaContatosCopiloto();
+      verificarLembretes(false);
     }
 
     function renderizarClientes() {
@@ -697,13 +1457,14 @@
       const pagos = meusClientes.filter(c => c.statusBoleto === 'Pago').length;
       const pendentes = meusClientes.filter(c => c.statusBoleto !== 'Pago').length;
 
+      document.getElementById('countAtivosTab').innerText = meusClientes.length;
       document.getElementById('statTotalClientes').innerText = meusClientes.length;
       document.getElementById('statBoletosPagos').innerText = pagos;
       document.getElementById('statBoletosPendentes').innerText = pendentes;
 
       const container = document.getElementById('listaClientes');
       if (meusClientes.length === 0) {
-        container.innerHTML = `<p class="sub" style="margin-top:10px;">Nenhum cliente cadastrado ainda nesta carteira.</p>`;
+        container.innerHTML = `<p class="sub" style="margin-top:10px;">Nenhum cliente ativo cadastrado ainda na sua carteira.</p>`;
         return;
       }
 
@@ -716,10 +1477,12 @@
             <span class="badge dark">${c.tipoParcela || 'Parcela Reduzida'}</span>
             <div class="item-title">${c.nome} ${c.telefone ? '— ' + c.telefone : ''}</div>
             <div class="item-meta">
-              <strong>Grupo:</strong> ${c.grupo || '-'} | <strong>Cota:</strong> ${c.cota || '-'} | <strong>Valor da Cota:</strong> R$ ${formatarMoeda(c.valorCota)}<br>
+              <strong>Grupo:</strong> ${c.grupo || '-'} | <strong>Cota:</strong> ${c.cota || '-'}<br>
+              <strong>Valor da Cota:</strong> R$ ${formatarMoeda(c.valorCota)} | <strong>Valor da Parcela:</strong> R$ ${formatarMoeda(c.valorParcela)}<br>
               <strong>Plano:</strong> ${c.qtdParcelas || '-'} parcelas | <strong>1ª Parcela:</strong> ${formatarDataBR(c.dataPrimeira)} | <strong>Última Parcela:</strong> ${formatarDataBR(c.dataUltima)}
             </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            ${c.observacao ? `<div class="obs-cliente-box"><strong>Observações:</strong> ${c.observacao}</div>` : ''}
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
               <button class="btn btn-sm ${isPago ? 'btn-outline' : 'btn-green'}" onclick="alternarStatusBoleto(${c.id})">
                 ${isPago ? 'Marcar Pendente' : '✔ Confirmar Pagamento'}
               </button>
@@ -732,7 +1495,660 @@
       }).join('');
     }
 
-    // --- NAVEGAÇÃO E TROCA DE CONSULTOR ---
+    // --- CARTEIRA PRIVADA: PROSPECÇÃO (CLIENTES FUTUROS) ---
+    function carregarProspectosDoConsultor() {
+      const todos = JSON.parse(localStorage.getItem('gestorai_prospectos') || '[]');
+      return todos.filter(p => p.consultor && p.consultor.toLowerCase() === usuarioLogado.toLowerCase());
+    }
+
+    function salvarProspecto() {
+      const nome = document.getElementById('prosNome').value.trim();
+      const telefone = document.getElementById('prosTelefone').value.trim();
+      const interesse = document.getElementById('prosInteresse').value.trim();
+      const valorDesejado = lerMoeda(document.getElementById('prosValorDesejado').value);
+      const dataContato = document.getElementById('prosDataContato').value;
+      const obsInicial = document.getElementById('prosObsInicial').value.trim();
+
+      if (!nome) {
+        alert('Informe pelo menos o Nome do Interessado.');
+        return;
+      }
+
+      const historico = [];
+      if (obsInicial) {
+        historico.push({ dataHora: agoraFormatado(), texto: obsInicial });
+      }
+
+      const todos = JSON.parse(localStorage.getItem('gestorai_prospectos') || '[]');
+      todos.unshift({
+        id: Date.now(),
+        consultor: usuarioLogado,
+        nome,
+        telefone,
+        interesse,
+        valorDesejado,
+        dataContato,
+        historico
+      });
+      localStorage.setItem('gestorai_prospectos', JSON.stringify(todos));
+
+      document.getElementById('prosNome').value = '';
+      document.getElementById('prosTelefone').value = '';
+      document.getElementById('prosInteresse').value = '';
+      document.getElementById('prosValorDesejado').value = '';
+      document.getElementById('prosDataContato').value = '';
+      document.getElementById('prosObsInicial').value = '';
+
+      renderizarProspectos();
+      atualizarListaContatosCopiloto();
+      verificarLembretes(false);
+      alert(`Prospecto salvo na base de negociação de ${usuarioLogado}!`);
+    }
+
+    function adicionarNotaHistorico(idProspecto) {
+      const input = document.getElementById(`novaNota_${idProspecto}`);
+      const texto = input.value.trim();
+      if (!texto) return;
+
+      const todos = JSON.parse(localStorage.getItem('gestorai_prospectos') || '[]');
+      const idx = todos.findIndex(p => p.id === idProspecto);
+      if (idx !== -1) {
+        todos[idx].historico.unshift({ dataHora: agoraFormatado(), texto });
+        localStorage.setItem('gestorai_prospectos', JSON.stringify(todos));
+        renderizarProspectos();
+      }
+    }
+
+    function atualizarDataContatoProspecto(idProspecto, novaData) {
+      const todos = JSON.parse(localStorage.getItem('gestorai_prospectos') || '[]');
+      const idx = todos.findIndex(p => p.id === idProspecto);
+      if (idx !== -1) {
+        todos[idx].dataContato = novaData;
+        localStorage.setItem('gestorai_prospectos', JSON.stringify(todos));
+        renderizarProspectos();
+        verificarLembretes(false);
+      }
+    }
+
+    function adiarContatoUmDia(idProspecto) {
+      const todos = JSON.parse(localStorage.getItem('gestorai_prospectos') || '[]');
+      const idx = todos.findIndex(p => p.id === idProspecto);
+      if (idx !== -1) {
+        const novaData = somarDiasISO(todos[idx].dataContato, 1);
+        todos[idx].dataContato = novaData;
+        todos[idx].historico.unshift({
+          dataHora: agoraFormatado(),
+          texto: `Retorno adiado em 1 dia (reagendado para ${formatarDataBR(novaData)}).`
+        });
+        localStorage.setItem('gestorai_prospectos', JSON.stringify(todos));
+        renderizarProspectos();
+        verificarLembretes(true);
+      }
+    }
+
+    function converterProspectoEmComprador(idProspecto) {
+      const todos = JSON.parse(localStorage.getItem('gestorai_prospectos') || '[]');
+      const pros = todos.find(p => p.id === idProspecto);
+      if (!pros) return;
+
+      prospectoEmConversaoId = pros.id;
+      document.getElementById('avisoConversaoBanner').style.display = 'block';
+      document.getElementById('cliNome').value = pros.nome;
+      document.getElementById('cliTelefone').value = pros.telefone || '';
+      if (pros.valorDesejado) {
+        document.getElementById('cliValorCota').value = formatarMoeda(pros.valorDesejado);
+      }
+      if (pros.interesse) {
+        document.getElementById('cliObservacao').value = `Interesse inicial: ${pros.interesse}. `;
+        atualizarContadorObs();
+      }
+      
+      trocarSubAbaClientes('ativos');
+      document.getElementById('cliGrupo').focus();
+    }
+
+    function removerProspecto(idProspecto) {
+      if (!confirm('Excluir este prospecto da base de negociação?')) return;
+      const todos = JSON.parse(localStorage.getItem('gestorai_prospectos') || '[]');
+      const filtrados = todos.filter(p => p.id !== idProspecto);
+      localStorage.setItem('gestorai_prospectos', JSON.stringify(filtrados));
+      renderizarProspectos();
+      atualizarListaContatosCopiloto();
+      verificarLembretes(false);
+    }
+
+    function renderizarProspectos() {
+      const meusProspectos = carregarProspectosDoConsultor();
+      document.getElementById('countProspeccaoTab').innerText = meusProspectos.length;
+      document.getElementById('totalProspectosLista').innerText = meusProspectos.length;
+
+      const container = document.getElementById('listaProspectos');
+      if (meusProspectos.length === 0) {
+        container.innerHTML = `<p class="sub" style="margin-top:10px;">Nenhum cliente em prospecção cadastrado ainda.</p>`;
+        return;
+      }
+
+      const hoje = hojeISO(0);
+      const amanha = hojeISO(1);
+
+      container.innerHTML = meusProspectos.map(p => {
+        let badgeData = '';
+        if (p.dataContato) {
+          if (p.dataContato === hoje) {
+            badgeData = `<span class="badge warn">🔥 CONTATAR HOJE (${formatarDataBR(p.dataContato)})</span>`;
+          } else if (p.dataContato === amanha) {
+            badgeData = `<span class="badge blue">📅 CONTATAR AMANHÃ (${formatarDataBR(p.dataContato)})</span>`;
+          } else if (p.dataContato < hoje) {
+            badgeData = `<span class="badge">⚠️ CONTATO ATRASADO (${formatarDataBR(p.dataContato)})</span>`;
+          } else {
+            badgeData = `<span class="badge dark">📅 Retorno: ${formatarDataBR(p.dataContato)}</span>`;
+          }
+        }
+
+        const historicoHTML = (p.historico && p.historico.length > 0)
+          ? p.historico.map(h => `
+              <div class="historico-item">
+                <div class="historico-data">${h.dataHora}</div>
+                <div>${h.texto}</div>
+              </div>
+            `).join('')
+          : `<div style="color:var(--muted); font-style:italic;">Nenhuma anotação registrada ainda.</div>`;
+
+        return `
+          <div class="item-box prospecto-card">
+            <span class="badge blue">💬 EM NEGOCIAÇÃO</span>
+            ${badgeData}
+            <div class="item-title">${p.nome} ${p.telefone ? '— ' + p.telefone : ''}</div>
+            <div class="item-meta">
+              <strong>Interesse:</strong> ${p.interesse || 'Não especificado'} | <strong>Valor Desejado:</strong> R$ ${formatarMoeda(p.valorDesejado)}<br>
+              <div style="margin-top:6px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span><strong>Agendar/Alterar Retorno:</strong></span>
+                <input type="date" value="${p.dataContato || ''}" style="width:auto; padding:4px 8px; font-size:0.82rem;" onchange="atualizarDataContatoProspecto(${p.id}, this.value)">
+              </div>
+            </div>
+
+            <div class="historico-box">
+              <strong style="font-size:0.8rem; color:var(--text);">Histórico de Conversas:</strong>
+              ${historicoHTML}
+              <div class="add-nota-row">
+                <input type="text" id="novaNota_${p.id}" placeholder="Adicionar nova conversa ou observação...">
+                <button class="btn btn-sm btn-blue" style="margin-top:0;" onclick="adicionarNotaHistorico(${p.id})">+ Anotar</button>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+              <button class="btn btn-sm btn-green" onclick="converterProspectoEmComprador(${p.id})">
+                🏆 Tornar Cliente Comprador
+              </button>
+              <button class="btn btn-sm btn-outline" style="color:#6b7280; border-color:#d1d5db;" onclick="removerProspecto(${p.id})">
+                Excluir
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- MÓDULO DE SORTEIOS (LINK CAIXA CONFIGURÁVEL + COLAR RÁPIDO + CRUZAMENTO) ---
+    function obterUrlLoteriaCaixa() {
+      return localStorage.getItem('gestorai_url_loteria') || URL_LOTERIA_PADRAO;
+    }
+
+    function abrirSiteLoteriaCaixa() {
+      const url = obterUrlLoteriaCaixa();
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function alternarConfigLinkCaixa() {
+      const box = document.getElementById('boxConfigLinkCaixa');
+      box.classList.toggle('open');
+      if (box.classList.contains('open')) {
+        document.getElementById('inputUrlLoteriaCaixa').value = obterUrlLoteriaCaixa();
+      }
+    }
+
+    function salvarUrlLoteriaCaixa() {
+      const novaUrl = document.getElementById('inputUrlLoteriaCaixa').value.trim();
+      if (!novaUrl) {
+        alert('Informe um endereço URL válido.');
+        return;
+      }
+      localStorage.setItem('gestorai_url_loteria', novaUrl);
+      document.getElementById('boxConfigLinkCaixa').classList.remove('open');
+      alert('Link do site da Loteria Federal atualizado com sucesso!');
+    }
+
+    function restaurarUrlPadraoCaixa() {
+      localStorage.setItem('gestorai_url_loteria', URL_LOTERIA_PADRAO);
+      document.getElementById('inputUrlLoteriaCaixa').value = URL_LOTERIA_PADRAO;
+      alert('Link restaurado para o endereço padrão da Caixa!');
+    }
+
+    function extrairPremiosColados(texto) {
+      if (!texto || !texto.trim()) return;
+
+      const matchData = texto.match(/(\d{2})\/(\d{2})\/(\d{4})/);
+      if (matchData) {
+        document.getElementById('sortData').value = `${matchData[3]}-${matchData[2]}-${matchData[1]}`;
+      }
+
+      const textoSemDatas = texto.replace(/\d{2}\/\d{2}\/\d{4}/g, ' ').replace(/R\$\s*[\d\.,]+/gi, ' ');
+      const bilhetes = textoSemDatas.match(/\b\d{5,6}\b/g);
+
+      if (bilhetes && bilhetes.length > 0) {
+        for (let i = 0; i < 5; i++) {
+          if (bilhetes[i]) {
+            document.getElementById(`sortP${i + 1}`).value = bilhetes[i];
+          }
+        }
+      }
+    }
+
+    function carregarSorteios() {
+      return JSON.parse(localStorage.getItem('gestorai_sorteios') || '[]');
+    }
+
+    function calcularCotaAdemicon(numeroPremioStr, tamanhoGrupo) {
+      const limpo = String(numeroPremioStr || '').replace(/\D/g, '');
+      if (!limpo) return null;
+      const digitos = tamanhoGrupo >= 2000 ? 4 : 3;
+      const trecho = limpo.slice(-digitos);
+      let num = parseInt(trecho, 10);
+      while (num > tamanhoGrupo) {
+        num -= tamanhoGrupo;
+      }
+      if (num === 0) num = tamanhoGrupo;
+      return num;
+    }
+
+    function calcularDistanciaCircular(cotaCliente, cotaAlvo, tamanhoGrupo) {
+      const diffDireta = Math.abs(cotaCliente - cotaAlvo);
+      const diffCircular = tamanhoGrupo - diffDireta;
+      return Math.min(diffDireta, diffCircular);
+    }
+
+    function registrarEConferirSorteio() {
+      const dataSorteio = document.getElementById('sortData').value;
+      const p1 = document.getElementById('sortP1').value.trim();
+      const p2 = document.getElementById('sortP2').value.trim();
+      const p3 = document.getElementById('sortP3').value.trim();
+      const p4 = document.getElementById('sortP4').value.trim();
+      const p5 = document.getElementById('sortP5').value.trim();
+
+      if (!dataSorteio || !p1) {
+        alert('Informe a Data do Sorteio e pelo menos o número do 1º Prêmio.');
+        return;
+      }
+
+      const premiosBrutos = [p1, p2, p3, p4, p5];
+
+      const novoSorteio = {
+        id: Date.now(),
+        dataSorteio,
+        premiosBrutos
+      };
+
+      const historico = carregarSorteios();
+      historico.unshift(novoSorteio);
+      const historicoLimitado = historico.slice(0, 12);
+      localStorage.setItem('gestorai_sorteios', JSON.stringify(historicoLimitado));
+
+      document.getElementById('sortColarTexto').value = '';
+      renderizarHistoricoSorteios();
+      exibirConferenciaSorteio(novoSorteio);
+    }
+
+    function conferirSorteioDoHistorico(idSorteio) {
+      const historico = carregarSorteios();
+      const sorteio = historico.find(s => s.id === idSorteio);
+      if (sorteio) {
+        exibirConferenciaSorteio(sorteio);
+        document.getElementById('resultadoSorteioArea').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function removerSorteioHistorico(idSorteio) {
+      if (!confirm('Remover este sorteio do histórico?')) return;
+      const filtrados = carregarSorteios().filter(s => s.id !== idSorteio);
+      localStorage.setItem('gestorai_sorteios', JSON.stringify(filtrados));
+      renderizarHistoricoSorteios();
+    }
+
+    function exibirConferenciaSorteio(sorteio) {
+      const area = document.getElementById('resultadoSorteioArea');
+      const meusClientes = carregarClientesDoConsultor();
+
+      const analiseClientes = meusClientes.map(c => {
+        const numCota = parseInt(String(c.cota || '').replace(/\D/g, ''), 10);
+        const tamanhoGrupo = obterTotalCotasDoGrupo(c.grupo);
+        const padLen = tamanhoGrupo >= 2000 ? 4 : 3;
+        const fmtCota = n => (n !== null ? String(n).padStart(padLen, '0') : '--');
+
+        const cotasDoGrupo = sorteio.premiosBrutos.map(num => calcularCotaAdemicon(num, tamanhoGrupo));
+        const cotaP1 = cotasDoGrupo[0];
+
+        if (!numCota || isNaN(numCota)) {
+          return { cliente: c, numCota: null, tamanhoGrupo, cotaP1, fmtCota, distanciaP1: 999999, premioBatido: null };
+        }
+
+        const idxPremio = cotasDoGrupo.findIndex(cp => cp === numCota);
+        const premioBatido = idxPremio !== -1 ? idxPremio + 1 : null;
+        const distanciaP1 = cotaP1 !== null ? calcularDistanciaCircular(numCota, cotaP1, tamanhoGrupo) : 999999;
+
+        return { cliente: c, numCota, tamanhoGrupo, cotaP1, fmtCota, distanciaP1, premioBatido };
+      }).sort((a, b) => a.distanciaP1 - b.distanciaP1);
+
+      const clientesHTML = meusClientes.length === 0
+        ? `<p class="sub">Você ainda não possui clientes ativos cadastrados na sua carteira para cruzar com este sorteio.</p>`
+        : analiseClientes.map(item => {
+            if (item.numCota === null) {
+              return `
+                <div class="item-box">
+                  <div class="item-title">${item.cliente.nome} (${item.cliente.grupo})</div>
+                  <div class="item-meta">Cota "${item.cliente.cota}" sem número válido para comparação.</div>
+                </div>
+              `;
+            }
+            const isContempladoDireto = item.premioBatido !== null;
+            const isMuitoProximo = !isContempladoDireto && item.distanciaP1 <= 15;
+            let badgeHtml = `<span class="badge dark">Distância ao 1º Prêmio: ${item.distanciaP1} cota(s)</span>`;
+            if (isContempladoDireto) {
+              badgeHtml = `<span class="badge green">🏆 BATEU NO ${item.premioBatido}º PRÊMIO!</span>`;
+            } else if (isMuitoProximo) {
+              badgeHtml = `<span class="badge warn">🔥 ZONA QUENTE (${item.distanciaP1} de distância do 1º Prêmio)</span>`;
+            }
+
+            return `
+              <div class="item-box ${isContempladoDireto ? 'match-top' : ''}">
+                ${badgeHtml}
+                <span class="badge dark">Base ${item.tamanhoGrupo.toLocaleString('pt-BR')} cotas</span>
+                <div class="item-title">${item.cliente.nome} — ${item.cliente.grupo} | Cota ${item.fmtCota(item.numCota)}</div>
+                <div class="item-meta">
+                  <strong>Cota Apurada 1º Prêmio neste Grupo:</strong> ${item.fmtCota(item.cotaP1)} | <strong>Diferença:</strong> ${item.distanciaP1} posição(ões) (+1/-1)<br>
+                  <em>${isContempladoDireto
+                    ? 'Atenção: Cota coincidiu exatamente com o número apurado na Loteria Federal!'
+                    : (isMuitoProximo
+                        ? 'Excelente posição para desempate de Lance Fixo ou sequência vizinha!'
+                        : 'Acompanhar próximas extrações para lance.')}</em>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      area.innerHTML = `
+        <div class="card">
+          <h2>Extração Conferida — ${formatarDataBR(sorteio.dataSorteio)}</h2>
+          <p class="sub">Números oficiais da Loteria Federal registrados nesta extração:</p>
+          
+          <div class="cotas-apuradas-bar">
+            ${sorteio.premiosBrutos.map((num, i) => `
+              <div class="cota-pill ${i === 0 ? 'premio1' : ''}">
+                <small>${i + 1}º Prêmio</small>
+                <strong>${num || '--'}</strong>
+                <span>${num ? 'Final ' + num.slice(-3) : ''}</span>
+              </div>
+            `).join('')}
+          </div>
+
+          <h3 style="font-size:1rem; margin:14px 0 6px; color:var(--text);">Cruzamento Automático com Seus Clientes (${usuarioLogado})</h3>
+          ${clientesHTML}
+        </div>
+      `;
+    }
+
+    function renderizarHistoricoSorteios() {
+      const historico = carregarSorteios();
+      document.getElementById('totalHistoricoSorteios').innerText = historico.length;
+      const container = document.getElementById('listaHistoricoSorteios');
+
+      if (historico.length === 0) {
+        container.innerHTML = `<p class="sub" style="margin-top:8px;">Nenhum sorteio registrado ainda. Preencha acima para iniciar o histórico de 12 extrações.</p>`;
+        return;
+      }
+
+      container.innerHTML = historico.map(s => {
+        const resumoPremios = s.premiosBrutos
+          .map((n, idx) => n ? `${idx + 1}º: <strong>${n}</strong>` : null)
+          .filter(Boolean)
+          .join(' | ');
+        return `
+          <div class="item-box">
+            <span class="badge blue">📅 ${formatarDataBR(s.dataSorteio)}</span>
+            <div class="item-meta" style="margin-top:4px;">
+              <strong>Prêmios LF:</strong> ${resumoPremios}
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+              <button class="btn btn-sm btn-blue" onclick="conferirSorteioDoHistorico(${s.id})">
+                🔍 Conferir Meus Clientes
+              </button>
+              <button class="btn btn-sm btn-outline" style="color:#6b7280; border-color:#d1d5db;" onclick="removerSorteioHistorico(${s.id})">
+                Excluir
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- MÓDULO COPILOTO IA (WHATSAPP & ANÚNCIOS) ---
+    function atualizarOpcoesCopiloto() {
+      const tipo = document.getElementById('copTipo').value;
+      const selectCenario = document.getElementById('copCenario');
+      const rowCliente = document.getElementById('copDadosClienteRow');
+      const btnWhats = document.getElementById('btnAbrirWhatsCopiloto');
+
+      if (tipo === 'whatsapp') {
+        rowCliente.style.display = 'grid';
+        btnWhats.style.display = 'inline-block';
+        selectCenario.innerHTML = `
+          <option value="followup">Retomada de Prospecção (Cliente em Negociação)</option>
+          <option value="boleto">Envio / Lembrete Amigável de Boleto</option>
+          <option value="assembleia">Aviso de Assembleia / Oportunidade de Lance</option>
+          <option value="objecao_juros">Quebra de Objeção: Consórcio vs Financiamento</option>
+        `;
+      } else {
+        rowCliente.style.display = 'none';
+        btnWhats.style.display = 'none';
+        selectCenario.innerHTML = `
+          <option value="ads_imovel">Anúncio Imóvel / Construção (Parcela Reduzida)</option>
+          <option value="ads_veiculo">Anúncio Troca de Carro / Sem Juros de Banco</option>
+          <option value="ads_investimento">Anúncio Alavancagem Patrimonial / Investidor</option>
+        `;
+      }
+    }
+
+    function atualizarListaContatosCopiloto() {
+      if (!usuarioLogado) return;
+      const select = document.getElementById('copSelectContato');
+      const ativos = carregarClientesDoConsultor();
+      const prospectos = carregarProspectosDoConsultor();
+
+      let options = `<option value="">-- Digitar manualmente abaixo --</option>`;
+      if (prospectos.length > 0) {
+        options += `<optgroup label="💬 Prospecção (Em Negociação)">` +
+          prospectos.map(p => `<option value="pros_${p.id}">${p.nome} (${p.interesse || 'Interessado'})</option>`).join('') +
+          `</optgroup>`;
+      }
+      if (ativos.length > 0) {
+        options += `<optgroup label="✅ Clientes Ativos">` +
+          ativos.map(c => `<option value="cli_${c.id}">${c.nome} (${c.grupo} - Cota ${c.cota})</option>`).join('') +
+          `</optgroup>`;
+      }
+      select.innerHTML = options;
+    }
+
+    function preencherDadosCopiloto() {
+      const val = document.getElementById('copSelectContato').value;
+      telefoneCopilotoAtual = '';
+      if (!val) return;
+
+      const [tipo, idStr] = val.split('_');
+      const id = Number(idStr);
+
+      if (tipo === 'pros') {
+        const p = carregarProspectosDoConsultor().find(item => item.id === id);
+        if (p) {
+          document.getElementById('copNome').value = p.nome;
+          document.getElementById('copObjetivo').value = p.interesse || '';
+          document.getElementById('copValor').value = p.valorDesejado ? formatarMoeda(p.valorDesejado) : '';
+          telefoneCopilotoAtual = (p.telefone || '').replace(/\D/g, '');
+        }
+      } else if (tipo === 'cli') {
+        const c = carregarClientesDoConsultor().find(item => item.id === id);
+        if (c) {
+          document.getElementById('copNome').value = c.nome;
+          document.getElementById('copObjetivo').value = `${c.grupo} - Cota ${c.cota}`;
+          document.getElementById('copValor').value = c.valorParcela ? formatarMoeda(c.valorParcela) : formatarMoeda(c.valorCota);
+          const diaVenc = c.dataPrimeira ? c.dataPrimeira.split('-')[2] : '';
+          document.getElementById('copDetalhe').value = diaVenc ? `Vencimento dia ${diaVenc}` : '';
+          telefoneCopilotoAtual = (c.telefone || '').replace(/\D/g, '');
+        }
+      }
+    }
+
+    function gerarTextoCopiloto() {
+      const tipo = document.getElementById('copTipo').value;
+      const cenario = document.getElementById('copCenario').value;
+      const nome = document.getElementById('copNome').value.trim() || 'tudo bem';
+      const primeiroNome = nome.split(' ')[0];
+      const objetivo = document.getElementById('copObjetivo').value.trim() || 'seu projeto';
+      const valor = document.getElementById('copValor').value.trim();
+      const valorTxt = valor ? `R$ ${valor}` : 'o valor planejado';
+      const detalhe = document.getElementById('copDetalhe').value.trim();
+
+      let texto = '';
+
+      if (tipo === 'whatsapp') {
+        if (cenario === 'followup') {
+          texto = `Olá, ${primeiroNome}! Tudo bem por aí?\n\nEstava revisando aqui o seu estudo para *${objetivo}* (${valorTxt}) e surgiu uma condição excelente nos grupos vigentes desta semana aqui na Ademicon.\n\n${detalhe ? `Lembrei do que conversamos (${detalhe}) e ` : ''}consegui simular um cenário com parcela reduzida até a contemplação que encaixa certinho no seu planejamento.\n\nPosso te mandar os números atualizados por aqui mesmo para você dar uma olhada sem compromisso?`;
+        } else if (cenario === 'boleto') {
+          texto = `Olá, ${primeiroNome}! Tudo bem?\n\nPassando apenas para te lembrar com antecedência sobre a parcela deste mês referente à sua cota (${objetivo})${valor ? ` no valor de *${valorTxt}*` : ''}${detalhe ? ` (${detalhe})` : ''}.\n\nManter o pagamento em dia garante sua participação ativa nos sorteios da Loteria Federal e nas ofertas de lance desta assembleia!\n\nQualquer dúvida ou se precisar da 2ª via do boleto, é só me chamar aqui.`;
+        } else if (cenario === 'assembleia') {
+          texto = `Olá, ${primeiroNome}! Tudo bem?\n\nPassando para avisar que o calendário da próxima assembleia do seu grupo (${objetivo}) já está aberto para registro de lances!\n\n${detalhe ? `Observação: ${detalhe}.\n\n` : ''}Se você estiver pensando em acelerar a sua contemplação este mês (seja com recurso próprio ou lance embutido da própria carta), me avise agora que eu já calculo o percentual estratégico e registro o lance para você no sistema.`;
+        } else if (cenario === 'objecao_juros') {
+          texto = `Olá, ${primeiroNome}! Entendo perfeitamente o seu ponto.\n\nA grande diferença do consórcio planejado na Ademicon para o financiamento bancário é que, no financiamento, você acaba pagando praticamente *dois bens* por conta dos juros compostos.\n\nNo plano de *${objetivo}* (${valorTxt}), você não paga juros, pode usar a *parcela reduzida* até ser contemplado e ainda tem flexibilidade para usar lance embutido ou FGTS (no caso de imóvel).${detalhe ? ` (${detalhe})` : ''}\n\nQuer que eu te mostre lado a lado a economia real no seu bolso?`;
+        }
+      } else {
+        if (cenario === 'ads_imovel') {
+          texto = `🏡 SAIA DO ALUGUEL OU CONSTRUA SEM PAGAR JUROS ABUSIVOS DE BANCO!\n\nPlaneje a compra da sua casa, terreno ou construção (${valorTxt}) com parcelas reduzidas até a contemplação na Ademicon.\n\n✅ Sem juros e sem entrada obrigatória\n✅ Possibilidade de usar seu FGTS\n✅ Poder de compra à vista na hora de negociar o imóvel\n${detalhe ? `✅ ${detalhe}\n` : ''}\n👇 Clique em "Saiba Mais" e receba uma simulação personalizada agora mesmo no WhatsApp!`;
+        } else if (cenario === 'ads_veiculo') {
+          texto = `🚗 TROQUE DE CARRO DE FORMA INTELIGENTE E SEM ENTRADA!\n\nChega de perder dinheiro com taxas altas de financiamento. Conquiste seu veículo (${valorTxt}) com planejamento, transparência e parcelas que cabem no seu orçamento.\n\n✅ Parcela reduzida até a contemplação\n✅ Possibilidade de usar parte da própria carta como lance\n✅ Escolha o carro novo ou seminovo que quiser\n${detalhe ? `✅ ${detalhe}\n` : ''}\n📲 Toque no botão abaixo e peça sua simulação gratuita!`;
+        } else if (cenario === 'ads_investimento') {
+          texto = `📈 ALAVANCAGEM PATRIMONIAL: MULTIPLIQUE SEU PATRIMÔNIO COM CONSÓRCIO!\n\nDescubra como investidores estão usando cartas de crédito (${valorTxt}) para construir renda com imóveis ou ampliar capital sem descapitalizar o caixa.\n\n✅ Custo administrativo muito abaixo de qualquer linha de crédito\n✅ Estratégia de lance embutido para acelerar a contemplação\n✅ Gestão consultiva completa do início à entrega do crédito\n${detalhe ? `✅ ${detalhe}\n` : ''}\n👇 Fale com um especialista e receba um estudo de viabilidade!`;
+        }
+      }
+
+      document.getElementById('textoGeradoCopiloto').innerText = texto;
+      document.getElementById('areaResultadoCopiloto').style.display = 'block';
+    }
+
+    function copiarTextoCopiloto() {
+      const texto = document.getElementById('textoGeradoCopiloto').innerText;
+      navigator.clipboard.writeText(texto).then(() => {
+        alert('Texto copiado! Agora é só colar no WhatsApp ou no Gerenciador de Anúncios.');
+      });
+    }
+
+    function abrirWhatsAppCopiloto() {
+      const texto = encodeURIComponent(document.getElementById('textoGeradoCopiloto').innerText);
+      let fone = telefoneCopilotoAtual;
+      if (fone && !fone.startsWith('55')) {
+        fone = '55' + fone;
+      }
+      const url = fone ? `https://wa.me/${fone}?text=${texto}` : `https://wa.me/?text=${texto}`;
+      window.open(url, '_blank');
+    }
+
+    // --- POP-UP DE LEMBRETES (PROSPECÇÃO HOJE/AMANHÃ + ADIAR 1 DIA + BOLETOS EM 3 DIAS) ---
+    function verificarLembretes(forcarAbertura = false) {
+      if (!usuarioLogado) return;
+      document.getElementById('modalConsultorNome').innerText = usuarioLogado;
+
+      const hoje = hojeISO(0);
+      const amanha = hojeISO(1);
+
+      const meusProspectos = carregarProspectosDoConsultor();
+      const contatosAlertar = meusProspectos.filter(p => p.dataContato && p.dataContato <= amanha);
+
+      const diasAlvo = [];
+      for (let i = 0; i <= 3; i++) {
+        const iso = hojeISO(i);
+        diasAlvo.push({ dia: Number(iso.split('-')[2]), offset: i, dataBR: formatarDataBR(iso) });
+      }
+
+      const meusClientes = carregarClientesDoConsultor();
+      const boletosAlertar = [];
+      meusClientes.forEach(c => {
+        if (c.statusBoleto !== 'Pago' && c.dataPrimeira) {
+          const diaVenc = Number(c.dataPrimeira.split('-')[2]);
+          const match = diasAlvo.find(d => d.dia === diaVenc);
+          if (match) {
+            boletosAlertar.push({ cliente: c, offset: match.offset, dataBR: match.dataBR });
+          }
+        }
+      });
+
+      const totalAvisos = contatosAlertar.length + boletosAlertar.length;
+      document.getElementById('badgeAvisos').innerText = totalAvisos;
+
+      if (totalAvisos === 0 && !forcarAbertura) {
+        fecharModalLembretes();
+        return;
+      }
+
+      let html = '';
+
+      if (contatosAlertar.length > 0) {
+        html += `<div class="alerta-secao">
+          <h4>💬 Contatos Agendados (Prospecção)</h4>
+          ${contatosAlertar.map(p => {
+            let statusDia = p.dataContato === hoje ? 'HOJE' : (p.dataContato === amanha ? 'AMANHÃ' : 'ATRASADO');
+            const ultimaNota = (p.historico && p.historico.length > 0) ? p.historico[0].texto : 'Sem observações';
+            return `
+              <div class="alerta-item contato">
+                <strong>[${statusDia} - ${formatarDataBR(p.dataContato)}] ${p.nome}</strong> ${p.telefone ? '(' + p.telefone + ')' : ''}<br>
+                <span>Interesse: <strong>${p.interesse || '-'}</strong> | Valor: <strong>R$ ${formatarMoeda(p.valorDesejado)}</strong></span><br>
+                <em>Última nota: "${ultimaNota}"</em>
+                <div style="margin-top:6px;">
+                  <button class="btn btn-sm btn-warn" style="margin-top:0; padding:5px 10px; font-size:0.78rem;" onclick="adiarContatoUmDia(${p.id})">
+                    ⏭ Adiar 1 dia
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>`;
+      }
+
+      if (boletosAlertar.length > 0) {
+        html += `<div class="alerta-secao">
+          <h4>📄 Boletos a Vencer (Próximos 3 dias)</h4>
+          ${boletosAlertar.map(item => {
+            const quando = item.offset === 0 ? 'Vence HOJE' : (item.offset === 1 ? 'Vence AMANHÃ' : `Vence em ${item.offset} dias`);
+            return `
+              <div class="alerta-item boleto">
+                <strong>[${quando} - ${item.dataBR}] ${item.cliente.nome}</strong><br>
+                Grupo: ${item.cliente.grupo} | Cota: ${item.cliente.cota}<br>
+                Crédito: R$ ${formatarMoeda(item.cliente.valorCota)} | Parcela: <strong>R$ ${formatarMoeda(item.cliente.valorParcela)}</strong>
+              </div>
+            `;
+          }).join('')}
+        </div>`;
+      }
+
+      if (totalAvisos === 0 && forcarAbertura) {
+        html = `<p class="sub">Nenhum contato agendado para hoje/amanhã e nenhum boleto pendente vencendo nos próximos 3 dias.</p>`;
+      }
+
+      document.getElementById('conteudoModalLembretes').innerHTML = html;
+      document.getElementById('modalLembretes').classList.add('open');
+    }
+
+    function fecharModalLembretes() {
+      document.getElementById('modalLembretes').classList.remove('open');
+    }
+
+    // --- NAVEGAÇÃO ---
     function abrirTela(idTela, botaoClicado) {
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
@@ -740,15 +2156,25 @@
       botaoClicado.classList.add('active');
     }
 
-    function trocarUsuario() {
-      const usuario = document.getElementById('currentUser').value;
-      document.getElementById('nomeConsultorBadge').innerText = usuario;
-      renderizarClientes();
+    function trocarSubAbaClientes(qual) {
+      document.getElementById('subtab-ativos').classList.remove('active');
+      document.getElementById('subtab-prospeccao').classList.remove('active');
+      document.getElementById('view-ativos').classList.remove('active');
+      document.getElementById('view-prospeccao').classList.remove('active');
+
+      document.getElementById(`subtab-${qual}`).classList.add('active');
+      document.getElementById(`view-${qual}`).classList.add('active');
     }
 
-    // Inicializa telas
-    renderizarGrupos();
-    renderizarClientes();
+    // Verifica se já existe sessão ativa ao carregar a página
+    window.addEventListener('DOMContentLoaded', () => {
+      carregarUsuarios();
+      const sessaoSalva = sessionStorage.getItem('gestorai_sessao');
+      if (sessaoSalva) {
+        usuarioLogado = sessaoSalva;
+        iniciarSessaoApp();
+      }
+    });
   </script>
 </body>
 </html>
