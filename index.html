@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Ademicon • Gestor AI v1.6</title>
+  <title>Ademicon • Gestor AI v1.7</title>
   <style>
     :root {
       --primary: #b91c1c;
@@ -76,7 +76,7 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* LOGOTIPO OFICIAL ADEMICON + GESTOR AI v1.6 LADO A LADO */
+    /* LOGOTIPO OFICIAL ADEMICON + GESTOR AI v1.7 LADO A LADO */
     .brand-inline-header {
       display: flex;
       align-items: center;
@@ -295,6 +295,16 @@
     .cpf-found-alert {
       background: var(--info-bg);
       border: 1px solid var(--info);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+    .cpf-conflict-alert {
+      background: var(--warn-bg);
+      border: 1.5px solid var(--warn);
       color: var(--text);
       border-radius: 8px;
       padding: 10px 12px;
@@ -670,6 +680,8 @@
     .alerta-item.contato { background: var(--info-bg); border-left: 4px solid var(--info); }
     .alerta-item.boleto { background: var(--warn-bg); border-left: 4px solid var(--warn); }
     .alerta-item.assembleia { background: var(--purple-bg); border-left: 4px solid var(--purple); }
+    .alerta-item.solicitacao { background: #fef2f2; border-left: 4px solid var(--primary); }
+    body.dark-mode .alerta-item.solicitacao { background: #450a0a; }
 
     .detalhe-grid {
       display: grid;
@@ -757,7 +769,7 @@
   <div id="cloudLoader" class="cloud-loader">
     <div class="spinner"></div>
     <strong>Conectando ao Banco de Dados na Nuvem...</strong>
-    <span style="font-size:0.85rem; opacity:0.85;">Ademicon • Gestor AI v1.6</span>
+    <span style="font-size:0.85rem; opacity:0.85;">Ademicon • Gestor AI v1.7</span>
   </div>
 
   <!-- TELA DE AUTENTICAÇÃO ÚNICA (APENAS LOGIN) -->
@@ -780,7 +792,7 @@
           </div>
           <div class="gestor-side-label login-side">
             <span>Gestor AI</span>
-            <span class="version-tag login-v">v1.6</span>
+            <span class="version-tag login-v">v1.7</span>
           </div>
         </div>
         <p>Acesso Sincronizado na Nuvem • Carteira de Consórcios</p>
@@ -806,15 +818,26 @@
   <!-- SISTEMA PRINCIPAL (EXIBIDO APÓS LOGIN) -->
   <div id="appContainer" style="display:none;">
 
-    <!-- POP-UP DE LEMBRETES AUTOMÁTICOS -->
+    <!-- POP-UP DE LEMBRETES AUTOMÁTICOS + SOLICITAÇÕES DE AUTORIZAÇÃO (ADM) -->
     <div id="modalLembretes" class="modal-overlay">
       <div class="modal-box">
         <div class="modal-header">
-          <h3>🔔 Agenda & Avisos (<span id="modalConsultorNome"></span>)</h3>
+          <h3>🔔 Agenda, Avisos & Autorizações (<span id="modalConsultorNome"></span>)</h3>
           <button onclick="fecharModalLembretes()" style="background:none;border:none;font-size:1.3rem;color:var(--text);cursor:pointer;">✖</button>
         </div>
         <div id="conteudoModalLembretes"></div>
         <button class="btn" onclick="fecharModalLembretes()">Entendi, ir para o sistema</button>
+      </div>
+    </div>
+
+    <!-- MODAL DE CONFLITO DE CARTEIRA (QUANDO CLIENTE JÁ É DE OUTRO CONSULTOR) -->
+    <div id="modalConflitoCarteira" class="modal-overlay">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3>⚠️ Cliente Já Pertence a Outro Consultor</h3>
+          <button onclick="fecharModalConflitoCarteira()" style="background:none;border:none;font-size:1.3rem;color:var(--text);cursor:pointer;">✖</button>
+        </div>
+        <div id="conteudoConflitoCarteira"></div>
       </div>
     </div>
 
@@ -905,10 +928,10 @@
         </div>
 
         <div id="secaoConfigAdm" class="config-section" style="display:none; border-color:var(--primary);">
-          <h4 style="color:var(--primary);">👑 Administração da Equipe (ADM)</h4>
-          <p style="font-size:0.82rem; color:var(--muted); margin-bottom:8px;">Cadastre novos consultores, defina senhas e escolha quem terá permissão de Administrador.</p>
+          <h4 style="color:var(--primary);">👑 Administração da Equipe & Autorizações (ADM)</h4>
+          <p style="font-size:0.82rem; color:var(--muted); margin-bottom:8px;">Cadastre consultores, defina perfis ADM e aprove ou recuse pedidos de clientes compartilhados.</p>
           <button class="btn btn-dark" onclick="fecharModalConfiguracoes(); abrirModalAdmUsuarios();">
-            👥 Abrir Gestão de Consultores e Senhas (ADM)
+            👥 Abrir Gestão de Consultores e Autorizações (<span id="badgeSolicitacoesConfig">0</span>)
           </button>
         </div>
 
@@ -916,14 +939,18 @@
       </div>
     </div>
 
-    <!-- MODAL EXCLUSIVO DO ADMINISTRADOR (CADASTRO DE USUÁRIOS E PERFIL ADM) -->
+    <!-- MODAL EXCLUSIVO DO ADMINISTRADOR (SOLICITAÇÕES PENDENTES + CADASTRO DE USUÁRIOS) -->
     <div id="modalAdmUsuarios" class="modal-overlay">
       <div class="modal-box">
         <div class="modal-header">
-          <h3>👥 Gestão de Consultores & Perfis (ADM)</h3>
+          <h3>👥 Gestão de Equipe & Autorizações (ADM)</h3>
           <button onclick="fecharModalAdmUsuarios()" style="background:none;border:none;font-size:1.3rem;color:var(--text);cursor:pointer;">✖</button>
         </div>
-        <p class="sub">Cadastre consultores e defina quem terá perfil <strong>Administrador (ADM)</strong> para acessar o controle de metas e equipe.</p>
+
+        <!-- FILA DE SOLICITAÇÕES DE AUTORIZAÇÃO DE CLIENTES EM CONFLITO -->
+        <div id="admAreaSolicitacoes" style="margin-bottom:16px;"></div>
+
+        <p class="sub">Cadastre consultores e defina quem terá perfil <strong>Administrador (ADM)</strong> para acessar o controle de metas, autorizações e equipe.</p>
 
         <div class="form-grid">
           <div>
@@ -938,7 +965,7 @@
             <label>Perfil de Acesso</label>
             <select id="admNovoPerfil">
               <option value="consultor">👤 Consultor (Vê apenas a própria carteira)</option>
-              <option value="adm">👑 Administrador / Gestor (Acesso ao Dashboard de Metas + Usuários)</option>
+              <option value="adm">👑 Administrador / Gestor (Acesso ao Dashboard de Metas + Autorizações)</option>
             </select>
           </div>
         </div>
@@ -951,7 +978,7 @@
       </div>
     </div>
 
-    <!-- BARRA SUPERIOR COM LOGOTIPO OFICIAL ADEMICON À ESQUERDA E GESTOR AI v1.6 AO LADO -->
+    <!-- BARRA SUPERIOR COM LOGOTIPO OFICIAL ADEMICON À ESQUERDA E GESTOR AI v1.7 AO LADO -->
     <header>
       <div class="brand-inline-header">
         <div class="ademicon-official-pill" title="Ademicon Consórcio e Investimento">
@@ -968,14 +995,14 @@
         </div>
         <div class="gestor-side-label">
           <span>Gestor AI</span>
-          <span class="version-tag">v1.6</span>
+          <span class="version-tag">v1.7</span>
           <span id="cloudStatusBadge" class="cloud-badge">☁️ Online</span>
         </div>
       </div>
 
       <div class="header-actions">
         <button class="btn-header" onclick="abrirModalConfiguracoes()" title="Configurações, Tema, Zoom e ADM">⚙️ Config</button>
-        <button class="btn-header" onclick="verificarLembretes(true)" title="Ver avisos de hoje">🔔 <span id="badgeAvisos">0</span></button>
+        <button class="btn-header" onclick="verificarLembretes(true)" title="Ver avisos e autorizações">🔔 <span id="badgeAvisos">0</span></button>
         <span class="user-pill">👤 <span id="headerUserNome"></span></span>
         <button class="btn-header" onclick="realizarLogout()" title="Sair da conta">Sair</button>
       </div>
@@ -1033,7 +1060,7 @@
         <div id="view-ativos" class="subview active">
           <div class="card">
             <h2>Clientes Ativos: <span id="nomeConsultorBadge"></span></h2>
-            <p class="sub">Comece digitando o <strong>CPF/CNPJ</strong>. Se o cliente já existir na sua base, o sistema vincula o novo contrato à mesma ficha sem duplicar o cadastro.</p>
+            <p class="sub">Comece digitando o <strong>CPF/CNPJ</strong>. Se o cliente já existir na sua base, vincula o novo contrato; se pertencer a outro consultor, exige autorização do ADM.</p>
 
             <div class="resumo-bar">
               <div class="resumo-stat">
@@ -1055,7 +1082,7 @@
             </div>
 
             <div class="cpf-lookup-box">
-              <label style="color:var(--primary); font-weight:800;">1. CPF ou CNPJ do Cliente (Obrigatório — Verifica Cadastro Existente)</label>
+              <label style="color:var(--primary); font-weight:800;">1. CPF ou CNPJ do Cliente (Obrigatório — Verifica Cadastro Existente na Equipe)</label>
               <input type="text" id="cliCpf" maxlength="18" placeholder="Digite o CPF (000.000.000-00) ou CNPJ" oninput="aoDigitarCpfCliente(this)">
               <div id="boxStatusCpfCliente"></div>
             </div>
@@ -1175,7 +1202,7 @@
         <div id="view-prospeccao" class="subview">
           <div class="card">
             <h2>Cadastrar Prospecção (Em Contato)</h2>
-            <p class="sub">Registre novos interessados ou clientes ativos que estão negociando uma nova cota. Ao fechar, o histórico de conversas migra para o novo contrato.</p>
+            <p class="sub">Registre novos interessados. Se o cliente já estiver na carteira de outro consultor, o sistema notifica você e envia pedido de autorização ao ADM.</p>
 
             <div class="form-grid">
               <div>
@@ -1183,7 +1210,7 @@
                 <input type="text" id="prosNome" placeholder="Ex: Carlos Andrade">
               </div>
               <div>
-                <label>CPF / CNPJ (Opcional — Vincula se já for cliente)</label>
+                <label>CPF / CNPJ (Verifica Conflito na Equipe)</label>
                 <input type="text" id="prosCpf" maxlength="18" placeholder="000.000.000-00" oninput="mascaraCpfCnpj(this)">
               </div>
               <div>
@@ -1214,11 +1241,13 @@
 
             <div class="form-group">
               <label>Observação Inicial / Histórico da Conversa</label>
-              <textarea id="prosObsInicial" rows="3" placeholder="Ex: Conversamos pelo WhatsApp, quer adquirir uma segunda cota para alavancagem..."></textarea>
+              <textarea id="prosObsInicial" rows="3" placeholder="Ex: Conversamos pelo WhatsApp, quer adquirir uma cota..."></textarea>
             </div>
 
             <button class="btn btn-blue" onclick="salvarProspecto()">💬 Salvar na Base de Prospecção</button>
           </div>
+
+          <div id="areaMinhasSolicitacoesPendentes"></div>
 
           <div class="card">
             <h2>Em Negociação (<span id="totalProspectosLista">0</span>)</h2>
@@ -1556,6 +1585,16 @@
     const db = getFirestore(app);
     const docRef = doc(db, "gestorai_producao", "base_geral");
 
+    const CHAVES_NUVEM = [
+      'gestorai_usuarios',
+      'gestorai_pessoas_v2',
+      'gestorai_prospectos',
+      'gestorai_grupos',
+      'gestorai_sorteios',
+      'gestorai_metas_consultores',
+      'gestorai_solicitacoes_conflito'
+    ];
+
     let aplicandoDadosDaNuvem = false;
 
     window.sincronizarChaveParaNuvem = async function(chave, valorString) {
@@ -1573,14 +1612,13 @@
         if (snap.exists()) {
           const dados = snap.data();
           aplicandoDadosDaNuvem = true;
-          ['gestorai_usuarios', 'gestorai_pessoas_v2', 'gestorai_prospectos', 'gestorai_grupos', 'gestorai_sorteios', 'gestorai_metas_consultores'].forEach(k => {
+          CHAVES_NUVEM.forEach(k => {
             if (dados[k]) localStorage.setItem(k, dados[k]);
           });
           aplicandoDadosDaNuvem = false;
         } else {
-          // Primeira execução: sobe os dados iniciais/locais para o banco na nuvem
           const cargaInicial = { atualizadoEm: new Date().toISOString() };
-          ['gestorai_usuarios', 'gestorai_pessoas_v2', 'gestorai_prospectos', 'gestorai_grupos', 'gestorai_sorteios', 'gestorai_metas_consultores'].forEach(k => {
+          CHAVES_NUVEM.forEach(k => {
             const val = localStorage.getItem(k);
             if (val) cargaInicial[k] = val;
           });
@@ -1589,13 +1627,12 @@
           }
         }
 
-        // Escuta atualizações em tempo real de qualquer aparelho da equipe
         onSnapshot(docRef, (docSnap) => {
           if (!docSnap.exists()) return;
           const dados = docSnap.data();
           let mudouAlgo = false;
           aplicandoDadosDaNuvem = true;
-          ['gestorai_usuarios', 'gestorai_pessoas_v2', 'gestorai_prospectos', 'gestorai_grupos', 'gestorai_sorteios', 'gestorai_metas_consultores'].forEach(k => {
+          CHAVES_NUVEM.forEach(k => {
             if (dados[k] && localStorage.getItem(k) !== dados[k]) {
               localStorage.setItem(k, dados[k]);
               mudouAlgo = true;
@@ -1625,7 +1662,7 @@
   </script>
 
   <script>
-    const VERSAO_APP = 'v1.6';
+    const VERSAO_APP = 'v1.7';
     const ADM_PRINCIPAL = 'Eduardo';
     const URL_LOTERIA_PADRAO = 'https://loterias.caixa.gov.br/Paginas/Federal.aspx';
     let usuarioLogado = null;
@@ -1633,8 +1670,8 @@
     let historicoProspectoParaContrato = [];
     let telefoneCopilotoAtual = '';
     let registroSelecionadoCopiloto = null;
+    let conflitoPendenteParaSolicitar = null;
 
-    // Salva no navegador local E envia automaticamente para o Firebase na nuvem
     function salvarDadoSincronizado(chave, objetoOuTexto) {
       const str = typeof objetoOuTexto === 'string' ? objetoOuTexto : JSON.stringify(objetoOuTexto);
       localStorage.setItem(chave, str);
@@ -1676,7 +1713,12 @@
 
     function abrirModalConfiguracoes() {
       aplicarPreferenciasVisuais();
-      document.getElementById('secaoConfigAdm').style.display = usuarioAtualEhAdm() ? 'block' : 'none';
+      const ehAdm = usuarioAtualEhAdm();
+      document.getElementById('secaoConfigAdm').style.display = ehAdm ? 'block' : 'none';
+      if (ehAdm) {
+        const pendentes = carregarSolicitacoesConflito().filter(s => s.status === 'pendente').length;
+        document.getElementById('badgeSolicitacoesConfig').innerText = pendentes;
+      }
       document.getElementById('modalConfiguracoes').classList.add('open');
     }
 
@@ -1896,6 +1938,9 @@
       if (usuarioAtualEhAdm()) {
         inicializarFiltrosDashboardMetas();
         renderizarDashboardMetas();
+        if (document.getElementById('modalAdmUsuarios').classList.contains('open')) {
+          renderizarSolicitacoesNoModalAdm();
+        }
       }
     };
 
@@ -1955,9 +2000,189 @@
       }
     }
 
+    // --- GOVERNANÇA DE CONFLITOS E AUTORIZAÇÕES DO GESTOR (ADM) ---
+    function carregarSolicitacoesConflito() {
+      return JSON.parse(localStorage.getItem('gestorai_solicitacoes_conflito') || '[]');
+    }
+
+    function verificarConflitoOutroConsultor(cpfLimpo, telefoneStr) {
+      const foneLimpo = limparDigitos(telefoneStr);
+      if (cpfLimpo.length < 11 && foneLimpo.length < 8) return null;
+
+      // 1. Verifica na base de Clientes Ativos de OUTROS consultores
+      const todasPessoas = JSON.parse(localStorage.getItem('gestorai_pessoas_v2') || '[]');
+      const ativoOutro = todasPessoas.find(p => {
+        if (!p.consultor || p.consultor.toLowerCase() === usuarioLogado.toLowerCase()) return false;
+        const bateCpf = cpfLimpo.length >= 11 && p.cpfLimpo === cpfLimpo;
+        const foneCad = limparDigitos(p.telefone);
+        const bateFone = foneLimpo.length >= 8 && foneCad.length >= 8 && foneCad.slice(-8) === foneLimpo.slice(-8);
+        return bateCpf || bateFone;
+      });
+
+      if (ativoOutro) {
+        return {
+          donoAtual: ativoOutro.consultor,
+          ondeEsta: 'Clientes Ativos',
+          nomeCadastrado: ativoOutro.nome,
+          cpfCadastrado: ativoOutro.cpfFormatado || ''
+        };
+      }
+
+      // 2. Verifica na base de Prospecção de OUTROS consultores
+      const todosProspectos = JSON.parse(localStorage.getItem('gestorai_prospectos') || '[]');
+      const prosOutro = todosProspectos.find(pr => {
+        if (!pr.consultor || pr.consultor.toLowerCase() === usuarioLogado.toLowerCase()) return false;
+        const bateCpf = cpfLimpo.length >= 11 && pr.cpfLimpo === cpfLimpo;
+        const foneCad = limparDigitos(pr.telefone);
+        const bateFone = foneLimpo.length >= 8 && foneCad.length >= 8 && foneCad.slice(-8) === foneLimpo.slice(-8);
+        return bateCpf || bateFone;
+      });
+
+      if (prosOutro) {
+        return {
+          donoAtual: prosOutro.consultor,
+          ondeEsta: 'Prospecção (Em Negociação)',
+          nomeCadastrado: prosOutro.nome,
+          cpfCadastrado: prosOutro.cpfFormatado || ''
+        };
+      }
+
+      return null;
+    }
+
+    function abrirModalConflitoCarteira(conflitoInfo, tipoDestino, dadosPayload) {
+      conflitoPendenteParaSolicitar = {
+        id: Date.now(),
+        dataSolicitacao: agoraFormatado(),
+        consultorSolicitante: usuarioLogado,
+        donoAtual: conflitoInfo.donoAtual,
+        ondeEsta: conflitoInfo.ondeEsta,
+        nomeCliente: dadosPayload.nome || conflitoInfo.nomeCadastrado,
+        cpfFormatado: dadosPayload.cpfFormatado || conflitoInfo.cpfCadastrado || '-',
+        tipoDestino, // 'ativo' ou 'prospeccao'
+        dadosPayload,
+        status: 'pendente'
+      };
+
+      document.getElementById('conteudoConflitoCarteira').innerHTML = `
+        <div class="cpf-conflict-alert" style="margin-top:0; margin-bottom:14px;">
+          Este cliente (<strong>${conflitoInfo.nomeCadastrado}</strong>) já está cadastrado na carteira do consultor <strong>${conflitoInfo.donoAtual}</strong> (na base de <strong>${conflitoInfo.ondeEsta}</strong>).<br><br>
+          Para evitar conflito entre consultores da equipe, a inclusão direta na sua base está bloqueada e depende da autorização do <strong>Gestor (ADM)</strong>.
+        </div>
+        <p style="font-size:0.88rem; color:var(--text); margin-bottom:14px;">
+          Deseja mesmo incluir este cliente e enviar agora uma <strong>solicitação de autorização</strong> para o Gestor (ADM)?
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-warn" style="flex:1;" onclick="confirmarEnvioSolicitacaoAdm()">
+            📩 Sim, Solicitar Autorização ao ADM
+          </button>
+          <button class="btn btn-outline" style="width:auto;" onclick="fecharModalConflitoCarteira()">
+            Cancelar
+          </button>
+        </div>
+      `;
+
+      document.getElementById('modalConflitoCarteira').classList.add('open');
+    }
+
+    function fecharModalConflitoCarteira() {
+      conflitoPendenteParaSolicitar = null;
+      document.getElementById('modalConflitoCarteira').classList.remove('open');
+    }
+
+    function confirmarEnvioSolicitacaoAdm() {
+      if (!conflitoPendenteParaSolicitar) return;
+      const lista = carregarSolicitacoesConflito();
+      lista.unshift(conflitoPendenteParaSolicitar);
+      salvarDadoSincronizado('gestorai_solicitacoes_conflito', lista);
+
+      const tipo = conflitoPendenteParaSolicitar.tipoDestino;
+      fecharModalConflitoCarteira();
+
+      if (tipo === 'ativo') {
+        limparFormularioClienteAtivo();
+      } else {
+        limparFormularioProspecto();
+        renderizarProspectos();
+      }
+
+      alert('Solicitação enviada ao Gestor (ADM)! Assim que ele autorizar, o cliente entrará automaticamente na sua carteira.');
+    }
+
+    function admResponderSolicitacao(idSolicitacao, aprovar) {
+      if (!usuarioAtualEhAdm()) return;
+      const lista = carregarSolicitacoesConflito();
+      const idx = lista.findIndex(s => s.id === idSolicitacao);
+      if (idx === -1) return;
+
+      const sol = lista[idx];
+      if (!aprovar) {
+        lista[idx].status = 'recusado';
+        lista[idx].respondidoPor = usuarioLogado;
+        lista[idx].dataResposta = agoraFormatado();
+        salvarDadoSincronizado('gestorai_solicitacoes_conflito', lista);
+        renderizarSolicitacoesNoModalAdm();
+        verificarLembretes(false);
+        alert(`Solicitação de ${sol.consultorSolicitante} recusada.`);
+        return;
+      }
+
+      // APROVADO: Executa o cadastro na carteira do consultor solicitante
+      if (sol.tipoDestino === 'ativo') {
+        inserirClienteContratoDireto(sol.consultorSolicitante, sol.dadosPayload);
+      } else {
+        inserirProspectoDireto(sol.consultorSolicitante, sol.dadosPayload);
+      }
+
+      lista[idx].status = 'aprovado';
+      lista[idx].respondidoPor = usuarioLogado;
+      lista[idx].dataResposta = agoraFormatado();
+      salvarDadoSincronizado('gestorai_solicitacoes_conflito', lista);
+
+      renderizarSolicitacoesNoModalAdm();
+      renderizarClientes();
+      renderizarProspectos();
+      renderizarDashboardMetas();
+      verificarLembretes(false);
+      alert(`Autorizado! O cliente ${sol.nomeCliente} foi incluído na base de ${sol.consultorSolicitante}.`);
+    }
+
+    function renderizarSolicitacoesNoModalAdm() {
+      const area = document.getElementById('admAreaSolicitacoes');
+      if (!area) return;
+      const pendentes = carregarSolicitacoesConflito().filter(s => s.status === 'pendente');
+
+      if (pendentes.length === 0) {
+        area.innerHTML = '';
+        return;
+      }
+
+      area.innerHTML = `
+        <div style="background:var(--warn-bg); border:1.5px solid var(--warn); border-radius:10px; padding:12px;">
+          <h4 style="color:var(--warn); font-size:0.95rem; margin-bottom:8px;">⚠️ Solicitações Pendentes de Autorização (${pendentes.length})</h4>
+          ${pendentes.map(s => `
+            <div class="item-box" style="margin-top:6px; background:var(--card);">
+              <span class="badge warn">${s.tipoDestino === 'ativo' ? 'NOVO CONTRATO ATIVO' : 'NOVA PROSPECÇÃO'}</span>
+              <span class="badge dark">${s.dataSolicitacao}</span>
+              <div class="item-title">Cliente: ${s.nomeCliente} (${s.cpfFormatado})</div>
+              <div class="item-meta">
+                <strong>Solicitante:</strong> ${s.consultorSolicitante} quer incluir na própria carteira<br>
+                <strong>Carteira Atual:</strong> Pertence a <strong>${s.donoAtual}</strong> (${s.ondeEsta})
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+                <button class="btn btn-xs btn-green" onclick="admResponderSolicitacao(${s.id}, true)">✅ Autorizar Inclusão</button>
+                <button class="btn btn-xs btn-outline" onclick="admResponderSolicitacao(${s.id}, false)">❌ Recusar</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
     // --- FUNÇÕES DO PAINEL ADM ---
     function abrirModalAdmUsuarios() {
       if (!usuarioAtualEhAdm()) return;
+      renderizarSolicitacoesNoModalAdm();
       renderizarListaUsuariosAdm();
       document.getElementById('modalAdmUsuarios').classList.add('open');
     }
@@ -2088,7 +2313,8 @@
         prospectos: JSON.parse(localStorage.getItem('gestorai_prospectos') || '[]'),
         grupos: JSON.parse(localStorage.getItem('gestorai_grupos') || '[]'),
         sorteios: JSON.parse(localStorage.getItem('gestorai_sorteios') || '[]'),
-        metasPorConsultor: JSON.parse(localStorage.getItem('gestorai_metas_consultores') || '{}')
+        metasPorConsultor: JSON.parse(localStorage.getItem('gestorai_metas_consultores') || '{}'),
+        solicitacoes: JSON.parse(localStorage.getItem('gestorai_solicitacoes_conflito') || '[]')
       };
       const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -2118,6 +2344,7 @@
           if (dados.grupos) salvarDadoSincronizado('gestorai_grupos', dados.grupos);
           if (dados.sorteios) salvarDadoSincronizado('gestorai_sorteios', dados.sorteios);
           if (dados.metasPorConsultor) salvarDadoSincronizado('gestorai_metas_consultores', dados.metasPorConsultor);
+          if (dados.solicitacoes) salvarDadoSincronizado('gestorai_solicitacoes_conflito', dados.solicitacoes);
 
           alert('Backup restaurado e sincronizado na nuvem! A página será recarregada.');
           location.reload();
@@ -2317,6 +2544,7 @@
         return;
       }
 
+      // 1. Verifica primeiro se já existe na PRÓPRIA carteira do consultor logado
       const minhasPessoas = carregarPessoasDoConsultor();
       const existente = minhasPessoas.find(p => p.cpfLimpo === cpfLimpo);
 
@@ -2330,9 +2558,9 @@
 
         boxStatus.innerHTML = `
           <div class="cpf-found-alert">
-            ✅ <strong>Cliente já cadastrado!</strong> <strong>${existente.nome}</strong> já possui <strong>${existente.contratos.length} contrato(s)</strong> na sua carteira.<br>
-            • Para fechar uma nova cota agora, preencha apenas os dados do novo contrato abaixo (não criará cadastro duplicado).<br>
-            • Se você ainda está negociando uma nova venda com ele, clique abaixo para jogar para <strong>Prospecção</strong>:
+            ✅ <strong>Cliente já cadastrado na sua carteira!</strong> <strong>${existente.nome}</strong> já possui <strong>${existente.contratos.length} contrato(s)</strong>.<br>
+            • Para fechar uma nova cota agora, preencha apenas os dados do novo contrato abaixo.<br>
+            • Para iniciar uma nova negociação na base de Prospecção:
             <div style="margin-top:6px;">
               <button type="button" class="btn btn-xs btn-blue" onclick="jogarClienteExistenteParaProspeccao(${existente.id})">
                 💬 Iniciar Nova Negociação (Prospecção) com ${existente.nome.split(' ')[0]}
@@ -2340,10 +2568,24 @@
             </div>
           </div>
         `;
-      } else {
-        boxStatus.innerHTML = `<div style="font-size:0.78rem; color:var(--success); margin-top:4px; font-weight:600;">✔ CPF novo na sua base — será criado o cadastro único deste cliente.</div>`;
-        btnSalvar.innerText = '➕ Salvar Novo Cliente e Contrato';
+        return;
       }
+
+      // 2. Verifica se pertence a OUTRO consultor da equipe
+      const conflito = verificarConflitoOutroConsultor(cpfLimpo, '');
+      if (conflito) {
+        boxStatus.innerHTML = `
+          <div class="cpf-conflict-alert">
+            ⚠️ <strong>Atenção:</strong> Este cliente já está na carteira de <strong>${conflito.donoAtual}</strong> (${conflito.ondeEsta}).<br>
+            Ao clicar em salvar abaixo, o sistema pedirá sua confirmação para solicitar autorização ao <strong>Gestor (ADM)</strong>.
+          </div>
+        `;
+        btnSalvar.innerText = '📩 Solicitar Autorização ao ADM para Incluir';
+        return;
+      }
+
+      boxStatus.innerHTML = `<div style="font-size:0.78rem; color:var(--success); margin-top:4px; font-weight:600;">✔ CPF livre na base — será criado o cadastro único deste cliente.</div>`;
+      btnSalvar.innerText = '➕ Salvar Novo Cliente e Contrato';
     }
 
     function abrirModalEditarPessoa(idPessoa) {
@@ -2424,6 +2666,56 @@
       document.getElementById('prosInteresse').focus();
     }
 
+    function limparFormularioClienteAtivo() {
+      document.getElementById('cliCpf').value = '';
+      document.getElementById('boxStatusCpfCliente').innerHTML = '';
+      document.getElementById('cliNome').value = '';
+      document.getElementById('cliTelefone').value = '';
+      document.getElementById('cliEmail').value = '';
+      document.getElementById('cliCidade').value = '';
+      document.getElementById('cliNumContrato').value = '';
+      document.getElementById('cliGrupo').value = '';
+      document.getElementById('cliCota').value = '';
+      document.getElementById('cliValorCota').value = '';
+      document.getElementById('cliValorParcela').value = '';
+      document.getElementById('cliQtdParcelas').value = '';
+      document.getElementById('cliDataPrimeira').value = '';
+      document.getElementById('cliDataUltima').value = '';
+      document.getElementById('cliObservacao').value = '';
+      document.getElementById('btnSalvarClienteContrato').innerText = '➕ Salvar Cliente e Contrato';
+      atualizarContadorObs();
+    }
+
+    function inserirClienteContratoDireto(consultorDestino, dados) {
+      const todas = JSON.parse(localStorage.getItem('gestorai_pessoas_v2') || '[]');
+      let idxPessoa = todas.findIndex(
+        p => p.consultor.toLowerCase() === consultorDestino.toLowerCase() && p.cpfLimpo === dados.cpfLimpo
+      );
+
+      if (idxPessoa !== -1) {
+        todas[idxPessoa].nome = dados.nome;
+        if (dados.telefone) todas[idxPessoa].telefone = dados.telefone;
+        if (dados.email) todas[idxPessoa].email = dados.email;
+        if (dados.cidade) todas[idxPessoa].cidade = dados.cidade;
+        todas[idxPessoa].contratos.unshift(dados.contratoObj);
+      } else {
+        todas.unshift({
+          id: Date.now(),
+          consultor: consultorDestino,
+          cpfLimpo: dados.cpfLimpo,
+          cpfFormatado: formatarCpfCnpjString(dados.cpfLimpo),
+          nome: dados.nome,
+          telefone: dados.telefone,
+          email: dados.email,
+          cidade: dados.cidade,
+          contratos: [dados.contratoObj]
+        });
+      }
+
+      salvarDadoSincronizado('gestorai_pessoas_v2', todas);
+      return idxPessoa !== -1;
+    }
+
     function salvarClienteEContrato() {
       const cpfRaw = document.getElementById('cliCpf').value.trim();
       const cpfLimpo = limparDigitos(cpfRaw);
@@ -2456,11 +2748,6 @@
         return;
       }
 
-      const todas = JSON.parse(localStorage.getItem('gestorai_pessoas_v2') || '[]');
-      let idxPessoa = todas.findIndex(
-        p => p.consultor.toLowerCase() === usuarioLogado.toLowerCase() && p.cpfLimpo === cpfLimpo
-      );
-
       const novoContratoObj = {
         idContrato: Date.now(),
         numContrato,
@@ -2479,27 +2766,24 @@
         historicoOrigem: [...historicoProspectoParaContrato]
       };
 
-      if (idxPessoa !== -1) {
-        todas[idxPessoa].nome = nome;
-        if (telefone) todas[idxPessoa].telefone = telefone;
-        if (email) todas[idxPessoa].email = email;
-        if (cidade) todas[idxPessoa].cidade = cidade;
-        todas[idxPessoa].contratos.unshift(novoContratoObj);
-      } else {
-        todas.unshift({
-          id: Date.now(),
-          consultor: usuarioLogado,
-          cpfLimpo,
-          cpfFormatado: formatarCpfCnpjString(cpfLimpo),
-          nome,
-          telefone,
-          email,
-          cidade,
-          contratos: [novoContratoObj]
-        });
+      const payload = {
+        cpfLimpo,
+        cpfFormatado: formatarCpfCnpjString(cpfLimpo),
+        nome,
+        telefone,
+        email,
+        cidade,
+        contratoObj: novoContratoObj
+      };
+
+      // Verifica se pertence a OUTRO consultor (bloqueia entrada direta e abre solicitação ao ADM)
+      const conflito = verificarConflitoOutroConsultor(cpfLimpo, telefone);
+      if (conflito) {
+        abrirModalConflitoCarteira(conflito, 'ativo', payload);
+        return;
       }
 
-      salvarDadoSincronizado('gestorai_pessoas_v2', todas);
+      const jaExistiaNaMinhaBase = inserirClienteContratoDireto(usuarioLogado, payload);
 
       if (prospectoEmConversaoId !== null) {
         const todosPros = JSON.parse(localStorage.getItem('gestorai_prospectos') || '[]');
@@ -2510,24 +2794,7 @@
         document.getElementById('avisoConversaoBanner').style.display = 'none';
       }
 
-      document.getElementById('cliCpf').value = '';
-      document.getElementById('boxStatusCpfCliente').innerHTML = '';
-      document.getElementById('cliNome').value = '';
-      document.getElementById('cliTelefone').value = '';
-      document.getElementById('cliEmail').value = '';
-      document.getElementById('cliCidade').value = '';
-      document.getElementById('cliNumContrato').value = '';
-      document.getElementById('cliGrupo').value = '';
-      document.getElementById('cliCota').value = '';
-      document.getElementById('cliValorCota').value = '';
-      document.getElementById('cliValorParcela').value = '';
-      document.getElementById('cliQtdParcelas').value = '';
-      document.getElementById('cliDataPrimeira').value = '';
-      document.getElementById('cliDataUltima').value = '';
-      document.getElementById('cliObservacao').value = '';
-      document.getElementById('btnSalvarClienteContrato').innerText = '➕ Salvar Cliente e Contrato';
-      atualizarContadorObs();
-
+      limparFormularioClienteAtivo();
       renderizarClientes();
       renderizarProspectos();
       aoMudarBaseCopiloto();
@@ -2536,7 +2803,7 @@
         renderizarDashboardMetas();
       }
       verificarLembretes(false);
-      alert(idxPessoa !== -1
+      alert(jaExistiaNaMinhaBase
         ? `Novo contrato adicionado e sincronizado na nuvem para ${nome}!`
         : `Cliente ${nome} e contrato salvos na nuvem com sucesso!`
       );
@@ -2935,6 +3202,34 @@
       return todos.filter(p => p.consultor && p.consultor.toLowerCase() === usuarioLogado.toLowerCase());
     }
 
+    function limparFormularioProspecto() {
+      document.getElementById('prosNome').value = '';
+      document.getElementById('prosCpf').value = '';
+      document.getElementById('prosTelefone').value = '';
+      document.getElementById('prosInteresse').value = '';
+      document.getElementById('prosValorDesejado').value = '';
+      document.getElementById('prosDataContato').value = '';
+      document.getElementById('prosObsInicial').value = '';
+    }
+
+    function inserirProspectoDireto(consultorDestino, dados) {
+      const todos = JSON.parse(localStorage.getItem('gestorai_prospectos') || '[]');
+      todos.unshift({
+        id: Date.now(),
+        consultor: consultorDestino,
+        dataRegistro: hojeISO(0),
+        nome: dados.nome,
+        cpfLimpo: dados.cpfLimpo,
+        cpfFormatado: dados.cpfFormatado,
+        telefone: dados.telefone,
+        interesse: dados.interesse,
+        valorDesejado: dados.valorDesejado,
+        dataContato: dados.dataContato,
+        historico: dados.historico || []
+      });
+      salvarDadoSincronizado('gestorai_prospectos', todos);
+    }
+
     function salvarProspecto() {
       const nome = document.getElementById('prosNome').value.trim();
       const cpfRaw = document.getElementById('prosCpf').value.trim();
@@ -2955,11 +3250,7 @@
         historico.push({ dataHora: agoraFormatado(), texto: obsInicial });
       }
 
-      const todos = JSON.parse(localStorage.getItem('gestorai_prospectos') || '[]');
-      todos.unshift({
-        id: Date.now(),
-        consultor: usuarioLogado,
-        dataRegistro: hojeISO(0),
+      const payload = {
         nome,
         cpfLimpo,
         cpfFormatado: cpfLimpo ? formatarCpfCnpjString(cpfLimpo) : '',
@@ -2968,17 +3259,17 @@
         valorDesejado,
         dataContato,
         historico
-      });
-      salvarDadoSincronizado('gestorai_prospectos', todos);
+      };
 
-      document.getElementById('prosNome').value = '';
-      document.getElementById('prosCpf').value = '';
-      document.getElementById('prosTelefone').value = '';
-      document.getElementById('prosInteresse').value = '';
-      document.getElementById('prosValorDesejado').value = '';
-      document.getElementById('prosDataContato').value = '';
-      document.getElementById('prosObsInicial').value = '';
+      // Verifica se já está na base de OUTRO consultor (bloqueia entrada direta e pede autorização ao ADM)
+      const conflito = verificarConflitoOutroConsultor(cpfLimpo, telefone);
+      if (conflito) {
+        abrirModalConflitoCarteira(conflito, 'prospeccao', payload);
+        return;
+      }
 
+      inserirProspectoDireto(usuarioLogado, payload);
+      limparFormularioProspecto();
       renderizarProspectos();
       aoMudarBaseCopiloto();
       if (usuarioAtualEhAdm()) renderizarDashboardMetas();
@@ -3081,6 +3372,25 @@
       const meusProspectos = carregarProspectosDoConsultor();
       document.getElementById('countProspeccaoTab').innerText = meusProspectos.length;
       document.getElementById('totalProspectosLista').innerText = meusProspectos.length;
+
+      // Exibe eventuais solicitações aguardando autorização do ADM feitas por este consultor
+      const minhasSolicitacoes = carregarSolicitacoesConflito().filter(
+        s => s.consultorSolicitante.toLowerCase() === usuarioLogado.toLowerCase() && s.status === 'pendente'
+      );
+      const areaSol = document.getElementById('areaMinhasSolicitacoesPendentes');
+      if (areaSol) {
+        areaSol.innerHTML = minhasSolicitacoes.length > 0 ? `
+          <div class="card" style="border-color:var(--warn); background:var(--warn-bg);">
+            <h2 style="color:var(--warn);">⏳ Aguardando Autorização do ADM (${minhasSolicitacoes.length})</h2>
+            <p class="sub" style="margin-bottom:8px;">Clientes abaixo pertencem a outro consultor e aguardam liberação do gestor:</p>
+            ${minhasSolicitacoes.map(s => `
+              <div class="item-box" style="margin-top:6px; background:var(--card);">
+                <strong>${s.nomeCliente}</strong> (${s.cpfFormatado}) — Carteira atual: <strong>${s.donoAtual}</strong>
+              </div>
+            `).join('')}
+          </div>
+        ` : '';
+      }
 
       const container = document.getElementById('listaProspectos');
       if (meusProspectos.length === 0) {
@@ -3860,13 +4170,19 @@
       window.open(url, '_blank');
     }
 
-    // --- POP-UP DE LEMBRETES ---
+    // --- POP-UP DE LEMBRETES + SOLICITAÇÕES DE AUTORIZAÇÃO (ADM) ---
     function verificarLembretes(forcarAbertura = false) {
       if (!usuarioLogado) return;
       document.getElementById('modalConsultorNome').innerText = usuarioLogado;
 
       const hoje = hojeISO(0);
       const amanha = hojeISO(1);
+      const ehAdm = usuarioAtualEhAdm();
+
+      // Solicitações pendentes de autorização (exibidas apenas para usuários ADM)
+      const solicitacoesPendentes = ehAdm
+        ? carregarSolicitacoesConflito().filter(s => s.status === 'pendente')
+        : [];
 
       const meusProspectos = carregarProspectosDoConsultor();
       const contatosAlertar = meusProspectos.filter(p => p.dataContato && p.dataContato <= amanha);
@@ -3896,7 +4212,7 @@
       const grupos = carregarGrupos();
       const assembleiasAlertar = grupos.filter(g => g.diaAssembleia && (Number(g.diaAssembleia) === diaHoje || Number(g.diaAssembleia) === diaAmanha));
 
-      const totalAvisos = contatosAlertar.length + boletosAlertar.length + assembleiasAlertar.length;
+      const totalAvisos = solicitacoesPendentes.length + contatosAlertar.length + boletosAlertar.length + assembleiasAlertar.length;
       document.getElementById('badgeAvisos').innerText = totalAvisos;
 
       if (totalAvisos === 0 && !forcarAbertura) {
@@ -3905,6 +4221,22 @@
       }
 
       let html = '';
+
+      if (solicitacoesPendentes.length > 0) {
+        html += `<div class="alerta-secao">
+          <h4>👑 Autorizações Pendentes de Clientes (ADM)</h4>
+          ${solicitacoesPendentes.map(s => `
+            <div class="alerta-item solicitacao">
+              <strong>[${s.tipoDestino === 'ativo' ? 'CONTRATO ATIVO' : 'PROSPECÇÃO'}] ${s.nomeCliente} (${s.cpfFormatado})</strong><br>
+              <span><strong>${s.consultorSolicitante}</strong> solicitou incluir este cliente que já está na carteira de <strong>${s.donoAtual}</strong> (${s.ondeEsta}).</span>
+              <div style="margin-top:6px; display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn btn-xs btn-green" onclick="admResponderSolicitacao(${s.id}, true)">✅ Autorizar</button>
+                <button class="btn btn-xs btn-outline" onclick="admResponderSolicitacao(${s.id}, false)">❌ Recusar</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>`;
+      }
 
       if (assembleiasAlertar.length > 0) {
         html += `<div class="alerta-secao">
@@ -3960,7 +4292,7 @@
       }
 
       if (totalAvisos === 0 && forcarAbertura) {
-        html = `<p class="sub">Nenhum contato agendado, nenhuma assembleia próxima e nenhum boleto pendente vencendo nos próximos 3 dias.</p>`;
+        html = `<p class="sub">Nenhum contato agendado, nenhuma solicitação pendente, nenhuma assembleia próxima e nenhum boleto vencendo nos próximos 3 dias.</p>`;
       }
 
       document.getElementById('conteudoModalLembretes').innerHTML = html;
