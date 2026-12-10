@@ -3,13 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GestorAi - Consórcios</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Ademicon • Gestor AI v1.5</title>
   <style>
     :root {
       --primary: #b91c1c;
       --primary-dark: #991b1b;
       --bg: #f3f4f6;
       --card: #ffffff;
+      --subcard: #fafafa;
+      --input-bg: #ffffff;
       --text: #1f2937;
       --muted: #6b7280;
       --border: #e5e7eb;
@@ -19,10 +24,80 @@
       --warn-bg: #fffbeb;
       --info: #1d4ed8;
       --info-bg: #eff6ff;
+      --purple: #6d28d9;
+      --purple-bg: #f5f3ff;
     }
+
+    /* MODO ESCURO */
+    body.dark-mode {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --subcard: #162032;
+      --input-bg: #0f172a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --success: #10b981;
+      --success-bg: #064e3b;
+      --warn: #f59e0b;
+      --warn-bg: #451a03;
+      --info: #60a5fa;
+      --info-bg: #1e3a8a;
+      --purple: #a78bfa;
+      --purple-bg: #2e1065;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 85px; }
-    
+    html { font-size: 16px; transition: font-size 0.15s ease; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 92px; transition: background 0.2s, color 0.2s; }
+
+    /* LOGOTIPO OFICIAL ADEMICON + GESTOR AI v1.5 LADO A LADO */
+    .brand-inline-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ademicon-official-pill {
+      display: inline-flex;
+      align-items: center;
+      background: #ffffff;
+      padding: 5px 12px;
+      border-radius: 9px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.22);
+      border: 1px solid rgba(255,255,255,0.9);
+    }
+    .ademicon-official-pill.login-pill {
+      padding: 8px 16px;
+      border: 1.5px solid #e5e7eb;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+    .gestor-side-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.3px;
+    }
+    .gestor-side-label.login-side {
+      color: var(--text);
+      font-size: 1.1rem;
+    }
+    .version-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(0,0,0,0.28);
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .version-tag.login-v {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
     /* TELA DE LOGIN ÚNICA */
     .login-wrapper {
       min-height: 100vh;
@@ -37,17 +112,23 @@
       border-radius: 16px;
       padding: 28px 22px;
       width: 100%;
-      max-width: 400px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+      max-width: 440px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
     }
-    .login-brand { text-align: center; margin-bottom: 20px; }
-    .login-brand h1 { color: var(--primary); font-size: 1.7rem; font-weight: 800; }
-    .login-brand p { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+    .login-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 20px;
+      gap: 10px;
+    }
+    .login-brand p { color: var(--muted); font-size: 0.88rem; }
     .login-hint {
       margin-top: 16px;
       padding: 10px;
-      background: #f9fafb;
-      border: 1px dashed #d1d5db;
+      background: var(--subcard);
+      border: 1px dashed var(--border);
       border-radius: 8px;
       font-size: 0.8rem;
       color: var(--muted);
@@ -56,19 +137,19 @@
 
     /* TOPO DO SISTEMA */
     header {
-      background: var(--primary);
+      background: linear-gradient(90deg, #991b1b 0%, #b91c1c 100%);
       color: white;
-      padding: 14px 16px;
+      padding: 10px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       position: sticky;
       top: 0;
       z-index: 10;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
       gap: 8px;
+      flex-wrap: wrap;
     }
-    header h1 { font-size: 1.2rem; font-weight: 700; letter-spacing: 0.5px; }
     .header-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
     .btn-header {
       background: rgba(255,255,255,0.18);
@@ -81,26 +162,15 @@
       cursor: pointer;
     }
     .btn-header:hover { background: rgba(255,255,255,0.28); }
-    .btn-header-adm {
-      background: #111827;
-      color: #f9fafb;
-      border: 1px solid rgba(255,255,255,0.45);
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-    .btn-header-adm:hover { background: #1f2937; }
     .user-pill {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      background: rgba(0,0,0,0.2);
-      padding: 6px 10px;
+      background: rgba(0,0,0,0.22);
+      padding: 6px 9px;
       border-radius: 8px;
     }
 
-    main { max-width: 800px; margin: 16px auto; padding: 0 14px; }
+    main { max-width: 860px; margin: 16px auto; padding: 0 14px; }
     .screen { display: none; }
     .screen.active { display: block; animation: fadeIn 0.2s ease; }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -114,6 +184,7 @@
       border: 1px solid var(--border);
     }
     h2 { font-size: 1.15rem; margin-bottom: 6px; color: var(--primary); }
+    body.dark-mode h2 { color: #f87171; }
     p.sub { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
 
     /* Sub-abas dentro de Clientes */
@@ -122,7 +193,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 8px;
       margin-bottom: 16px;
-      background: #e5e7eb;
+      background: var(--border);
       padding: 4px;
       border-radius: 10px;
     }
@@ -140,8 +211,9 @@
     .subtabs button.active {
       background: var(--card);
       color: var(--primary);
-      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.12);
     }
+    body.dark-mode .subtabs button.active { color: #f87171; }
     .subview { display: none; }
     .subview.active { display: block; }
 
@@ -160,11 +232,42 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       font-size: 0.95rem;
-      background: #fff;
+      background: var(--input-bg);
+      color: var(--text);
     }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
-    input[readonly] { background: #f3f4f6; color: #374151; font-weight: 600; cursor: not-allowed; }
+    input[readonly] { background: var(--subcard); color: var(--muted); font-weight: 600; cursor: not-allowed; }
     .char-counter { font-size: 0.75rem; color: var(--muted); text-align: right; margin-top: 3px; }
+
+    .section-divider {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+      margin: 14px 0 10px;
+    }
+    body.dark-mode .section-divider { color: #f87171; }
+
+    .cpf-lookup-box {
+      background: var(--subcard);
+      border: 1.5px solid #fca5a5;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .cpf-found-alert {
+      background: var(--info-bg);
+      border: 1px solid var(--info);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
 
     .btn {
       width: 100%;
@@ -186,17 +289,29 @@
       display: inline-block;
       margin-top: 8px;
     }
+    .btn-xs {
+      padding: 5px 9px;
+      font-size: 0.76rem;
+      width: auto;
+      display: inline-block;
+      margin-top: 0;
+    }
     .btn-green { background: var(--success); }
     .btn-green:hover { background: #065f46; }
     .btn-blue { background: var(--info); }
     .btn-blue:hover { background: #1e40af; }
     .btn-warn { background: var(--warn); }
     .btn-warn:hover { background: #92400e; }
+    .btn-purple { background: var(--purple); }
+    .btn-purple:hover { background: #5b21b6; }
+    .btn-dark { background: #334155; }
+    .btn-dark:hover { background: #1e293b; }
     .btn-outline {
       background: transparent;
       color: var(--primary);
       border: 1px solid var(--primary);
     }
+    body.dark-mode .btn-outline { color: #f87171; border-color: #f87171; }
 
     /* Barra de Acesso Rápido à Caixa + Configurações */
     .caixa-toolbar {
@@ -208,8 +323,8 @@
     }
     .config-link-box {
       display: none;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
+      background: var(--subcard);
+      border: 1px solid var(--border);
       border-radius: 10px;
       padding: 12px;
       margin-bottom: 14px;
@@ -222,12 +337,45 @@
       border-radius: 10px;
       padding: 14px;
       margin-top: 12px;
-      background: #fafafa;
+      background: var(--subcard);
     }
     .item-box.match-top { border-color: var(--success); background: var(--success-bg); }
-    .item-box.boleto-pendente { border-left: 4px solid var(--warn); background: var(--warn-bg); }
-    .item-box.boleto-pago { border-left: 4px solid var(--success); background: var(--success-bg); }
-    .item-box.prospecto-card { border-left: 4px solid var(--info); background: #f8fafc; }
+    .item-box.prospecto-card { border-left: 4px solid var(--info); background: var(--subcard); }
+
+    /* Sub-cards de Contratos dentro da Ficha do Cliente */
+    .contratos-sublista {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .contrato-row {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--warn);
+      border-radius: 8px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.15s;
+    }
+    .contrato-row:hover {
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      transform: translateY(-1px);
+    }
+    .contrato-row.pago { border-left-color: var(--success); }
+    .contrato-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .contrato-row-info {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
 
     .badge {
       display: inline-block;
@@ -237,17 +385,18 @@
       font-weight: 700;
       background: var(--primary);
       color: white;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       margin-right: 4px;
     }
     .badge.green { background: var(--success); }
     .badge.warn { background: var(--warn); }
     .badge.blue { background: var(--info); }
+    .badge.purple { background: var(--purple); }
     .badge.dark { background: #374151; }
-    .item-title { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+    .item-title { font-weight: 700; font-size: 1.02rem; margin-bottom: 4px; }
     .item-meta { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
     .obs-cliente-box {
-      background: #ffffff;
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 8px 10px;
@@ -256,6 +405,85 @@
       color: var(--text);
       white-space: pre-wrap;
     }
+
+    /* DASHBOARD DE METAS E GRÁFICOS */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 650px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-card {
+      background: var(--subcard);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .kpi-card strong { display: block; font-size: 1.12rem; color: var(--primary); margin-bottom: 2px; }
+    body.dark-mode .kpi-card strong { color: #f87171; }
+    .kpi-card span { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+
+    .meta-progress-box {
+      background: var(--subcard);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--success) 100%);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .chart-row { margin-bottom: 12px; }
+    .chart-row-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .chart-bar-bg {
+      width: 100%;
+      height: 12px;
+      background: var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .chart-bar-fill {
+      height: 100%;
+      border-radius: 6px;
+      transition: width 0.3s ease;
+    }
+
+    .destaques-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 600px) { .destaques-grid { grid-template-columns: 1fr; } }
+    .destaque-card {
+      background: var(--subcard);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.82rem;
+    }
+    .destaque-card strong { display: block; color: var(--primary); font-size: 0.92rem; margin-top: 2px; }
+    body.dark-mode .destaque-card strong { color: #f87171; }
 
     /* Pílulas de Prêmios da Loteria Federal */
     .cotas-apuradas-bar {
@@ -266,36 +494,67 @@
     }
     @media (max-width: 600px) { .cotas-apuradas-bar { grid-template-columns: repeat(3, 1fr); } }
     .cota-pill {
-      background: #f9fafb;
+      background: var(--subcard);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 8px 4px;
       text-align: center;
     }
-    .cota-pill.premio1 {
-      background: #fef2f2;
-      border-color: var(--primary);
-    }
+    .cota-pill.premio1 { border-color: var(--primary); }
     .cota-pill small { display: block; font-size: 0.7rem; color: var(--muted); font-weight: 600; }
     .cota-pill strong { display: block; font-size: 1.05rem; color: var(--primary); margin-top: 2px; }
+    body.dark-mode .cota-pill strong { color: #f87171; }
     .cota-pill span { font-size: 0.68rem; color: var(--muted); }
 
-    /* Caixa de Texto Gerado pelo Copiloto */
-    .copiloto-output {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
+    /* Calculadora de Lance */
+    .calc-lance-box {
+      background: var(--purple-bg);
+      border: 1px solid var(--purple);
       border-radius: 10px;
-      padding: 14px;
-      font-size: 0.92rem;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .calc-lance-box h4 { color: var(--purple); font-size: 0.92rem; margin-bottom: 8px; }
+    .calc-resultado {
+      background: var(--card);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.83rem;
+      line-height: 1.5;
+      border: 1px solid var(--border);
+    }
+
+    /* Caixa de Resumo da Ficha Lida e Texto Editável no Copiloto */
+    .ficha-lida-box {
+      background: var(--info-bg);
+      border: 1px solid var(--info);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.83rem;
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .copiloto-textarea {
+      background: var(--subcard);
+      border: 1.5px solid var(--muted);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.94rem;
       line-height: 1.55;
       color: var(--text);
-      white-space: pre-wrap;
-      margin-top: 12px;
+      margin-top: 8px;
+      min-height: 170px;
+      resize: vertical;
+    }
+    .copiloto-textarea:focus {
+      background: var(--card);
+      border-color: var(--primary);
     }
 
     /* Histórico de Conversas no Prospecto */
     .historico-box {
-      background: #ffffff;
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 10px;
@@ -304,7 +563,7 @@
     }
     .historico-item {
       padding: 6px 0;
-      border-bottom: 1px dashed #e5e7eb;
+      border-bottom: 1px dashed var(--border);
     }
     .historico-item:last-child { border-bottom: none; }
     .historico-data { font-weight: 700; color: var(--info); font-size: 0.78rem; }
@@ -323,20 +582,21 @@
       text-align: center;
     }
     .resumo-stat {
-      background: #f9fafb;
+      background: var(--subcard);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 10px 6px;
     }
     .resumo-stat strong { display: block; font-size: 1.1rem; color: var(--primary); }
+    body.dark-mode .resumo-stat strong { color: #f87171; }
     .resumo-stat span { font-size: 0.75rem; color: var(--muted); }
 
-    /* Modais (Lembretes e Painel ADM) */
+    /* Modais */
     .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.55);
+      background: rgba(0, 0, 0, 0.6);
       z-index: 50;
       align-items: center;
       justify-content: center;
@@ -346,12 +606,13 @@
     .modal-box {
       background: var(--card);
       border-radius: 14px;
-      max-width: 540px;
+      max-width: 580px;
       width: 100%;
-      max-height: 85vh;
+      max-height: 88vh;
       overflow-y: auto;
       padding: 20px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      border: 1px solid var(--border);
     }
     .modal-header {
       display: flex;
@@ -362,6 +623,7 @@
       margin-bottom: 14px;
     }
     .modal-header h3 { color: var(--primary); font-size: 1.1rem; }
+    body.dark-mode .modal-header h3 { color: #f87171; }
     .alerta-secao { margin-bottom: 14px; }
     .alerta-secao h4 { font-size: 0.9rem; margin-bottom: 6px; color: var(--text); }
     .alerta-item {
@@ -373,6 +635,53 @@
     }
     .alerta-item.contato { background: var(--info-bg); border-left: 4px solid var(--info); }
     .alerta-item.boleto { background: var(--warn-bg); border-left: 4px solid var(--warn); }
+    .alerta-item.assembleia { background: var(--purple-bg); border-left: 4px solid var(--purple); }
+
+    .detalhe-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: var(--subcard);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.86rem;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 500px) { .detalhe-grid { grid-template-columns: 1fr; } }
+    .detalhe-grid div strong { display: block; font-size: 0.75rem; color: var(--muted); text-transform: uppercase; }
+
+    /* Opções visuais dentro do Modal Configurações */
+    .config-section {
+      background: var(--subcard);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .config-section h4 { font-size: 0.92rem; margin-bottom: 8px; color: var(--text); }
+    .toggle-btn-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .toggle-btn-group.two-cols { grid-template-columns: 1fr 1fr; }
+    .toggle-choice {
+      padding: 9px 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .toggle-choice.selected {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
 
     /* Barra de Navegação */
     nav {
@@ -382,28 +691,30 @@
       right: 0;
       background: var(--card);
       border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      padding: 6px 4px;
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 2px;
       z-index: 20;
     }
     nav button {
+      flex: 1;
       background: none;
       border: none;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      padding: 8px 2px;
+      gap: 3px;
+      padding: 7px 2px;
       color: var(--muted);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 600;
       cursor: pointer;
       border-radius: 8px;
     }
-    nav button span.icon { font-size: 1.3rem; }
-    nav button.active { color: var(--primary); background: #fef2f2; }
+    nav button span.icon { font-size: 1.25rem; }
+    nav button.active { color: var(--primary); background: rgba(185, 28, 28, 0.12); }
+    body.dark-mode nav button.active { color: #f87171; }
   </style>
 </head>
 <body>
@@ -412,7 +723,28 @@
   <div id="authScreen" class="login-wrapper">
     <div class="login-card">
       <div class="login-brand">
-        <h1>GestorAi</h1>
+        <div class="brand-inline-header" style="justify-content:center;">
+          <!-- LOGOTIPO OFICIAL ADEMICON CONSÓRCIO E INVESTIMENTO -->
+          <div class="ademicon-official-pill login-pill">
+            <svg width="168" height="36" viewBox="0 0 280 60" xmlns="http://www.w3.org/2000/svg" aria-label="Ademicon Consórcio e Investimento">
+              <!-- Símbolo 3D Fita / Casa Ademicon -->
+              <g fill="none" stroke="#C81E1E" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M 22 4 L 32 4 L 56 32 L 56 44 Q 56 54 44 54 L 38 54 Q 31 54 31 44 L 31 32 L 45 20"/>
+                <path d="M 32 4 L 22 4 L 4 26 L 4 44 Q 4 54 16 54 L 21 54 Q 27 54 27 44 L 27 32 L 13 20"/>
+                <path d="M 4 32 Q 16 36 27 32"/>
+                <path d="M 31 32 Q 43 36 56 32"/>
+              </g>
+              <!-- Tipografia ADEMICON -->
+              <text x="68" y="34" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="29" letter-spacing="1.2" fill="#58595B">ADEMICON</text>
+              <!-- Subtítulo consórcio e investimento -->
+              <text x="69" y="51" font-family="Arial, Helvetica, sans-serif" font-weight="500" font-size="14.2" letter-spacing="0.4" fill="#6D6E71">consórcio e investimento</text>
+            </svg>
+          </div>
+          <div class="gestor-side-label login-side">
+            <span>Gestor AI</span>
+            <span class="version-tag login-v">v1.5</span>
+          </div>
+        </div>
         <p>Acesso Restrito • Carteira de Consórcios</p>
       </div>
 
@@ -441,46 +773,169 @@
       <div class="modal-box">
         <div class="modal-header">
           <h3>🔔 Agenda & Avisos (<span id="modalConsultorNome"></span>)</h3>
-          <button onclick="fecharModalLembretes()" style="background:none;border:none;font-size:1.3rem;cursor:pointer;">✖</button>
+          <button onclick="fecharModalLembretes()" style="background:none;border:none;font-size:1.3rem;color:var(--text);cursor:pointer;">✖</button>
         </div>
         <div id="conteudoModalLembretes"></div>
         <button class="btn" onclick="fecharModalLembretes()">Entendi, ir para o sistema</button>
       </div>
     </div>
 
-    <!-- MODAL EXCLUSIVO DO ADMINISTRADOR (CADASTRO DE USUÁRIOS E SENHAS) -->
+    <!-- MODAL DETALHE, CALCULADORA DE LANCE E EDIÇÃO DO CONTRATO -->
+    <div id="modalDetalheContrato" class="modal-overlay">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3 id="tituloModalContrato">📄 Detalhes do Contrato</h3>
+          <button onclick="fecharModalDetalheContrato()" style="background:none;border:none;font-size:1.3rem;color:var(--text);cursor:pointer;">✖</button>
+        </div>
+        <div id="conteudoDetalheContrato"></div>
+      </div>
+    </div>
+
+    <!-- MODAL EDITAR DADOS PESSOAIS / CPF DO CLIENTE ATIVO -->
+    <div id="modalEditarPessoa" class="modal-overlay">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3>✏️ Editar Cadastro do Cliente</h3>
+          <button onclick="fecharModalEditarPessoa()" style="background:none;border:none;font-size:1.3rem;color:var(--text);cursor:pointer;">✖</button>
+        </div>
+        <p class="sub">Altere ou preencha o CPF/CNPJ, nome, telefone, e-mail ou cidade deste cliente.</p>
+        <input type="hidden" id="editPessoaId">
+        <div class="form-grid">
+          <div>
+            <label style="color:var(--primary);">CPF ou CNPJ *</label>
+            <input type="text" id="editPessoaCpf" maxlength="18" placeholder="000.000.000-00" oninput="mascaraCpfCnpj(this)">
+          </div>
+          <div>
+            <label>Nome Completo / Razão Social *</label>
+            <input type="text" id="editPessoaNome">
+          </div>
+          <div>
+            <label>WhatsApp / Telefone</label>
+            <input type="text" id="editPessoaTelefone">
+          </div>
+          <div>
+            <label>E-mail</label>
+            <input type="email" id="editPessoaEmail">
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label>Cidade / UF</label>
+            <input type="text" id="editPessoaCidade">
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+          <button class="btn btn-green" style="flex:1;" onclick="salvarEdicaoPessoa()">💾 Salvar Alterações do Cliente</button>
+          <button class="btn btn-outline" style="width:auto;" onclick="fecharModalEditarPessoa()">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL DE CONFIGURAÇÕES (TEMA CLARO/ESCURO, ZOOM/FONTE, BACKUP E PAINEL ADM) -->
+    <div id="modalConfiguracoes" class="modal-overlay">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3>⚙️ Configurações do Sistema</h3>
+          <button onclick="fecharModalConfiguracoes()" style="background:none;border:none;font-size:1.3rem;color:var(--text);cursor:pointer;">✖</button>
+        </div>
+
+        <div class="config-section">
+          <h4>🌓 Aparência da Tela</h4>
+          <div class="toggle-btn-group two-cols">
+            <button id="btnTemaClaro" class="toggle-choice selected" onclick="definirTema('claro')">☀️ Tela Clara</button>
+            <button id="btnTemaEscuro" class="toggle-choice" onclick="definirTema('escuro')">🌙 Tela Escura</button>
+          </div>
+        </div>
+
+        <div class="config-section">
+          <h4>🔍 Zoom & Tamanho das Letras</h4>
+          <div class="toggle-btn-group">
+            <button id="btnZoom100" class="toggle-choice selected" onclick="definirZoom(100)">Normal (100%)</button>
+            <button id="btnZoom112" class="toggle-choice" onclick="definirZoom(112)">Grande (112%)</button>
+            <button id="btnZoom125" class="toggle-choice" onclick="definirZoom(125)">Extra (125%)</button>
+          </div>
+        </div>
+
+        <div class="config-section">
+          <h4>💾 Cópia de Segurança (Backup)</h4>
+          <p style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;">Salve uma cópia de todos os seus clientes, contratos, metas e sorteios ou restaure um arquivo anterior.</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-sm btn-blue" style="margin-top:0;" onclick="exportarBackupJSON()">⬇️ Baixar Backup (.json)</button>
+            <label class="btn btn-sm btn-outline" style="margin-top:0; cursor:pointer;">
+              ⬆️ Restaurar Backup
+              <input type="file" accept=".json" style="display:none;" onchange="importarBackupJSON(event)">
+            </label>
+          </div>
+        </div>
+
+        <div id="secaoConfigAdm" class="config-section" style="display:none; border-color:var(--primary);">
+          <h4 style="color:var(--primary);">👑 Administração da Equipe (ADM)</h4>
+          <p style="font-size:0.82rem; color:var(--muted); margin-bottom:8px;">Cadastre novos consultores, defina senhas e escolha quem terá permissão de Administrador.</p>
+          <button class="btn btn-dark" onclick="fecharModalConfiguracoes(); abrirModalAdmUsuarios();">
+            👥 Abrir Gestão de Consultores e Senhas (ADM)
+          </button>
+        </div>
+
+        <button class="btn btn-outline" onclick="fecharModalConfiguracoes()">Fechar Configurações</button>
+      </div>
+    </div>
+
+    <!-- MODAL EXCLUSIVO DO ADMINISTRADOR (CADASTRO DE USUÁRIOS E PERFIL ADM) -->
     <div id="modalAdmUsuarios" class="modal-overlay">
       <div class="modal-box">
         <div class="modal-header">
-          <h3>👥 Gestão de Consultores (ADM)</h3>
-          <button onclick="fecharModalAdmUsuarios()" style="background:none;border:none;font-size:1.3rem;cursor:pointer;">✖</button>
+          <h3>👥 Gestão de Consultores & Perfis (ADM)</h3>
+          <button onclick="fecharModalAdmUsuarios()" style="background:none;border:none;font-size:1.3rem;color:var(--text);cursor:pointer;">✖</button>
         </div>
-        <p class="sub">Cadastre novos usuários e defina suas senhas. Cada consultor verá exclusivamente a própria carteira.</p>
+        <p class="sub">Cadastre consultores e defina quem terá perfil <strong>Administrador (ADM)</strong> para acessar o controle de metas e equipe.</p>
 
         <div class="form-grid">
           <div>
-            <label>Novo Usuário (Login)</label>
+            <label>Usuário (Login)</label>
             <input type="text" id="admNovoUsuario" placeholder="Ex: Carlos">
           </div>
           <div>
             <label>Senha de Acesso</label>
             <input type="text" id="admNovaSenha" placeholder="Mínimo 4 caracteres">
           </div>
+          <div style="grid-column: 1 / -1;">
+            <label>Perfil de Acesso</label>
+            <select id="admNovoPerfil">
+              <option value="consultor">👤 Consultor (Vê apenas a própria carteira)</option>
+              <option value="adm">👑 Administrador / Gestor (Acesso ao Dashboard de Metas + Usuários)</option>
+            </select>
+          </div>
         </div>
-        <button class="btn btn-green" onclick="admCadastrarUsuario()">➕ Cadastrar Novo Consultor</button>
+        <button class="btn btn-green" onclick="admCadastrarUsuario()">➕ Cadastrar Usuário</button>
 
         <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;">
 
-        <h4 style="font-size:0.95rem; margin-bottom:8px; color:var(--text);">Consultores Cadastrados (<span id="admTotalUsuarios">0</span>)</h4>
+        <h4 style="font-size:0.95rem; margin-bottom:8px; color:var(--text);">Usuários Cadastrados (<span id="admTotalUsuarios">0</span>)</h4>
         <div id="admListaUsuarios"></div>
       </div>
     </div>
 
-    <!-- BARRA SUPERIOR COM BOTÃO EXCLUSIVO DO ADM -->
+    <!-- BARRA SUPERIOR COM LOGOTIPO OFICIAL ADEMICON À ESQUERDA E GESTOR AI v1.5 AO LADO -->
     <header>
-      <h1>GestorAi</h1>
+      <div class="brand-inline-header">
+        <div class="ademicon-official-pill" title="Ademicon Consórcio e Investimento">
+          <svg width="144" height="31" viewBox="0 0 280 60" xmlns="http://www.w3.org/2000/svg" aria-label="Ademicon Consórcio e Investimento">
+            <g fill="none" stroke="#C81E1E" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 22 4 L 32 4 L 56 32 L 56 44 Q 56 54 44 54 L 38 54 Q 31 54 31 44 L 31 32 L 45 20"/>
+              <path d="M 32 4 L 22 4 L 4 26 L 4 44 Q 4 54 16 54 L 21 54 Q 27 54 27 44 L 27 32 L 13 20"/>
+              <path d="M 4 32 Q 16 36 27 32"/>
+              <path d="M 31 32 Q 43 36 56 32"/>
+            </g>
+            <text x="68" y="34" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="29" letter-spacing="1.2" fill="#58595B">ADEMICON</text>
+            <text x="69" y="51" font-family="Arial, Helvetica, sans-serif" font-weight="500" font-size="14.2" letter-spacing="0.4" fill="#6D6E71">consórcio e investimento</text>
+          </svg>
+        </div>
+        <div class="gestor-side-label">
+          <span>Gestor AI</span>
+          <span class="version-tag">v1.5</span>
+        </div>
+      </div>
+
       <div class="header-actions">
-        <button id="btnHeaderAdm" class="btn-header-adm" style="display:none;" onclick="abrirModalAdmUsuarios()" title="Cadastrar consultores e senhas">👥 ADM</button>
+        <button class="btn-header" onclick="abrirModalConfiguracoes()" title="Configurações, Tema, Zoom e ADM">⚙️ Config</button>
         <button class="btn-header" onclick="verificarLembretes(true)" title="Ver avisos de hoje">🔔 <span id="badgeAvisos">0</span></button>
         <span class="user-pill">👤 <span id="headerUserNome"></span></span>
         <button class="btn-header" onclick="realizarLogout()" title="Sair da conta">Sair</button>
@@ -504,6 +959,7 @@
               <select id="estudoSegmento">
                 <option value="Imóvel">Imóvel (Casa, Terreno, Construção)</option>
                 <option value="Veículo">Veículo (Carro, Moto, Pesados)</option>
+                <option value="Estética">Estética / Saúde</option>
                 <option value="Serviços">Serviços / Investimento</option>
               </select>
             </div>
@@ -523,7 +979,7 @@
         <div id="resultadoEstudoArea"></div>
       </section>
 
-      <!-- TELA 2: MEUS CLIENTES (ATIVOS + PROSPECÇÃO) -->
+      <!-- TELA 2: MEUS CLIENTES (ATIVOS POR CPF + PROSPECÇÃO) -->
       <section id="tela-clientes" class="screen">
         <div class="subtabs">
           <button id="subtab-ativos" class="active" onclick="trocarSubAbaClientes('ativos')">
@@ -534,75 +990,117 @@
           </button>
         </div>
 
-        <!-- SUB-ABA 2A: CLIENTES ATIVOS (COMPRADORES) -->
+        <!-- SUB-ABA 2A: CLIENTES ATIVOS -->
         <div id="view-ativos" class="subview active">
           <div class="card">
             <h2>Clientes Ativos: <span id="nomeConsultorBadge"></span></h2>
-            <p class="sub">Base exclusiva do seu login com controle de cotas, parcelas e boletos.</p>
+            <p class="sub">Comece digitando o <strong>CPF/CNPJ</strong>. Se o cliente já existir na sua base, o sistema vincula o novo contrato à mesma ficha sem duplicar o cadastro.</p>
 
             <div class="resumo-bar">
               <div class="resumo-stat">
-                <strong id="statTotalClientes">0</strong>
-                <span>Cotas Ativas</span>
+                <strong id="statTotalPessoas">0</strong>
+                <span>Clientes Únicos</span>
               </div>
               <div class="resumo-stat">
-                <strong id="statBoletosPagos" style="color: var(--success);">0</strong>
-                <span>Boletos Pagos</span>
+                <strong id="statTotalContratos">0</strong>
+                <span>Contratos Ativos</span>
               </div>
               <div class="resumo-stat">
                 <strong id="statBoletosPendentes" style="color: var(--warn);">0</strong>
-                <span>A Vencer / Pendentes</span>
+                <span>Boletos Pendentes</span>
               </div>
             </div>
 
             <div id="avisoConversaoBanner" style="display:none; background:var(--info-bg); border:1px solid var(--info); padding:10px; border-radius:8px; margin-bottom:12px; font-size:0.85rem;">
-              🔄 <strong>Convertendo Prospecto em Comprador!</strong> Complete os dados da cota abaixo e clique em cadastrar para concluir a transferência.
+              🔄 <strong>Convertendo Prospecto em Contrato Ativo!</strong> Confira o CPF e complete os dados da nova cota abaixo.
             </div>
 
+            <div class="cpf-lookup-box">
+              <label style="color:var(--primary); font-weight:800;">1. CPF ou CNPJ do Cliente (Obrigatório — Verifica Cadastro Existente)</label>
+              <input type="text" id="cliCpf" maxlength="18" placeholder="Digite o CPF (000.000.000-00) ou CNPJ" oninput="aoDigitarCpfCliente(this)">
+              <div id="boxStatusCpfCliente"></div>
+            </div>
+
+            <div class="section-divider">2. Dados Pessoais do Cliente (Cadastro Único)</div>
             <div class="form-grid">
               <div>
-                <label>Nome do Cliente</label>
-                <input type="text" id="cliNome" placeholder="Ex: Maria Souza">
+                <label>Nome Completo / Razão Social</label>
+                <input type="text" id="cliNome" placeholder="Ex: Gustavo Henrique de Oliveira Santos">
               </div>
               <div>
                 <label>WhatsApp / Telefone</label>
-                <input type="text" id="cliTelefone" placeholder="Ex: (17) 99999-0000">
+                <input type="text" id="cliTelefone" placeholder="Ex: (17) 98227-7949">
+              </div>
+              <div>
+                <label>E-mail</label>
+                <input type="email" id="cliEmail" placeholder="Ex: cliente@email.com">
+              </div>
+              <div>
+                <label>Cidade / UF</label>
+                <input type="text" id="cliCidade" placeholder="Ex: Olímpia - SP">
+              </div>
+            </div>
+
+            <div class="section-divider">3. Dados deste Novo Contrato / Cota</div>
+            <div class="form-grid">
+              <div>
+                <label>Nº do Contrato / Proposta</label>
+                <input type="text" id="cliNumContrato" placeholder="Ex: 001101083053">
+              </div>
+              <div>
+                <label>Tipo de Consórcio / Bem</label>
+                <select id="cliTipoBem">
+                  <option value="Imóvel">Imóvel (Casa / Terreno / Construção)</option>
+                  <option value="Investimento em Imóveis">Investimento em Imóveis</option>
+                  <option value="Veículo">Veículo (Carro / Moto)</option>
+                  <option value="Estética">Estética / Saúde</option>
+                  <option value="Pesados">Caminhão / Pesados</option>
+                  <option value="Serviços">Serviços</option>
+                </select>
               </div>
               <div>
                 <label>Grupo</label>
-                <input type="text" id="cliGrupo" list="listaGruposDatalist" placeholder="Ex: Grupo 3010">
+                <input type="text" id="cliGrupo" list="listaGruposDatalist" placeholder="Ex: 012215">
                 <datalist id="listaGruposDatalist"></datalist>
               </div>
               <div>
                 <label>Cota</label>
-                <input type="text" id="cliCota" placeholder="Ex: 145">
+                <input type="text" id="cliCota" placeholder="Ex: 2852">
               </div>
               <div>
-                <label>Valor da Cota / Crédito (R$)</label>
+                <label>Valor do Crédito (R$)</label>
                 <input type="text" id="cliValorCota" placeholder="0,00" oninput="mascaraMoeda(this)">
               </div>
               <div>
-                <label>Valor da Parcela (R$)</label>
+                <label>Valor da Parcela Mensal (R$)</label>
                 <input type="text" id="cliValorParcela" placeholder="0,00" oninput="mascaraMoeda(this)">
               </div>
               <div>
                 <label>Modalidade da Parcela</label>
                 <select id="cliTipoParcela">
-                  <option value="Parcela Reduzida">Parcela Reduzida (Meia)</option>
-                  <option value="Parcela Integral">Parcela Integral (Cheia)</option>
+                  <option value="Parcela Reduzida (50% Diluído)">Parcela Reduzida (50% Diluído)</option>
+                  <option value="Parcela Integral (100%)">Parcela Integral (100%)</option>
                 </select>
               </div>
               <div>
-                <label>Quantidade de Parcelas (Prazo)</label>
-                <input type="number" id="cliQtdParcelas" min="1" max="300" placeholder="Ex: 240" oninput="calcularDataFinal()">
+                <label>Prazo da Cota (Parcelas)</label>
+                <input type="number" id="cliQtdParcelas" min="1" max="360" placeholder="Ex: 219" oninput="calcularDataFinal()">
               </div>
               <div>
-                <label>Data da 1ª Parcela</label>
+                <label>Data de Início / 1ª Parcela</label>
                 <input type="date" id="cliDataPrimeira" onchange="calcularDataFinal()">
               </div>
               <div>
                 <label>Data da Última Parcela (Automática)</label>
                 <input type="date" id="cliDataUltima" readonly>
+              </div>
+              <div>
+                <label>Índice de Correção Anual</label>
+                <select id="cliIndiceCorrecao">
+                  <option value="INCC (Anual - Janeiro)">INCC (Anual - Janeiro)</option>
+                  <option value="IPCA (Anual)">IPCA (Anual)</option>
+                  <option value="FIPE / Tabela Fabricante">FIPE / Tabela Fabricante</option>
+                </select>
               </div>
               <div>
                 <label>Status do Boleto Atual</label>
@@ -614,25 +1112,31 @@
             </div>
 
             <div class="form-group">
-              <label>Observações do Cliente / Contrato (até 500 caracteres)</label>
-              <textarea id="cliObservacao" rows="4" maxlength="500" placeholder="Anote detalhes do contrato, estratégia de lance embutido ou recurso próprio, dia preferido para envio do boleto, combinados com o cliente..." oninput="atualizarContadorObs()"></textarea>
+              <label>Observações deste Contrato / Estratégia de Lance (até 500 caracteres)</label>
+              <textarea id="cliObservacao" rows="3" maxlength="500" placeholder="Anote regras de lance (ex: Fixo 44 parc. 100% embutido, Limitado 1 a 88 parc.), taxas, milhares equivalentes..." oninput="atualizarContadorObs()"></textarea>
               <div class="char-counter"><span id="contadorObsCli">0</span> / 500 caracteres</div>
             </div>
 
-            <button class="btn" onclick="salvarCliente()">➕ Cadastrar Cliente Ativo</button>
+            <button id="btnSalvarClienteContrato" class="btn" onclick="salvarClienteEContrato()">➕ Salvar Cliente e Contrato</button>
           </div>
 
           <div class="card">
-            <h2>Meus Clientes Ativos & Boletos</h2>
+            <h2>Minha Carteira de Clientes (<span id="totalClientesListaBadge">0</span>)</h2>
+            <p class="sub">Use <strong>✏️ Editar Cadastro / CPF</strong> para alterar os dados do cliente ou clique em qualquer contrato para ver, simular lances e editar.</p>
+            
+            <div class="form-group">
+              <input type="text" id="buscaClienteInput" placeholder="🔍 Pesquisar por Nome, CPF, Grupo ou Cota..." oninput="renderizarClientes()">
+            </div>
+
             <div id="listaClientes"></div>
           </div>
         </div>
 
-        <!-- SUB-ABA 2B: PROSPECÇÃO (EM CONTATO / CLIENTES FUTUROS) -->
+        <!-- SUB-ABA 2B: PROSPECÇÃO -->
         <div id="view-prospeccao" class="subview">
           <div class="card">
             <h2>Cadastrar Prospecção (Em Contato)</h2>
-            <p class="sub">Registre clientes em negociação, histórico de conversas e agende o próximo contato.</p>
+            <p class="sub">Registre novos interessados ou clientes ativos que estão negociando uma nova cota. Ao fechar, o histórico de conversas migra para o novo contrato.</p>
 
             <div class="form-grid">
               <div>
@@ -640,21 +1144,23 @@
                 <input type="text" id="prosNome" placeholder="Ex: Carlos Andrade">
               </div>
               <div>
+                <label>CPF / CNPJ (Opcional — Vincula se já for cliente)</label>
+                <input type="text" id="prosCpf" maxlength="18" placeholder="000.000.000-00" oninput="mascaraCpfCnpj(this)">
+              </div>
+              <div>
                 <label>WhatsApp / Telefone</label>
                 <input type="text" id="prosTelefone" placeholder="Ex: (17) 98888-7777">
               </div>
               <div>
                 <label>Interesse (Bem / Objetivo)</label>
-                <input type="text" id="prosInteresse" list="sugestoesInteresse" placeholder="Ex: Casa, Carro, Terreno, Investimento...">
+                <input type="text" id="prosInteresse" list="sugestoesInteresse" placeholder="Ex: Casa, Carro, Estética, Investimento...">
                 <datalist id="sugestoesInteresse">
-                  <option value="Casa">
-                  <option value="Apartamento">
-                  <option value="Terreno">
-                  <option value="Construção / Reforma">
-                  <option value="Carro">
-                  <option value="Moto">
-                  <option value="Caminhão / Pesados">
-                  <option value="Investimento / Alavancagem">
+                  <option value="Imóvel">
+                  <option value="Investimento em Imóveis">
+                  <option value="Veículo">
+                  <option value="Estética">
+                  <option value="Pesados">
+                  <option value="Serviços">
                 </datalist>
               </div>
               <div>
@@ -669,7 +1175,7 @@
 
             <div class="form-group">
               <label>Observação Inicial / Histórico da Conversa</label>
-              <textarea id="prosObsInicial" rows="3" placeholder="Ex: Conversamos pelo WhatsApp, está esperando vender o carro mês que vem para dar lance..."></textarea>
+              <textarea id="prosObsInicial" rows="3" placeholder="Ex: Conversamos pelo WhatsApp, quer adquirir uma segunda cota para alavancagem..."></textarea>
             </div>
 
             <button class="btn btn-blue" onclick="salvarProspecto()">💬 Salvar na Base de Prospecção</button>
@@ -682,11 +1188,11 @@
         </div>
       </section>
 
-      <!-- TELA 3: SORTEIOS (LOTERIA FEDERAL AUTOMÁTICO + LINK CAIXA) -->
+      <!-- TELA 3: SORTEIOS -->
       <section id="tela-sorteios" class="screen">
         <div class="card">
           <h2>Sorteios Loteria Federal & Radar de Cotas</h2>
-          <p class="sub">Clique no botão azul para abrir o resultado oficial da Caixa, copie os números e cole abaixo para cruzar com suas cotas.</p>
+          <p class="sub">Clique no botão azul para abrir o resultado oficial da Caixa, copie os números e cole abaixo para cruzar com todos os contratos da sua carteira.</p>
 
           <div class="caixa-toolbar">
             <button class="btn btn-sm btn-blue" style="margin-top:0;" onclick="abrirSiteLoteriaCaixa()">
@@ -709,7 +1215,7 @@
 
           <div class="form-group">
             <label>📋 Colar Resultado Copiado do Site da Caixa (Preenchimento Automático)</label>
-            <textarea id="sortColarTexto" rows="2" placeholder="Cole aqui o texto copiado da página da Caixa (ex: 1º 048357 2º 019204 3º 073812...) que o sistema preenche os campos abaixo sozinho." oninput="extrairPremiosColados(this.value)"></textarea>
+            <textarea id="sortColarTexto" rows="2" placeholder="Cole aqui o texto copiado da página da Caixa (ex: 1º 031069 2º 018415 3º 070645...) que o sistema preenche os campos abaixo sozinho." oninput="extrairPremiosColados(this.value)"></textarea>
           </div>
 
           <div class="form-group" style="max-width: 260px;">
@@ -721,71 +1227,75 @@
           <div class="premios-grid">
             <div>
               <label style="font-size:0.75rem; color:var(--primary);">1º Prêmio</label>
-              <input type="text" id="sortP1" maxlength="6" placeholder="Ex: 048357" oninput="this.value=this.value.replace(/\D/g,'')">
+              <input type="text" id="sortP1" maxlength="6" placeholder="Ex: 031069" oninput="this.value=this.value.replace(/\D/g,'')">
             </div>
             <div>
               <label style="font-size:0.75rem;">2º Prêmio</label>
-              <input type="text" id="sortP2" maxlength="6" placeholder="Ex: 019204" oninput="this.value=this.value.replace(/\D/g,'')">
+              <input type="text" id="sortP2" maxlength="6" placeholder="Ex: 018415" oninput="this.value=this.value.replace(/\D/g,'')">
             </div>
             <div>
               <label style="font-size:0.75rem;">3º Prêmio</label>
-              <input type="text" id="sortP3" maxlength="6" placeholder="Ex: 073812" oninput="this.value=this.value.replace(/\D/g,'')">
+              <input type="text" id="sortP3" maxlength="6" placeholder="Ex: 070645" oninput="this.value=this.value.replace(/\D/g,'')">
             </div>
             <div>
               <label style="font-size:0.75rem;">4º Prêmio</label>
-              <input type="text" id="sortP4" maxlength="6" placeholder="Ex: 060491" oninput="this.value=this.value.replace(/\D/g,'')">
+              <input type="text" id="sortP4" maxlength="6" placeholder="Ex: 033905" oninput="this.value=this.value.replace(/\D/g,'')">
             </div>
             <div>
               <label style="font-size:0.75rem;">5º Prêmio</label>
-              <input type="text" id="sortP5" maxlength="6" placeholder="Ex: 085129" oninput="this.value=this.value.replace(/\D/g,'')">
+              <input type="text" id="sortP5" maxlength="6" placeholder="Ex: 065627" oninput="this.value=this.value.replace(/\D/g,'')">
             </div>
           </div>
 
           <button class="btn" onclick="registrarEConferirSorteio()">🎲 Registrar Sorteio e Cruzar com Meus Clientes</button>
         </div>
 
-        <!-- RESULTADO DO CRUZAMENTO DO SORTEIO ATUAL -->
         <div id="resultadoSorteioArea"></div>
 
-        <!-- HISTÓRICO DOS ÚLTIMOS 12 SORTEIOS -->
         <div class="card">
-          <h2>Histórico dos Últimos 12 Sorteios (<span id="totalHistoricoSorteios">0</span>/12)</h2>
-          <p class="sub">Clique em <strong>Conferir</strong> em qualquer extração salva para rever o cruzamento com suas cotas.</p>
+          <h2>Histórico dos Últimos 12 Meses (<span id="totalHistoricoSorteios">0</span> sorteios)</h2>
+          <p class="sub">Todos os sorteios registrados nos últimos 12 meses ficam salvos aqui. Clique em <strong>Conferir</strong> para rever o cruzamento com suas cotas.</p>
           <div id="listaHistoricoSorteios"></div>
         </div>
       </section>
 
-      <!-- TELA 4: GRUPOS (BASE COMPARTILHADA) -->
+      <!-- TELA 4: GRUPOS -->
       <section id="tela-grupos" class="screen">
         <div class="card">
           <h2>Cadastrar Grupo na Base da Equipe</h2>
-          <p class="sub">Base compartilhada: cadastre aqui os grupos reais vigentes da Ademicon.</p>
+          <p class="sub">Base compartilhada: cadastre os grupos vigentes da Ademicon e o dia mensal da assembleia para receber alertas 1 dia antes às 17h.</p>
           
           <div class="form-grid">
             <div>
               <label>Código do Grupo</label>
-              <input type="text" id="grpCodigo" placeholder="Ex: Grupo 2045">
+              <input type="text" id="grpCodigo" placeholder="Ex: 012215">
             </div>
             <div>
               <label>Segmento</label>
               <select id="grpSegmento">
                 <option value="Imóvel">Imóvel</option>
                 <option value="Veículo">Veículo</option>
+                <option value="Estética">Estética / Saúde</option>
                 <option value="Serviços">Serviços</option>
               </select>
             </div>
             <div>
-              <label>Total de Cotas do Grupo (Regra Sorteio)</label>
+              <label>Nº Participantes do Grupo (Regra Sorteio)</label>
               <select id="grpTotalCotas">
-                <option value="1000">1.000 cotas (Centena)</option>
-                <option value="500">500 cotas (Centena)</option>
-                <option value="2000">2.000 cotas (Milhar)</option>
-                <option value="3333">3.333 cotas (Milhar)</option>
+                <option value="5000">5.000 participantes (Milhar Equiv.)</option>
+                <option value="3333">3.333 participantes (Milhar)</option>
+                <option value="2000">2.000 participantes (Milhar)</option>
+                <option value="1000">1.000 participantes (Centena)</option>
+                <option value="500">500 participantes (Centena)</option>
               </select>
             </div>
             <div>
+              <label>Dia da Assembleia no Mês (Alerta 17h)</label>
+              <input type="number" id="grpDiaAssembleia" min="1" max="31" placeholder="Ex: 18">
+            </div>
+            <div>
               <label>Prazo Total (meses)</label>
-              <input type="number" id="grpPrazo" placeholder="Ex: 240">
+              <input type="number" id="grpPrazo" placeholder="Ex: 220">
             </div>
             <div>
               <label>Crédito Mínimo (R$)</label>
@@ -797,12 +1307,12 @@
             </div>
           </div>
           <div class="form-group">
-            <label>Média de Lance / Regra de Contemplação</label>
-            <input type="text" id="grpLance" placeholder="Ex: Lance fixo 40% ou livre ~48%">
+            <label>Regras de Lance / Taxa Adm</label>
+            <input type="text" id="grpLance" placeholder="Ex: Fixo 44 parc. (100% embutido) | Limitado 1 a 88 parc.">
           </div>
           <div class="form-group">
-            <label>Observações / Texto Colado da Tabela</label>
-            <textarea id="grpObs" rows="2" placeholder="Cole detalhes extras, taxa adm, meia parcela..."></textarea>
+            <label>Observações / Detalhes do Aditamento</label>
+            <textarea id="grpObs" rows="2" placeholder="Cole detalhes extras, taxa adm, correção INCC, meia parcela..."></textarea>
           </div>
 
           <button class="btn" onclick="salvarGrupo()">💾 Salvar Grupo na Base</button>
@@ -814,11 +1324,11 @@
         </div>
       </section>
 
-      <!-- TELA 5: COPILOTO IA (WHATSAPP & ANÚNCIOS) -->
+      <!-- TELA 5: COPILOTO IA -->
       <section id="tela-copiloto" class="screen">
         <div class="card">
           <h2>Copiloto IA — WhatsApp & Tráfego Pago</h2>
-          <p class="sub">Gere mensagens persuasivas para clientes e textos de anúncios para Instagram/Facebook prontos para copiar e enviar.</p>
+          <p class="sub">Selecione a base e o nome do cliente para cruzar automaticamente as anotações, histórico e contratos na mensagem — e edite livremente o texto antes de enviar.</p>
 
           <div class="form-grid">
             <div>
@@ -834,44 +1344,133 @@
             </div>
           </div>
 
-          <div class="form-grid" id="copDadosClienteRow">
-            <div>
-              <label>Puxar Dados da Sua Carteira (Opcional)</label>
-              <select id="copSelectContato" onchange="preencherDadosCopiloto()">
-                <option value="">-- Digitar manualmente abaixo --</option>
-              </select>
+          <div id="copCascataWrapper">
+            <div class="form-grid">
+              <div>
+                <label>1. Buscar na Base de Dados</label>
+                <select id="copBaseOrigem" onchange="aoMudarBaseCopiloto()">
+                  <option value="">-- Digitar manualmente --</option>
+                  <option value="ativos">✅ Clientes Ativos (Compradores)</option>
+                  <option value="prospeccao">💬 Prospecção (Em Contato)</option>
+                </select>
+              </div>
+              <div id="copSelectNomeWrapper" style="display:none;">
+                <label id="copLabelSelectNome">2. Selecione o Cliente</label>
+                <select id="copSelectNome" onchange="aoSelecionarPessoaCopiloto()">
+                  <option value="">-- Escolha um nome --</option>
+                </select>
+              </div>
             </div>
-            <div>
-              <label>Nome do Cliente / Público</label>
-              <input type="text" id="copNome" placeholder="Ex: João Silva ou Moradores de Olímpia">
-            </div>
+
+            <div id="copResumoFichaLida" class="ficha-lida-box" style="display:none;"></div>
           </div>
 
           <div class="form-grid">
             <div>
-              <label>Objetivo / Bem (Casa, Carro, Terreno...)</label>
-              <input type="text" id="copObjetivo" placeholder="Ex: Compra de Casa ou Investimento">
+              <label>Nome do Cliente / Público</label>
+              <input type="text" id="copNome" placeholder="Ex: Gustavo Henrique">
+            </div>
+            <div>
+              <label>Objetivo / Cota / Bem</label>
+              <input type="text" id="copObjetivo" placeholder="Ex: Grupo 012215 - Cota 2852">
             </div>
             <div>
               <label>Valor de Referência (R$)</label>
               <input type="text" id="copValor" placeholder="0,00" oninput="mascaraMoeda(this)">
             </div>
+            <div>
+              <label>Detalhe Extra / Observação Cruzada</label>
+              <input type="text" id="copDetalhe" placeholder="Preenchido automaticamente da ficha ou digite aqui...">
+            </div>
           </div>
 
-          <div class="form-group">
-            <label>Detalhe Extra / Contexto (Opcional)</label>
-            <input type="text" id="copDetalhe" placeholder="Ex: Vencimento dia 15, parcela reduzida, lance embutido...">
-          </div>
+          <button class="btn" onclick="gerarTextoCopiloto()">✨ Gerar Texto Personalizado</button>
 
-          <button class="btn" onclick="gerarTextoCopiloto()">✨ Gerar Texto Pronto</button>
-
-          <div id="areaResultadoCopiloto" style="display:none;">
-            <div id="textoGeradoCopiloto" class="copiloto-output"></div>
+          <div id="areaResultadoCopiloto" style="display:none; margin-top:14px;">
+            <label style="color:var(--primary); font-weight:700;">✏️ Texto Gerado (Clique dentro para editar ou complementar à vontade):</label>
+            <textarea id="textoGeradoCopiloto" class="copiloto-textarea"></textarea>
             <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
               <button class="btn btn-sm btn-green" onclick="copiarTextoCopiloto()">📋 Copiar Texto</button>
               <button id="btnAbrirWhatsCopiloto" class="btn btn-sm btn-blue" onclick="abrirWhatsAppCopiloto()">📲 Abrir no WhatsApp</button>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- TELA 6: DASHBOARD DE METAS & PERFORMANCE (ACESSO EXCLUSIVO ADM) -->
+      <section id="tela-metas" class="screen">
+        <div class="card">
+          <h2>📊 Dashboard de Metas & Produção</h2>
+          <p class="sub">Defina metas individuais por consultor (que somam automaticamente na meta total da equipe) e acompanhe vendas por tipo de consórcio e ranking.</p>
+
+          <div class="form-grid">
+            <div>
+              <label>Período (Mês / Ano)</label>
+              <select id="filtroMetaMes" onchange="renderizarDashboardMetas()"></select>
+            </div>
+            <div>
+              <label>Selecionar Consultor ou Equipe</label>
+              <select id="filtroMetaConsultor" onchange="renderizarDashboardMetas()"></select>
+            </div>
+          </div>
+
+          <!-- CONFIGURAÇÃO DINÂMICA DE META (INDIVIDUAL OU ACUMULADA DA EQUIPE) -->
+          <div class="meta-progress-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong id="tituloMetaAlvoBox" style="font-size:0.92rem; color:var(--text);">🎯 Meta Acumulada da Equipe:</strong>
+                <span id="labelMetaAlvoTexto" style="font-weight:800; color:var(--primary); margin-left:4px;">R$ 0,00</span>
+              </div>
+              <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                <input type="text" id="inputMetaValor" style="width:150px; padding:6px 10px; font-size:0.85rem;" placeholder="0,00" oninput="mascaraMoeda(this)">
+                <button id="btnSalvarMetaDinamica" class="btn btn-xs btn-green" onclick="salvarMetaDinamica()">Salvar Meta</button>
+              </div>
+            </div>
+            <p id="subtituloMetaModo" style="font-size:0.76rem; color:var(--muted); margin-top:4px;"></p>
+
+            <div class="progress-track">
+              <div id="barraProgressoMeta" class="progress-fill" style="width: 0%;"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--muted);">
+              <span>Realizado: <strong id="metaRealizadoTxt" style="color:var(--success);">R$ 0,00</strong></span>
+              <span id="metaPercentualTxt" style="font-weight:800; color:var(--text);">0% atingido</span>
+            </div>
+          </div>
+
+          <!-- 4 KPIs PRINCIPAIS -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <strong id="kpiVolumeVendido">R$ 0,00</strong>
+              <span>Volume Vendido</span>
+            </div>
+            <div class="kpi-card">
+              <strong id="kpiContratosFechados" style="color:var(--success);">0</strong>
+              <span>Contratos Efetivados</span>
+            </div>
+            <div class="kpi-card">
+              <strong id="kpiProspeccoesAbertas" style="color:var(--info);">0</strong>
+              <span>Prospecções na Base</span>
+            </div>
+            <div class="kpi-card">
+              <strong id="kpiTaxaConversao" style="color:var(--purple);">0%</strong>
+              <span>Taxa de Conversão</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- GRÁFICO 1: PRODUÇÃO POR TIPO DE CONSÓRCIO -->
+        <div class="card">
+          <h2>📈 Produção por Tipo de Consórcio</h2>
+          <p class="sub">Quanto está sendo vendido de cada modalidade (Imóvel, Veículo, Estética, Investimento, etc.).</p>
+          <div id="graficoPorSegmentoArea"></div>
+        </div>
+
+        <!-- GRÁFICO 2: RANKING POR CONSULTOR + QUEM VENDE MAIS DE CADA TIPO -->
+        <div class="card">
+          <h2>🏆 Ranking & Especialidade por Consultor</h2>
+          <p class="sub">Veja quem lidera em cada segmento e o detalhamento de metas e vendas por consultor.</p>
+          <div id="destaquesPorTipoArea" class="destaques-grid"></div>
+          <div id="graficoPorConsultorArea"></div>
         </div>
       </section>
     </main>
@@ -897,188 +1496,90 @@
         <span class="icon">✨</span>
         <span>Copiloto</span>
       </button>
+      <button id="nav-metas" style="display:none;" onclick="abrirTela('tela-metas', this)">
+        <span class="icon">📊</span>
+        <span>Metas</span>
+      </button>
     </nav>
   </div>
 
   <script>
-    const ADM_USUARIO = 'Eduardo';
+    const VERSAO_APP = 'v1.5';
+    const ADM_PRINCIPAL = 'Eduardo';
     const URL_LOTERIA_PADRAO = 'https://loterias.caixa.gov.br/Paginas/Federal.aspx';
     let usuarioLogado = null;
     let prospectoEmConversaoId = null;
+    let historicoProspectoParaContrato = [];
     let telefoneCopilotoAtual = '';
+    let registroSelecionadoCopiloto = null;
 
-    // --- AUTENTICAÇÃO E GESTÃO DE USUÁRIOS (EXCLUSIVO ADM) ---
-    function carregarUsuarios() {
-      const salvos = localStorage.getItem('gestorai_usuarios');
-      if (!salvos) {
-        const padrao = [{ usuario: ADM_USUARIO, senha: '1234', isAdm: true }];
-        localStorage.setItem('gestorai_usuarios', JSON.stringify(padrao));
-        return padrao;
-      }
-      return JSON.parse(salvos);
-    }
+    // --- PREFERÊNCIAS VISUAIS (TEMA CLARO/ESCURO E ZOOM/FONTE) ---
+    function aplicarPreferenciasVisuais() {
+      const tema = localStorage.getItem('gestorai_tema') || 'claro';
+      const zoom = Number(localStorage.getItem('gestorai_zoom') || 100);
 
-    function usuarioAtualEhAdm() {
-      return usuarioLogado && usuarioLogado.toLowerCase() === ADM_USUARIO.toLowerCase();
-    }
+      document.body.classList.toggle('dark-mode', tema === 'escuro');
+      document.documentElement.style.fontSize = `${(16 * zoom) / 100}px`;
 
-    function realizarLogin() {
-      const usuarioDigitado = document.getElementById('loginUsuario').value.trim();
-      const senhaDigitada = document.getElementById('loginSenha').value.trim();
-
-      if (!usuarioDigitado || !senhaDigitada) {
-        alert('Informe usuário e senha.');
-        return;
+      const btnClaro = document.getElementById('btnTemaClaro');
+      const btnEscuro = document.getElementById('btnTemaEscuro');
+      if (btnClaro && btnEscuro) {
+        btnClaro.classList.toggle('selected', tema === 'claro');
+        btnEscuro.classList.toggle('selected', tema === 'escuro');
       }
 
-      const lista = carregarUsuarios();
-      const encontrado = lista.find(
-        u => u.usuario.toLowerCase() === usuarioDigitado.toLowerCase() && u.senha === senhaDigitada
-      );
+      [100, 112, 125].forEach(z => {
+        const b = document.getElementById(`btnZoom${z}`);
+        if (b) b.classList.toggle('selected', zoom === z);
+      });
+    }
 
-      if (!encontrado) {
-        alert('Usuário ou senha incorretos.');
-        return;
+    function definirTema(tema) {
+      localStorage.setItem('gestorai_tema', tema);
+      aplicarPreferenciasVisuais();
+    }
+
+    function definirZoom(percentual) {
+      localStorage.setItem('gestorai_zoom', String(percentual));
+      aplicarPreferenciasVisuais();
+    }
+
+    function abrirModalConfiguracoes() {
+      aplicarPreferenciasVisuais();
+      document.getElementById('secaoConfigAdm').style.display = usuarioAtualEhAdm() ? 'block' : 'none';
+      document.getElementById('modalConfiguracoes').classList.add('open');
+    }
+
+    function fecharModalConfiguracoes() {
+      document.getElementById('modalConfiguracoes').classList.remove('open');
+    }
+
+    // --- MÁSCARAS DE CPF/CNPJ, MOEDA E DATAS ---
+    function limparDigitos(txt) {
+      return String(txt || '').replace(/\D/g, '');
+    }
+
+    function formatarCpfCnpjString(valor) {
+      const d = limparDigitos(valor);
+      if (!d) return '';
+      if (d.length <= 11) {
+        return d
+          .replace(/(\d{3})(\d)/, '$1.$2')
+          .replace(/(\d{3})(\d)/, '$1.$2')
+          .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
       }
-
-      usuarioLogado = encontrado.usuario;
-      sessionStorage.setItem('gestorai_sessao', usuarioLogado);
-      document.getElementById('loginSenha').value = '';
-      iniciarSessaoApp();
+      return d
+        .slice(0, 14)
+        .replace(/^(\d{2})(\d)/, '$1.$2')
+        .replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3')
+        .replace(/\.(\d{3})(\d)/, '.$1/$2')
+        .replace(/(\d{4})(\d)/, '$1-$2');
     }
 
-    function realizarLogout() {
-      usuarioLogado = null;
-      sessionStorage.removeItem('gestorai_sessao');
-      document.getElementById('appContainer').style.display = 'none';
-      document.getElementById('btnHeaderAdm').style.display = 'none';
-      document.getElementById('authScreen').style.display = 'flex';
+    function mascaraCpfCnpj(campo) {
+      campo.value = formatarCpfCnpjString(campo.value);
     }
 
-    function iniciarSessaoApp() {
-      document.getElementById('authScreen').style.display = 'none';
-      document.getElementById('appContainer').style.display = 'block';
-      document.getElementById('headerUserNome').innerText = usuarioLogado + (usuarioAtualEhAdm() ? ' (ADM)' : '');
-      document.getElementById('nomeConsultorBadge').innerText = usuarioLogado;
-
-      // Exibe o botão ADM na barra superior APENAS para o usuário administrador
-      document.getElementById('btnHeaderAdm').style.display = usuarioAtualEhAdm() ? 'inline-block' : 'none';
-
-      if (!document.getElementById('sortData').value) {
-        document.getElementById('sortData').value = hojeISO(0);
-      }
-      document.getElementById('inputUrlLoteriaCaixa').value = obterUrlLoteriaCaixa();
-
-      renderizarGrupos();
-      renderizarClientes();
-      renderizarProspectos();
-      renderizarHistoricoSorteios();
-      atualizarOpcoesCopiloto();
-      atualizarListaContatosCopiloto();
-      verificarLembretes(false);
-    }
-
-    // --- FUNÇÕES DO PAINEL ADM ---
-    function abrirModalAdmUsuarios() {
-      if (!usuarioAtualEhAdm()) return;
-      renderizarListaUsuariosAdm();
-      document.getElementById('modalAdmUsuarios').classList.add('open');
-    }
-
-    function fecharModalAdmUsuarios() {
-      document.getElementById('modalAdmUsuarios').classList.remove('open');
-    }
-
-    function admCadastrarUsuario() {
-      if (!usuarioAtualEhAdm()) return;
-      const usuario = document.getElementById('admNovoUsuario').value.trim();
-      const senha = document.getElementById('admNovaSenha').value.trim();
-
-      if (!usuario || !senha) {
-        alert('Preencha o nome de usuário e a senha do novo consultor.');
-        return;
-      }
-      if (senha.length < 4) {
-        alert('A senha deve ter pelo menos 4 caracteres.');
-        return;
-      }
-
-      const lista = carregarUsuarios();
-      const existe = lista.some(u => u.usuario.toLowerCase() === usuario.toLowerCase());
-      if (existe) {
-        alert('Já existe um consultor cadastrado com este nome de usuário.');
-        return;
-      }
-
-      lista.push({ usuario, senha, isAdm: false });
-      localStorage.setItem('gestorai_usuarios', JSON.stringify(lista));
-
-      document.getElementById('admNovoUsuario').value = '';
-      document.getElementById('admNovaSenha').value = '';
-      renderizarListaUsuariosAdm();
-      alert(`Consultor "${usuario}" cadastrado com sucesso!`);
-    }
-
-    function admAlterarSenhaUsuario(nomeUsuario) {
-      if (!usuarioAtualEhAdm()) return;
-      const novaSenha = prompt(`Digite a nova senha para "${nomeUsuario}" (mínimo 4 caracteres):`);
-      if (novaSenha === null) return;
-      if (novaSenha.trim().length < 4) {
-        alert('A senha deve ter pelo menos 4 caracteres.');
-        return;
-      }
-
-      const lista = carregarUsuarios();
-      const idx = lista.findIndex(u => u.usuario.toLowerCase() === nomeUsuario.toLowerCase());
-      if (idx !== -1) {
-        lista[idx].senha = novaSenha.trim();
-        localStorage.setItem('gestorai_usuarios', JSON.stringify(lista));
-        renderizarListaUsuariosAdm();
-        alert(`Senha de "${nomeUsuario}" atualizada com sucesso!`);
-      }
-    }
-
-    function admRemoverUsuario(nomeUsuario) {
-      if (!usuarioAtualEhAdm()) return;
-      if (nomeUsuario.toLowerCase() === ADM_USUARIO.toLowerCase()) {
-        alert('O usuário Administrador principal não pode ser excluído.');
-        return;
-      }
-      if (!confirm(`Remover o acesso do consultor "${nomeUsuario}"?`)) return;
-
-      const lista = carregarUsuarios().filter(u => u.usuario.toLowerCase() !== nomeUsuario.toLowerCase());
-      localStorage.setItem('gestorai_usuarios', JSON.stringify(lista));
-      renderizarListaUsuariosAdm();
-    }
-
-    function renderizarListaUsuariosAdm() {
-      const lista = carregarUsuarios();
-      document.getElementById('admTotalUsuarios').innerText = lista.length;
-      const container = document.getElementById('admListaUsuarios');
-
-      container.innerHTML = lista.map(u => {
-        const ehAdm = u.usuario.toLowerCase() === ADM_USUARIO.toLowerCase();
-        return `
-          <div class="item-box" style="margin-top:8px;">
-            <span class="badge ${ehAdm ? '' : 'blue'}">${ehAdm ? '👑 ADMINISTRADOR' : '👤 CONSULTOR'}</span>
-            <div class="item-title">${u.usuario}</div>
-            <div class="item-meta">Senha atual: <strong>${u.senha}</strong></div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
-              <button class="btn btn-sm btn-outline" onclick="admAlterarSenhaUsuario('${u.usuario.replace(/'/g, "\\'")}')">
-                🔑 Alterar Senha
-              </button>
-              ${!ehAdm ? `
-                <button class="btn btn-sm btn-outline" style="color:#6b7280; border-color:#d1d5db;" onclick="admRemoverUsuario('${u.usuario.replace(/'/g, "\\'")}')">
-                  Excluir Acesso
-                </button>
-              ` : ''}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    // --- FORMATAÇÃO DE MOEDA (PONTOS E VÍRGULAS) E DATAS ---
     function mascaraMoeda(campo) {
       let valor = campo.value.replace(/\D/g, '');
       if (!valor) {
@@ -1094,7 +1595,7 @@
 
     function lerMoeda(texto) {
       if (!texto) return 0;
-      return Number(texto.replace(/\./g, '').replace(',', '.')) || 0;
+      return Number(String(texto).replace(/\./g, '').replace(',', '.')) || 0;
     }
 
     function formatarMoeda(numero) {
@@ -1146,73 +1647,362 @@
       document.getElementById('contadorObsCli').innerText = len;
     }
 
-    // --- CÁLCULO AUTOMÁTICO DA ÚLTIMA PARCELA ---
-    function calcularDataFinal() {
-      const dataInicialStr = document.getElementById('cliDataPrimeira').value;
-      const qtdParcelas = parseInt(document.getElementById('cliQtdParcelas').value, 10);
-      const campoUltima = document.getElementById('cliDataUltima');
-
-      if (!dataInicialStr || !qtdParcelas || qtdParcelas < 1) {
-        campoUltima.value = '';
-        return;
-      }
-
+    function somarMesesNaData(dataInicialStr, qtdParcelas) {
+      if (!dataInicialStr || !qtdParcelas || qtdParcelas < 1) return '';
       const [ano, mes, dia] = dataInicialStr.split('-').map(Number);
       const dataFinal = new Date(ano, (mes - 1) + (qtdParcelas - 1), dia);
       const mesEsperado = ((mes - 1) + (qtdParcelas - 1)) % 12;
       if (dataFinal.getMonth() !== mesEsperado) {
         dataFinal.setDate(0);
       }
-
       const yyyy = dataFinal.getFullYear();
       const mm = String(dataFinal.getMonth() + 1).padStart(2, '0');
       const dd = String(dataFinal.getDate()).padStart(2, '0');
-      campoUltima.value = `${yyyy}-${mm}-${dd}`;
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function calcularDataFinal() {
+      const dataInicialStr = document.getElementById('cliDataPrimeira').value;
+      const qtdParcelas = parseInt(document.getElementById('cliQtdParcelas').value, 10);
+      document.getElementById('cliDataUltima').value = somarMesesNaData(dataInicialStr, qtdParcelas);
+    }
+
+    function calcularDataFinalEdicaoContrato() {
+      const dataInicialStr = document.getElementById('editContDataPrimeira').value;
+      const qtdParcelas = parseInt(document.getElementById('editContQtdParcelas').value, 10);
+      document.getElementById('editContDataUltima').value = somarMesesNaData(dataInicialStr, qtdParcelas);
+    }
+
+    // --- AUTENTICAÇÃO E GESTÃO DE USUÁRIOS (COM PERFIL ADM DELEGÁVEL) ---
+    function carregarUsuarios() {
+      const salvos = localStorage.getItem('gestorai_usuarios');
+      if (!salvos) {
+        const padrao = [{ usuario: ADM_PRINCIPAL, senha: '1234', isAdm: true }];
+        localStorage.setItem('gestorai_usuarios', JSON.stringify(padrao));
+        return padrao;
+      }
+      const lista = JSON.parse(salvos);
+      lista.forEach(u => {
+        if (u.usuario.toLowerCase() === ADM_PRINCIPAL.toLowerCase()) u.isAdm = true;
+      });
+      return lista;
+    }
+
+    function usuarioAtualEhAdm() {
+      if (!usuarioLogado) return false;
+      if (usuarioLogado.toLowerCase() === ADM_PRINCIPAL.toLowerCase()) return true;
+      const lista = carregarUsuarios();
+      const userObj = lista.find(u => u.usuario.toLowerCase() === usuarioLogado.toLowerCase());
+      return Boolean(userObj && userObj.isAdm);
+    }
+
+    function realizarLogin() {
+      const usuarioDigitado = document.getElementById('loginUsuario').value.trim();
+      const senhaDigitada = document.getElementById('loginSenha').value.trim();
+
+      if (!usuarioDigitado || !senhaDigitada) {
+        alert('Informe usuário e senha.');
+        return;
+      }
+
+      const lista = carregarUsuarios();
+      const encontrado = lista.find(
+        u => u.usuario.toLowerCase() === usuarioDigitado.toLowerCase() && u.senha === senhaDigitada
+      );
+
+      if (!encontrado) {
+        alert('Usuário ou senha incorretos.');
+        return;
+      }
+
+      usuarioLogado = encontrado.usuario;
+      sessionStorage.setItem('gestorai_sessao', usuarioLogado);
+      document.getElementById('loginSenha').value = '';
+      iniciarSessaoApp();
+    }
+
+    function realizarLogout() {
+      usuarioLogado = null;
+      sessionStorage.removeItem('gestorai_sessao');
+      document.getElementById('appContainer').style.display = 'none';
+      document.getElementById('nav-metas').style.display = 'none';
+      document.getElementById('authScreen').style.display = 'flex';
+    }
+
+    function iniciarSessaoApp() {
+      const ehAdm = usuarioAtualEhAdm();
+      document.getElementById('authScreen').style.display = 'none';
+      document.getElementById('appContainer').style.display = 'block';
+      document.getElementById('headerUserNome').innerText = usuarioLogado + (ehAdm ? ' (ADM)' : '');
+      document.getElementById('nomeConsultorBadge').innerText = usuarioLogado;
+
+      document.getElementById('nav-metas').style.display = ehAdm ? 'flex' : 'none';
+
+      if (!document.getElementById('sortData').value) {
+        document.getElementById('sortData').value = hojeISO(0);
+      }
+      document.getElementById('inputUrlLoteriaCaixa').value = obterUrlLoteriaCaixa();
+
+      inicializarDadosExemploReais();
+      renderizarGrupos();
+      renderizarClientes();
+      renderizarProspectos();
+      renderizarHistoricoSorteios();
+      atualizarOpcoesCopiloto();
+      aoMudarBaseCopiloto();
+      if (ehAdm) {
+        inicializarFiltrosDashboardMetas();
+        renderizarDashboardMetas();
+      }
+      verificarLembretes(false);
+    }
+
+    // --- DADOS INICIAIS BASEADOS NO CONTRATO REAL DO GUSTAVO ---
+    function inicializarDadosExemploReais() {
+      if (!localStorage.getItem('gestorai_grupos')) {
+        const gruposIniciais = [
+          {
+            id: 101,
+            codigo: "012215",
+            segmento: "Imóvel",
+            totalCotas: 5000,
+            diaAssembleia: 18,
+            min: 80000,
+            max: 200000,
+            prazo: 220,
+            lance: "Fixo: 44 parc. (100% embutido) | Limitado: 1 a 88 parc. | Livre (50% embutido)",
+            obs: "Grupo real contrato 001101083053. Taxa Adm: 24,20%. Correção anual INCC em Janeiro. Lance até 1 dia antes da assembleia às 17h."
+          }
+        ];
+        localStorage.setItem('gestorai_grupos', JSON.stringify(gruposIniciais));
+      }
+
+      if (!localStorage.getItem('gestorai_pessoas_v2')) {
+        const pessoas = [
+          {
+            id: 20261123,
+            consultor: ADM_PRINCIPAL,
+            cpfLimpo: "40288149874",
+            cpfFormatado: "402.881.498-74",
+            nome: "GUSTAVO HENRIQUE DE OLIVEIRA SANTOS",
+            telefone: "(17) 98227-7949",
+            email: "gh.arq10@gmail.com",
+            cidade: "OLIMPIA - SP",
+            contratos: [
+              {
+                idContrato: 1101083053,
+                numContrato: "001101083053",
+                tipoBem: "Investimento em Imóveis",
+                grupo: "012215",
+                cota: "2852",
+                valorCredito: 100000.00,
+                valorParcela: 337.30,
+                tipoParcela: "Parcela Reduzida (50% Diluído)",
+                qtdParcelas: 219,
+                dataPrimeira: "2026-11-23",
+                dataUltima: "2045-01-23",
+                indiceCorrecao: "INCC (Anual - Janeiro)",
+                statusBoleto: "Pago",
+                observacao: "Milhares equivalentes: 2852 e 7852 (Grupo 5.000 participantes). Taxa Adm 24,20%. Lance Fixo 44 parc. (100% embutido), Limitado 1 a 88 parc. (50% embutido). 1º reajuste INCC em Jan/2028.",
+                historicoOrigem: []
+              }
+            ]
+          }
+        ];
+        localStorage.setItem('gestorai_pessoas_v2', JSON.stringify(pessoas));
+      }
+    }
+
+    // --- FUNÇÕES DO PAINEL ADM ---
+    function abrirModalAdmUsuarios() {
+      if (!usuarioAtualEhAdm()) return;
+      renderizarListaUsuariosAdm();
+      document.getElementById('modalAdmUsuarios').classList.add('open');
+    }
+
+    function fecharModalAdmUsuarios() {
+      document.getElementById('modalAdmUsuarios').classList.remove('open');
+    }
+
+    function admCadastrarUsuario() {
+      if (!usuarioAtualEhAdm()) return;
+      const usuario = document.getElementById('admNovoUsuario').value.trim();
+      const senha = document.getElementById('admNovaSenha').value.trim();
+      const isAdm = document.getElementById('admNovoPerfil').value === 'adm';
+
+      if (!usuario || !senha) {
+        alert('Preencha o nome de usuário e a senha.');
+        return;
+      }
+      if (senha.length < 4) {
+        alert('A senha deve ter pelo menos 4 caracteres.');
+        return;
+      }
+
+      const lista = carregarUsuarios();
+      const existe = lista.some(u => u.usuario.toLowerCase() === usuario.toLowerCase());
+      if (existe) {
+        alert('Já existe um usuário cadastrado com este nome.');
+        return;
+      }
+
+      lista.push({ usuario, senha, isAdm });
+      localStorage.setItem('gestorai_usuarios', JSON.stringify(lista));
+
+      document.getElementById('admNovoUsuario').value = '';
+      document.getElementById('admNovaSenha').value = '';
+      document.getElementById('admNovoPerfil').value = 'consultor';
+      renderizarListaUsuariosAdm();
+      inicializarFiltrosDashboardMetas();
+      alert(`Usuário "${usuario}" cadastrado como ${isAdm ? 'Administrador (ADM)' : 'Consultor'}!`);
+    }
+
+    function admAlternarPerfilUsuario(nomeUsuario) {
+      if (!usuarioAtualEhAdm()) return;
+      if (nomeUsuario.toLowerCase() === ADM_PRINCIPAL.toLowerCase()) {
+        alert('O Administrador principal não pode ter o perfil alterado.');
+        return;
+      }
+      const lista = carregarUsuarios();
+      const idx = lista.findIndex(u => u.usuario.toLowerCase() === nomeUsuario.toLowerCase());
+      if (idx !== -1) {
+        lista[idx].isAdm = !lista[idx].isAdm;
+        localStorage.setItem('gestorai_usuarios', JSON.stringify(lista));
+        renderizarListaUsuariosAdm();
+      }
+    }
+
+    function admAlterarSenhaUsuario(nomeUsuario) {
+      if (!usuarioAtualEhAdm()) return;
+      const novaSenha = prompt(`Digite a nova senha para "${nomeUsuario}" (mínimo 4 caracteres):`);
+      if (novaSenha === null) return;
+      if (novaSenha.trim().length < 4) {
+        alert('A senha deve ter pelo menos 4 caracteres.');
+        return;
+      }
+
+      const lista = carregarUsuarios();
+      const idx = lista.findIndex(u => u.usuario.toLowerCase() === nomeUsuario.toLowerCase());
+      if (idx !== -1) {
+        lista[idx].senha = novaSenha.trim();
+        localStorage.setItem('gestorai_usuarios', JSON.stringify(lista));
+        renderizarListaUsuariosAdm();
+        alert(`Senha de "${nomeUsuario}" atualizada com sucesso!`);
+      }
+    }
+
+    function admRemoverUsuario(nomeUsuario) {
+      if (!usuarioAtualEhAdm()) return;
+      if (nomeUsuario.toLowerCase() === ADM_PRINCIPAL.toLowerCase()) {
+        alert('O Administrador principal não pode ser excluído.');
+        return;
+      }
+      if (!confirm(`Remover o acesso do usuário "${nomeUsuario}"?`)) return;
+
+      const lista = carregarUsuarios().filter(u => u.usuario.toLowerCase() !== nomeUsuario.toLowerCase());
+      localStorage.setItem('gestorai_usuarios', JSON.stringify(lista));
+      renderizarListaUsuariosAdm();
+      inicializarFiltrosDashboardMetas();
+    }
+
+    function renderizarListaUsuariosAdm() {
+      const lista = carregarUsuarios();
+      document.getElementById('admTotalUsuarios').innerText = lista.length;
+      const container = document.getElementById('admListaUsuarios');
+
+      container.innerHTML = lista.map(u => {
+        const ehPrincipal = u.usuario.toLowerCase() === ADM_PRINCIPAL.toLowerCase();
+        const ehAdm = ehPrincipal || Boolean(u.isAdm);
+        return `
+          <div class="item-box" style="margin-top:8px;">
+            <span class="badge ${ehAdm ? '' : 'blue'}">${ehPrincipal ? '👑 ADM PRINCIPAL' : (ehAdm ? '⭐ ADMINISTRADOR (ADM)' : '👤 CONSULTOR')}</span>
+            <div class="item-title">${u.usuario}</div>
+            <div class="item-meta">Senha atual: <strong>${u.senha}</strong></div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
+              <button class="btn btn-xs btn-outline" onclick="admAlterarSenhaUsuario('${u.usuario.replace(/'/g, "\\'")}')">
+                🔑 Alterar Senha
+              </button>
+              ${!ehPrincipal ? `
+                <button class="btn btn-xs btn-purple" onclick="admAlternarPerfilUsuario('${u.usuario.replace(/'/g, "\\'")}')">
+                  ${ehAdm ? 'Rebaixar p/ Consultor' : 'Promover p/ ADM'}
+                </button>
+                <button class="btn btn-xs btn-outline" style="color:#6b7280; border-color:#d1d5db;" onclick="admRemoverUsuario('${u.usuario.replace(/'/g, "\\'")}')">
+                  Excluir
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- BACKUP E RESTAURAÇÃO JSON ---
+    function exportarBackupJSON() {
+      const backup = {
+        versao: VERSAO_APP,
+        dataExportacao: new Date().toISOString(),
+        usuarios: JSON.parse(localStorage.getItem('gestorai_usuarios') || '[]'),
+        pessoas: JSON.parse(localStorage.getItem('gestorai_pessoas_v2') || '[]'),
+        prospectos: JSON.parse(localStorage.getItem('gestorai_prospectos') || '[]'),
+        grupos: JSON.parse(localStorage.getItem('gestorai_grupos') || '[]'),
+        sorteios: JSON.parse(localStorage.getItem('gestorai_sorteios') || '[]'),
+        metasPorConsultor: JSON.parse(localStorage.getItem('gestorai_metas_consultores') || '{}')
+      };
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `GestorAi-Backup-${hojeISO(0)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importarBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const dados = JSON.parse(e.target.result);
+          if (!dados.pessoas && !dados.usuarios) {
+            alert('Arquivo de backup inválido.');
+            return;
+          }
+          if (!confirm('Isso substituirá os dados atuais deste navegador pelos dados do backup. Continuar?')) return;
+
+          if (dados.usuarios) localStorage.setItem('gestorai_usuarios', JSON.stringify(dados.usuarios));
+          if (dados.pessoas) localStorage.setItem('gestorai_pessoas_v2', JSON.stringify(dados.pessoas));
+          if (dados.prospectos) localStorage.setItem('gestorai_prospectos', JSON.stringify(dados.prospectos));
+          if (dados.grupos) localStorage.setItem('gestorai_grupos', JSON.stringify(dados.grupos));
+          if (dados.sorteios) localStorage.setItem('gestorai_sorteios', JSON.stringify(dados.sorteios));
+          if (dados.metasPorConsultor) localStorage.setItem('gestorai_metas_consultores', JSON.stringify(dados.metasPorConsultor));
+
+          alert('Backup restaurado com sucesso! A página será recarregada.');
+          location.reload();
+        } catch (err) {
+          alert('Erro ao ler o arquivo de backup.');
+        }
+      };
+      reader.readAsText(file);
     }
 
     // --- BASE COMPARTILHADA DE GRUPOS ---
-    const gruposPadrao = [
-      {
-        id: 1,
-        codigo: "Grupo 3010 (Exemplo)",
-        segmento: "Imóvel",
-        totalCotas: 1000,
-        min: 150000,
-        max: 450000,
-        prazo: 240,
-        lance: "Lance Fixo 40% (2 contemplações/mês) | Livre média 46%",
-        obs: "Grupo fictício de exemplo. Cadastre os grupos reais da Ademicon acima."
-      },
-      {
-        id: 2,
-        codigo: "Grupo 4120 (Exemplo)",
-        segmento: "Veículo",
-        totalCotas: 500,
-        min: 60000,
-        max: 180000,
-        prazo: 100,
-        lance: "Lance Fixo 30% | Livre média 42%",
-        obs: "Grupo fictício de exemplo. Cadastre os grupos reais da Ademicon acima."
-      }
-    ];
-
     function carregarGrupos() {
-      const salvos = localStorage.getItem('gestorai_grupos');
-      if (!salvos) {
-        localStorage.setItem('gestorai_grupos', JSON.stringify(gruposPadrao));
-        return gruposPadrao;
-      }
-      return JSON.parse(salvos);
+      return JSON.parse(localStorage.getItem('gestorai_grupos') || '[]');
+    }
+
+    function obterGrupoPorCodigo(nomeGrupoCliente) {
+      if (!nomeGrupoCliente) return null;
+      const grupos = carregarGrupos();
+      const alvo = nomeGrupoCliente.trim().toLowerCase();
+      return grupos.find(g => {
+        const cod = g.codigo.trim().toLowerCase();
+        return cod === alvo || cod.includes(alvo) || alvo.includes(cod);
+      }) || null;
     }
 
     function obterTotalCotasDoGrupo(nomeGrupoCliente) {
-      if (!nomeGrupoCliente) return 1000;
-      const grupos = carregarGrupos();
-      const alvo = nomeGrupoCliente.trim().toLowerCase();
-      const encontrado = grupos.find(g => {
-        const cod = g.codigo.trim().toLowerCase();
-        return cod === alvo || cod.includes(alvo) || alvo.includes(cod);
-      });
+      const encontrado = obterGrupoPorCodigo(nomeGrupoCliente);
       return encontrado && encontrado.totalCotas ? Number(encontrado.totalCotas) : 1000;
     }
 
@@ -1226,8 +2016,9 @@
       container.innerHTML = grupos.map(g => `
         <div class="item-box">
           <span class="badge">${g.segmento}</span>
-          <span class="badge dark">${Number(g.totalCotas || 1000).toLocaleString('pt-BR')} cotas</span>
-          <div class="item-title">${g.codigo} — R$ ${formatarMoeda(g.min)} a R$ ${formatarMoeda(g.max)}</div>
+          <span class="badge dark">${Number(g.totalCotas || 1000).toLocaleString('pt-BR')} participantes</span>
+          ${g.diaAssembleia ? `<span class="badge purple">📅 Assembleia dia ${g.diaAssembleia} (Corte 17h véspera)</span>` : ''}
+          <div class="item-title">Grupo ${g.codigo} — R$ ${formatarMoeda(g.min)} a R$ ${formatarMoeda(g.max)}</div>
           <div class="item-meta">
             <strong>Prazo:</strong> ${g.prazo} meses | <strong>Lances:</strong> ${g.lance}<br>
             ${g.obs ? `<em>${g.obs}</em>` : ''}
@@ -1243,6 +2034,7 @@
       const codigo = document.getElementById('grpCodigo').value.trim();
       const segmento = document.getElementById('grpSegmento').value;
       const totalCotas = Number(document.getElementById('grpTotalCotas').value) || 1000;
+      const diaAssembleia = Number(document.getElementById('grpDiaAssembleia').value) || null;
       const min = lerMoeda(document.getElementById('grpMin').value);
       const max = lerMoeda(document.getElementById('grpMax').value);
       const prazo = Number(document.getElementById('grpPrazo').value);
@@ -1255,10 +2047,11 @@
       }
 
       const grupos = carregarGrupos();
-      grupos.unshift({ id: Date.now(), codigo, segmento, totalCotas, min, max, prazo, lance, obs });
+      grupos.unshift({ id: Date.now(), codigo, segmento, totalCotas, diaAssembleia, min, max, prazo, lance, obs });
       localStorage.setItem('gestorai_grupos', JSON.stringify(grupos));
 
       document.getElementById('grpCodigo').value = '';
+      document.getElementById('grpDiaAssembleia').value = '';
       document.getElementById('grpMin').value = '';
       document.getElementById('grpMax').value = '';
       document.getElementById('grpPrazo').value = '';
@@ -1266,6 +2059,7 @@
       document.getElementById('grpObs').value = '';
 
       renderizarGrupos();
+      verificarLembretes(false);
       alert('Grupo salvo com sucesso na base da equipe!');
     }
 
@@ -1307,13 +2101,13 @@
           <h2>Estudo de Viabilidade: ${nome}</h2>
           <p class="sub">Crédito: <strong>R$ ${formatarMoeda(credito)}</strong> | Parcela alvo: até <strong>R$ ${formatarMoeda(parcelaMax)}/mês</strong></p>
           ${compativeis.map(g => {
-            const parcelaCheiaEst = (credito * 1.22) / g.prazo;
-            const meiaParcelaEst = parcelaCheiaEst * 0.55;
+            const parcelaCheiaEst = (credito * 1.242) / g.prazo;
+            const meiaParcelaEst = parcelaCheiaEst * 0.60;
             const cabeNoBolso = meiaParcelaEst <= parcelaMax;
             return `
               <div class="item-box ${cabeNoBolso ? 'match-top' : ''}">
                 <span class="badge ${cabeNoBolso ? 'green' : ''}">${cabeNoBolso ? '✔ DENTRO DO ORÇAMENTO' : '⚠ AJUSTAR PRAZO/CRÉDITO'}</span>
-                <div class="item-title">${g.codigo} (${g.prazo} meses)</div>
+                <div class="item-title">Grupo ${g.codigo} (${g.prazo} meses)</div>
                 <div class="item-meta">
                   <strong>Parcela Reduzida Estimada:</strong> ~R$ ${formatarMoeda(meiaParcelaEst)}/mês<br>
                   <strong>Parcela Integral Estimada:</strong> ~R$ ${formatarMoeda(parcelaCheiaEst)}/mês<br>
@@ -1322,7 +2116,7 @@
                 </div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
                   <button class="btn btn-sm btn-green" onclick="enviarEstudoParaCarteira('${nome.replace(/'/g, "\\'")}', '${g.codigo.replace(/'/g, "\\'")}', ${credito}, ${meiaParcelaEst}, ${g.prazo})">
-                    ✅ Fechou (Cliente Ativo)
+                    ✅ Fechou (Contrato Ativo)
                   </button>
                   <button class="btn btn-sm btn-blue" onclick="enviarEstudoParaProspeccao('${nome.replace(/'/g, "\\'")}', '${segmento}', ${credito}, '${g.codigo.replace(/'/g, "\\'")}')">
                     💬 Em Negociação (Prospecção)
@@ -1337,7 +2131,10 @@
 
     function enviarEstudoParaCarteira(nome, grupoCodigo, credito, parcelaEst, prazo) {
       prospectoEmConversaoId = null;
+      historicoProspectoParaContrato = [];
       document.getElementById('avisoConversaoBanner').style.display = 'none';
+      document.getElementById('cliCpf').value = '';
+      document.getElementById('boxStatusCpfCliente').innerHTML = '';
       document.getElementById('cliNome').value = nome;
       document.getElementById('cliGrupo').value = grupoCodigo;
       document.getElementById('cliCota').value = '';
@@ -1347,73 +2144,237 @@
       calcularDataFinal();
       abrirTela('tela-clientes', document.getElementById('nav-clientes'));
       trocarSubAbaClientes('ativos');
-      document.getElementById('cliCota').focus();
+      document.getElementById('cliCpf').focus();
     }
 
     function enviarEstudoParaProspeccao(nome, segmento, credito, grupoCodigo) {
       document.getElementById('prosNome').value = nome;
       document.getElementById('prosInteresse').value = segmento;
       document.getElementById('prosValorDesejado').value = formatarMoeda(credito);
-      document.getElementById('prosObsInicial').value = `Estudo gerado no sistema para ${grupoCodigo} (${segmento}) no valor de R$ ${formatarMoeda(credito)}.`;
+      document.getElementById('prosObsInicial').value = `Estudo gerado no sistema para Grupo ${grupoCodigo} (${segmento}) no valor de R$ ${formatarMoeda(credito)}.`;
       abrirTela('tela-clientes', document.getElementById('nav-clientes'));
       trocarSubAbaClientes('prospeccao');
       document.getElementById('prosTelefone').focus();
     }
 
-    // --- CARTEIRA PRIVADA: CLIENTES ATIVOS ---
-    function carregarClientesDoConsultor() {
-      const todos = JSON.parse(localStorage.getItem('gestorai_clientes') || '[]');
-      return todos.filter(c => c.consultor && c.consultor.toLowerCase() === usuarioLogado.toLowerCase());
+    // --- CARTEIRA PRIVADA: CLIENTES UNIFICADOS POR CPF ---
+    function carregarPessoasDoConsultor() {
+      const todas = JSON.parse(localStorage.getItem('gestorai_pessoas_v2') || '[]');
+      return todas.filter(p => p.consultor && p.consultor.toLowerCase() === usuarioLogado.toLowerCase());
     }
 
-    function salvarCliente() {
+    function aoDigitarCpfCliente(campo) {
+      mascaraCpfCnpj(campo);
+      const cpfLimpo = limparDigitos(campo.value);
+      const boxStatus = document.getElementById('boxStatusCpfCliente');
+      const btnSalvar = document.getElementById('btnSalvarClienteContrato');
+
+      if (cpfLimpo.length < 11) {
+        boxStatus.innerHTML = '';
+        btnSalvar.innerText = '➕ Salvar Cliente e Contrato';
+        return;
+      }
+
+      const minhasPessoas = carregarPessoasDoConsultor();
+      const existente = minhasPessoas.find(p => p.cpfLimpo === cpfLimpo);
+
+      if (existente) {
+        document.getElementById('cliNome').value = existente.nome;
+        if (!document.getElementById('cliTelefone').value) document.getElementById('cliTelefone').value = existente.telefone || '';
+        if (!document.getElementById('cliEmail').value) document.getElementById('cliEmail').value = existente.email || '';
+        if (!document.getElementById('cliCidade').value) document.getElementById('cliCidade').value = existente.cidade || '';
+
+        btnSalvar.innerText = `➕ Adicionar Novo Contrato na Ficha de ${existente.nome.split(' ')[0]}`;
+
+        boxStatus.innerHTML = `
+          <div class="cpf-found-alert">
+            ✅ <strong>Cliente já cadastrado!</strong> <strong>${existente.nome}</strong> já possui <strong>${existente.contratos.length} contrato(s)</strong> na sua carteira.<br>
+            • Para fechar uma nova cota agora, preencha apenas os dados do novo contrato abaixo (não criará cadastro duplicado).<br>
+            • Se você ainda está negociando uma nova venda com ele, clique abaixo para jogar para <strong>Prospecção</strong>:
+            <div style="margin-top:6px;">
+              <button type="button" class="btn btn-xs btn-blue" onclick="jogarClienteExistenteParaProspeccao(${existente.id})">
+                💬 Iniciar Nova Negociação (Prospecção) com ${existente.nome.split(' ')[0]}
+              </button>
+            </div>
+          </div>
+        `;
+      } else {
+        boxStatus.innerHTML = `<div style="font-size:0.78rem; color:var(--success); margin-top:4px; font-weight:600;">✔ CPF novo na sua base — será criado o cadastro único deste cliente.</div>`;
+        btnSalvar.innerText = '➕ Salvar Novo Cliente e Contrato';
+      }
+    }
+
+    function abrirModalEditarPessoa(idPessoa) {
+      const pessoa = carregarPessoasDoConsultor().find(p => p.id === idPessoa);
+      if (!pessoa) return;
+
+      document.getElementById('editPessoaId').value = pessoa.id;
+      document.getElementById('editPessoaCpf').value = pessoa.cpfFormatado || formatarCpfCnpjString(pessoa.cpfLimpo) || '';
+      document.getElementById('editPessoaNome').value = pessoa.nome || '';
+      document.getElementById('editPessoaTelefone').value = pessoa.telefone || '';
+      document.getElementById('editPessoaEmail').value = pessoa.email || '';
+      document.getElementById('editPessoaCidade').value = pessoa.cidade || '';
+
+      document.getElementById('modalEditarPessoa').classList.add('open');
+    }
+
+    function fecharModalEditarPessoa() {
+      document.getElementById('modalEditarPessoa').classList.remove('open');
+    }
+
+    function salvarEdicaoPessoa() {
+      const idPessoa = Number(document.getElementById('editPessoaId').value);
+      const cpfRaw = document.getElementById('editPessoaCpf').value.trim();
+      const cpfLimpo = limparDigitos(cpfRaw);
+      const nome = document.getElementById('editPessoaNome').value.trim();
+      const telefone = document.getElementById('editPessoaTelefone').value.trim();
+      const email = document.getElementById('editPessoaEmail').value.trim();
+      const cidade = document.getElementById('editPessoaCidade').value.trim();
+
+      if (cpfLimpo.length < 11) {
+        alert('Informe um CPF (11 dígitos) ou CNPJ (14 dígitos) válido.');
+        document.getElementById('editPessoaCpf').focus();
+        return;
+      }
+      if (!nome) {
+        alert('O nome do cliente não pode ficar em branco.');
+        return;
+      }
+
+      const todas = JSON.parse(localStorage.getItem('gestorai_pessoas_v2') || '[]');
+      const idx = todas.findIndex(p => p.id === idPessoa);
+      if (idx === -1) return;
+
+      const duplicado = todas.find(
+        p => p.id !== idPessoa && p.consultor.toLowerCase() === usuarioLogado.toLowerCase() && p.cpfLimpo === cpfLimpo
+      );
+      if (duplicado) {
+        alert(`Já existe outro cadastro com este CPF (${duplicado.nome}). Use o botão "+ Contrato" nele para unificar.`);
+        return;
+      }
+
+      todas[idx].cpfLimpo = cpfLimpo;
+      todas[idx].cpfFormatado = formatarCpfCnpjString(cpfLimpo);
+      todas[idx].nome = nome;
+      todas[idx].telefone = telefone;
+      todas[idx].email = email;
+      todas[idx].cidade = cidade;
+
+      localStorage.setItem('gestorai_pessoas_v2', JSON.stringify(todas));
+      fecharModalEditarPessoa();
+      renderizarClientes();
+      aoMudarBaseCopiloto();
+      alert('Cadastro do cliente atualizado com sucesso!');
+    }
+
+    function jogarClienteExistenteParaProspeccao(idPessoa) {
+      const pessoa = carregarPessoasDoConsultor().find(p => p.id === idPessoa);
+      if (!pessoa) return;
+
+      document.getElementById('prosNome').value = pessoa.nome;
+      document.getElementById('prosCpf').value = pessoa.cpfFormatado || formatarCpfCnpjString(pessoa.cpfLimpo);
+      document.getElementById('prosTelefone').value = pessoa.telefone || '';
+      document.getElementById('prosInteresse').value = '';
+      document.getElementById('prosValorDesejado').value = '';
+      document.getElementById('prosObsInicial').value = `Cliente já possui ${pessoa.contratos.length} cota(s) ativa(s) conosco. Iniciando nova negociação.`;
+
+      trocarSubAbaClientes('prospeccao');
+      document.getElementById('prosInteresse').focus();
+    }
+
+    function salvarClienteEContrato() {
+      const cpfRaw = document.getElementById('cliCpf').value.trim();
+      const cpfLimpo = limparDigitos(cpfRaw);
       const nome = document.getElementById('cliNome').value.trim();
       const telefone = document.getElementById('cliTelefone').value.trim();
+      const email = document.getElementById('cliEmail').value.trim();
+      const cidade = document.getElementById('cliCidade').value.trim();
+
+      const numContrato = document.getElementById('cliNumContrato').value.trim();
+      const tipoBem = document.getElementById('cliTipoBem').value;
       const grupo = document.getElementById('cliGrupo').value.trim();
       const cota = document.getElementById('cliCota').value.trim();
-      const valorCota = lerMoeda(document.getElementById('cliValorCota').value);
+      const valorCredito = lerMoeda(document.getElementById('cliValorCota').value);
       const valorParcela = lerMoeda(document.getElementById('cliValorParcela').value);
       const tipoParcela = document.getElementById('cliTipoParcela').value;
       const qtdParcelas = Number(document.getElementById('cliQtdParcelas').value);
       const dataPrimeira = document.getElementById('cliDataPrimeira').value;
       const dataUltima = document.getElementById('cliDataUltima').value;
+      const indiceCorrecao = document.getElementById('cliIndiceCorrecao').value;
       const statusBoleto = document.getElementById('cliStatusBoleto').value;
       const observacao = document.getElementById('cliObservacao').value.trim();
 
+      if (cpfLimpo.length < 11) {
+        alert('Informe um CPF (11 dígitos) ou CNPJ (14 dígitos) válido para identificar o cliente.');
+        document.getElementById('cliCpf').focus();
+        return;
+      }
       if (!nome || !grupo || !cota) {
-        alert('Preencha pelo menos Nome do Cliente, Grupo e Cota.');
+        alert('Preencha Nome do Cliente, Grupo e Cota.');
         return;
       }
 
-      const todos = JSON.parse(localStorage.getItem('gestorai_clientes') || '[]');
-      todos.unshift({
-        id: Date.now(),
-        consultor: usuarioLogado,
-        nome,
-        telefone,
+      const todas = JSON.parse(localStorage.getItem('gestorai_pessoas_v2') || '[]');
+      let idxPessoa = todas.findIndex(
+        p => p.consultor.toLowerCase() === usuarioLogado.toLowerCase() && p.cpfLimpo === cpfLimpo
+      );
+
+      const novoContratoObj = {
+        idContrato: Date.now(),
+        numContrato,
+        tipoBem,
         grupo,
         cota,
-        valorCota,
+        valorCredito,
         valorParcela,
         tipoParcela,
         qtdParcelas,
-        dataPrimeira,
+        dataPrimeira: dataPrimeira || hojeISO(0),
         dataUltima,
+        indiceCorrecao,
         statusBoleto,
-        observacao
-      });
-      localStorage.setItem('gestorai_clientes', JSON.stringify(todos));
+        observacao,
+        historicoOrigem: [...historicoProspectoParaContrato]
+      };
+
+      if (idxPessoa !== -1) {
+        todas[idxPessoa].nome = nome;
+        if (telefone) todas[idxPessoa].telefone = telefone;
+        if (email) todas[idxPessoa].email = email;
+        if (cidade) todas[idxPessoa].cidade = cidade;
+        todas[idxPessoa].contratos.unshift(novoContratoObj);
+      } else {
+        todas.unshift({
+          id: Date.now(),
+          consultor: usuarioLogado,
+          cpfLimpo,
+          cpfFormatado: formatarCpfCnpjString(cpfLimpo),
+          nome,
+          telefone,
+          email,
+          cidade,
+          contratos: [novoContratoObj]
+        });
+      }
+
+      localStorage.setItem('gestorai_pessoas_v2', JSON.stringify(todas));
 
       if (prospectoEmConversaoId !== null) {
         const todosPros = JSON.parse(localStorage.getItem('gestorai_prospectos') || '[]');
         const filtradosPros = todosPros.filter(p => p.id !== prospectoEmConversaoId);
         localStorage.setItem('gestorai_prospectos', JSON.stringify(filtradosPros));
         prospectoEmConversaoId = null;
+        historicoProspectoParaContrato = [];
         document.getElementById('avisoConversaoBanner').style.display = 'none';
       }
 
+      document.getElementById('cliCpf').value = '';
+      document.getElementById('boxStatusCpfCliente').innerHTML = '';
       document.getElementById('cliNome').value = '';
       document.getElementById('cliTelefone').value = '';
+      document.getElementById('cliEmail').value = '';
+      document.getElementById('cliCidade').value = '';
+      document.getElementById('cliNumContrato').value = '';
       document.getElementById('cliGrupo').value = '';
       document.getElementById('cliCota').value = '';
       document.getElementById('cliValorCota').value = '';
@@ -1422,80 +2383,411 @@
       document.getElementById('cliDataPrimeira').value = '';
       document.getElementById('cliDataUltima').value = '';
       document.getElementById('cliObservacao').value = '';
+      document.getElementById('btnSalvarClienteContrato').innerText = '➕ Salvar Cliente e Contrato';
       atualizarContadorObs();
 
       renderizarClientes();
       renderizarProspectos();
-      atualizarListaContatosCopiloto();
+      aoMudarBaseCopiloto();
+      if (usuarioAtualEhAdm()) {
+        inicializarFiltrosDashboardMetas();
+        renderizarDashboardMetas();
+      }
       verificarLembretes(false);
-      alert(`Cliente cadastrado na carteira privada de ${usuarioLogado}!`);
+      alert(idxPessoa !== -1
+        ? `Novo contrato adicionado com sucesso à ficha de ${nome}!`
+        : `Cliente ${nome} e contrato cadastrados com sucesso!`
+      );
     }
 
-    function alternarStatusBoleto(idCliente) {
-      const todos = JSON.parse(localStorage.getItem('gestorai_clientes') || '[]');
-      const idx = todos.findIndex(c => c.id === idCliente);
-      if (idx !== -1) {
-        todos[idx].statusBoleto = todos[idx].statusBoleto === 'Pago' ? 'Pendente' : 'Pago';
-        localStorage.setItem('gestorai_clientes', JSON.stringify(todos));
+    // --- DETALHE, CALCULADORA DE LANCE E EDIÇÃO DE CONTRATO ---
+    function calcularLanceContrato(valorCredito) {
+      const pct = Number(document.getElementById('calcLancePct').value) || 0;
+      const pctEmbutido = Number(document.getElementById('calcLanceEmbutidoPct').value) || 0;
+      const resBox = document.getElementById('calcLanceResultado');
+
+      if (pct <= 0) {
+        resBox.innerHTML = 'Digite um percentual de lance acima de 0% para simular.';
+        return;
+      }
+
+      const valorTotalLance = valorCredito * (pct / 100);
+      const embutidoEfetivoPct = Math.min(pct, pctEmbutido);
+      const valorEmbutido = valorCredito * (embutidoEfetivoPct / 100);
+      const valorRecursoProprio = Math.max(0, valorTotalLance - valorEmbutido);
+      const creditoLiquidoReceber = valorCredito - valorEmbutido;
+
+      resBox.innerHTML = `
+        • <strong>Lance Total (${pct}%):</strong> R$ ${formatarMoeda(valorTotalLance)}<br>
+        • <strong>Lance Embutido (${embutidoEfetivoPct}% da carta):</strong> R$ ${formatarMoeda(valorEmbutido)}<br>
+        • <strong>Recurso Próprio (Bolso do Cliente):</strong> <span style="color:var(--primary); font-weight:800;">R$ ${formatarMoeda(valorRecursoProprio)}</span><br>
+        • <strong>Crédito Líquido na Contemplação:</strong> <span style="color:var(--success); font-weight:700;">R$ ${formatarMoeda(creditoLiquidoReceber)}</span>
+      `;
+    }
+
+    function abrirDetalheContrato(idPessoa, idContrato) {
+      const pessoa = carregarPessoasDoConsultor().find(p => p.id === idPessoa);
+      if (!pessoa) return;
+      const c = pessoa.contratos.find(item => item.idContrato === idContrato);
+      if (!c) return;
+
+      document.getElementById('tituloModalContrato').innerText = '📄 Detalhes do Contrato';
+      const isPago = c.statusBoleto === 'Pago';
+      const diaVenc = c.dataPrimeira ? c.dataPrimeira.split('-')[2] : '--';
+      const grupoObj = obterGrupoPorCodigo(c.grupo);
+      const totalCotasGrupo = grupoObj && grupoObj.totalCotas ? Number(grupoObj.totalCotas) : 1000;
+
+      let histOrigemHTML = '';
+      if (c.historicoOrigem && c.historicoOrigem.length > 0) {
+        histOrigemHTML = `
+          <div class="historico-box" style="margin-bottom:12px;">
+            <strong style="font-size:0.8rem; color:var(--info);">💬 Histórico da Negociação que Originaram este Contrato:</strong>
+            ${c.historicoOrigem.map(h => `
+              <div class="historico-item">
+                <div class="historico-data">${h.dataHora}</div>
+                <div>${h.texto}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      document.getElementById('conteudoDetalheContrato').innerHTML = `
+        <div style="margin-bottom:10px;">
+          <span class="badge ${isPago ? 'green' : 'warn'}">${isPago ? '✔ BOLETO PAGO NO MÊS' : '⏳ BOLETO PENDENTE (Dia ' + diaVenc + ')'}</span>
+          <span class="badge blue">${c.tipoBem}</span>
+          <span class="badge dark">${c.tipoParcela}</span>
+        </div>
+
+        <h4 style="font-size:1.05rem; margin-bottom:2px;">${pessoa.nome}</h4>
+        <p style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">
+          CPF/CNPJ: <strong>${pessoa.cpfFormatado || 'Não cadastrado'}</strong> ${pessoa.telefone ? '• ' + pessoa.telefone : ''} ${pessoa.email ? '• ' + pessoa.email : ''}
+        </p>
+
+        <div class="detalhe-grid">
+          <div><strong>Nº Contrato</strong>${c.numContrato || 'Não informado'}</div>
+          <div><strong>Grupo / Cota</strong>Grupo ${c.grupo} — Cota ${c.cota}</div>
+          <div><strong>Valor do Crédito</strong>R$ ${formatarMoeda(c.valorCredito)}</div>
+          <div><strong>Valor da Parcela</strong>R$ ${formatarMoeda(c.valorParcela)}</div>
+          <div><strong>Prazo da Cota</strong>${c.qtdParcelas || '-'} meses</div>
+          <div><strong>Participantes / Assembleia</strong>${totalCotasGrupo.toLocaleString('pt-BR')} cotas ${grupoObj && grupoObj.diaAssembleia ? '• Dia ' + grupoObj.diaAssembleia : ''}</div>
+          <div><strong>Data Início (1ª Parc.)</strong>${formatarDataBR(c.dataPrimeira)}</div>
+          <div><strong>Previsão Término</strong>${formatarDataBR(c.dataUltima)}</div>
+          <div><strong>Correção Anual</strong>${c.indiceCorrecao || 'INCC'}</div>
+          <div><strong>Cidade / UF</strong>${pessoa.cidade || '-'}</div>
+        </div>
+
+        <div class="calc-lance-box">
+          <h4>🧮 Calculadora Rápida de Lance (Carta R$ ${formatarMoeda(c.valorCredito)})</h4>
+          <div class="form-grid" style="margin-bottom:8px;">
+            <div>
+              <label style="font-size:0.78rem;">% de Lance Total Ofertado</label>
+              <input type="number" id="calcLancePct" value="40" min="1" max="100" oninput="calcularLanceContrato(${c.valorCredito})">
+            </div>
+            <div>
+              <label style="font-size:0.78rem;">% Máximo Embutido na Carta</label>
+              <input type="number" id="calcLanceEmbutidoPct" value="25" min="0" max="100" oninput="calcularLanceContrato(${c.valorCredito})">
+            </div>
+          </div>
+          <div id="calcLanceResultado" class="calc-resultado"></div>
+        </div>
+
+        ${c.observacao ? `<div class="obs-cliente-box" style="margin-bottom:12px;"><strong>Observações do Contrato:</strong><br>${c.observacao}</div>` : ''}
+        ${histOrigemHTML}
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-sm ${isPago ? 'btn-outline' : 'btn-green'}" onclick="alternarStatusBoletoContrato(${pessoa.id}, ${c.idContrato})">
+            ${isPago ? 'Marcar Boleto Pendente' : '✔ Confirmar Pagamento'}
+          </button>
+          <button class="btn btn-sm btn-warn" onclick="abrirEdicaoContrato(${pessoa.id}, ${c.idContrato})">
+            ✏️ Editar Contrato
+          </button>
+          <button class="btn btn-sm btn-blue" onclick="fecharModalDetalheContrato(); prepararNovoContratoParaCpf('${pessoa.cpfFormatado}')">
+            ➕ Novo Contrato
+          </button>
+          <button class="btn btn-sm btn-outline" style="color:#6b7280; border-color:#d1d5db;" onclick="removerContratoEspecifico(${pessoa.id}, ${c.idContrato})">
+            Excluir
+          </button>
+        </div>
+      `;
+
+      document.getElementById('modalDetalheContrato').classList.add('open');
+      calcularLanceContrato(c.valorCredito);
+    }
+
+    function abrirEdicaoContrato(idPessoa, idContrato) {
+      const pessoa = carregarPessoasDoConsultor().find(p => p.id === idPessoa);
+      if (!pessoa) return;
+      const c = pessoa.contratos.find(item => item.idContrato === idContrato);
+      if (!c) return;
+
+      document.getElementById('tituloModalContrato').innerText = `✏️ Editar Contrato — ${pessoa.nome.split(' ')[0]}`;
+      document.getElementById('conteudoDetalheContrato').innerHTML = `
+        <div class="form-grid">
+          <div>
+            <label>Nº do Contrato</label>
+            <input type="text" id="editContNum" value="${c.numContrato || ''}">
+          </div>
+          <div>
+            <label>Tipo de Consórcio / Bem</label>
+            <select id="editContTipoBem">
+              <option value="Imóvel" ${c.tipoBem === 'Imóvel' ? 'selected' : ''}>Imóvel (Casa / Terreno / Construção)</option>
+              <option value="Investimento em Imóveis" ${c.tipoBem === 'Investimento em Imóveis' ? 'selected' : ''}>Investimento em Imóveis</option>
+              <option value="Veículo" ${c.tipoBem === 'Veículo' ? 'selected' : ''}>Veículo (Carro / Moto)</option>
+              <option value="Estética" ${c.tipoBem === 'Estética' ? 'selected' : ''}>Estética / Saúde</option>
+              <option value="Pesados" ${c.tipoBem === 'Pesados' ? 'selected' : ''}>Caminhão / Pesados</option>
+              <option value="Serviços" ${c.tipoBem === 'Serviços' ? 'selected' : ''}>Serviços</option>
+            </select>
+          </div>
+          <div>
+            <label>Grupo *</label>
+            <input type="text" id="editContGrupo" list="listaGruposDatalist" value="${c.grupo || ''}">
+          </div>
+          <div>
+            <label>Cota *</label>
+            <input type="text" id="editContCota" value="${c.cota || ''}">
+          </div>
+          <div>
+            <label>Valor do Crédito (R$)</label>
+            <input type="text" id="editContValorCredito" value="${formatarMoeda(c.valorCredito)}" oninput="mascaraMoeda(this)">
+          </div>
+          <div>
+            <label>Valor da Parcela (R$)</label>
+            <input type="text" id="editContValorParcela" value="${formatarMoeda(c.valorParcela)}" oninput="mascaraMoeda(this)">
+          </div>
+          <div>
+            <label>Modalidade da Parcela</label>
+            <select id="editContTipoParcela">
+              <option value="Parcela Reduzida (50% Diluído)" ${c.tipoParcela && c.tipoParcela.includes('Reduzida') ? 'selected' : ''}>Parcela Reduzida (50% Diluído)</option>
+              <option value="Parcela Integral (100%)" ${c.tipoParcela && c.tipoParcela.includes('Integral') ? 'selected' : ''}>Parcela Integral (100%)</option>
+            </select>
+          </div>
+          <div>
+            <label>Prazo da Cota (Parcelas)</label>
+            <input type="number" id="editContQtdParcelas" value="${c.qtdParcelas || ''}" oninput="calcularDataFinalEdicaoContrato()">
+          </div>
+          <div>
+            <label>Data de Início / 1ª Parcela</label>
+            <input type="date" id="editContDataPrimeira" value="${c.dataPrimeira || ''}" onchange="calcularDataFinalEdicaoContrato()">
+          </div>
+          <div>
+            <label>Data da Última Parcela</label>
+            <input type="date" id="editContDataUltima" value="${c.dataUltima || ''}" readonly>
+          </div>
+          <div>
+            <label>Índice de Correção</label>
+            <select id="editContIndice">
+              <option value="INCC (Anual - Janeiro)" ${c.indiceCorrecao && c.indiceCorrecao.includes('INCC') ? 'selected' : ''}>INCC (Anual - Janeiro)</option>
+              <option value="IPCA (Anual)" ${c.indiceCorrecao && c.indiceCorrecao.includes('IPCA') ? 'selected' : ''}>IPCA (Anual)</option>
+              <option value="FIPE / Tabela Fabricante" ${c.indiceCorrecao && c.indiceCorrecao.includes('FIPE') ? 'selected' : ''}>FIPE / Tabela Fabricante</option>
+            </select>
+          </div>
+          <div>
+            <label>Status do Boleto</label>
+            <select id="editContStatusBoleto">
+              <option value="Pendente" ${c.statusBoleto !== 'Pago' ? 'selected' : ''}>Pendente / A Vencer</option>
+              <option value="Pago" ${c.statusBoleto === 'Pago' ? 'selected' : ''}>Pago no Mês</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Observações deste Contrato (até 500 caracteres)</label>
+          <textarea id="editContObs" rows="3" maxlength="500">${c.observacao || ''}</textarea>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-green" style="flex:1;" onclick="salvarEdicaoContrato(${idPessoa}, ${idContrato})">💾 Salvar Alterações do Contrato</button>
+          <button class="btn btn-outline" style="width:auto;" onclick="abrirDetalheContrato(${idPessoa}, ${idContrato})">Voltar</button>
+        </div>
+      `;
+    }
+
+    function salvarEdicaoContrato(idPessoa, idContrato) {
+      const grupo = document.getElementById('editContGrupo').value.trim();
+      const cota = document.getElementById('editContCota').value.trim();
+      if (!grupo || !cota) {
+        alert('Grupo e Cota são obrigatórios.');
+        return;
+      }
+
+      const todas = JSON.parse(localStorage.getItem('gestorai_pessoas_v2') || '[]');
+      const pIdx = todas.findIndex(p => p.id === idPessoa);
+      if (pIdx === -1) return;
+      const cIdx = todas[pIdx].contratos.findIndex(c => c.idContrato === idContrato);
+      if (cIdx === -1) return;
+
+      todas[pIdx].contratos[cIdx] = {
+        ...todas[pIdx].contratos[cIdx],
+        numContrato: document.getElementById('editContNum').value.trim(),
+        tipoBem: document.getElementById('editContTipoBem').value,
+        grupo,
+        cota,
+        valorCredito: lerMoeda(document.getElementById('editContValorCredito').value),
+        valorParcela: lerMoeda(document.getElementById('editContValorParcela').value),
+        tipoParcela: document.getElementById('editContTipoParcela').value,
+        qtdParcelas: Number(document.getElementById('editContQtdParcelas').value),
+        dataPrimeira: document.getElementById('editContDataPrimeira').value,
+        dataUltima: document.getElementById('editContDataUltima').value,
+        indiceCorrecao: document.getElementById('editContIndice').value,
+        statusBoleto: document.getElementById('editContStatusBoleto').value,
+        observacao: document.getElementById('editContObs').value.trim()
+      };
+
+      localStorage.setItem('gestorai_pessoas_v2', JSON.stringify(todas));
+      renderizarClientes();
+      aoMudarBaseCopiloto();
+      if (usuarioAtualEhAdm()) {
+        inicializarFiltrosDashboardMetas();
+        renderizarDashboardMetas();
+      }
+      verificarLembretes(false);
+      abrirDetalheContrato(idPessoa, idContrato);
+      alert('Contrato atualizado com sucesso!');
+    }
+
+    function fecharModalDetalheContrato() {
+      document.getElementById('modalDetalheContrato').classList.remove('open');
+    }
+
+    function prepararNovoContratoParaCpf(cpfFormatado) {
+      if (!cpfFormatado) {
+        alert('Cadastre primeiro o CPF deste cliente clicando em "✏️ Editar Cadastro / CPF".');
+        return;
+      }
+      const campoCpf = document.getElementById('cliCpf');
+      campoCpf.value = cpfFormatado;
+      aoDigitarCpfCliente(campoCpf);
+      document.getElementById('cliNumContrato').focus();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function alternarStatusBoletoContrato(idPessoa, idContrato) {
+      const todas = JSON.parse(localStorage.getItem('gestorai_pessoas_v2') || '[]');
+      const pIdx = todas.findIndex(p => p.id === idPessoa);
+      if (pIdx !== -1) {
+        const cIdx = todas[pIdx].contratos.findIndex(c => c.idContrato === idContrato);
+        if (cIdx !== -1) {
+          todas[pIdx].contratos[cIdx].statusBoleto = todas[pIdx].contratos[cIdx].statusBoleto === 'Pago' ? 'Pendente' : 'Pago';
+          localStorage.setItem('gestorai_pessoas_v2', JSON.stringify(todas));
+          renderizarClientes();
+          abrirDetalheContrato(idPessoa, idContrato);
+          verificarLembretes(false);
+        }
+      }
+    }
+
+    function removerContratoEspecifico(idPessoa, idContrato) {
+      if (!confirm('Deseja excluir este contrato específico?')) return;
+      const todas = JSON.parse(localStorage.getItem('gestorai_pessoas_v2') || '[]');
+      const pIdx = todas.findIndex(p => p.id === idPessoa);
+      if (pIdx !== -1) {
+        todas[pIdx].contratos = todas[pIdx].contratos.filter(c => c.idContrato !== idContrato);
+        if (todas[pIdx].contratos.length === 0) {
+          if (confirm('Este era o único contrato deste cliente. Deseja remover também a ficha do cliente?')) {
+            todas.splice(pIdx, 1);
+          }
+        }
+        localStorage.setItem('gestorai_pessoas_v2', JSON.stringify(todas));
+        fecharModalDetalheContrato();
         renderizarClientes();
+        aoMudarBaseCopiloto();
+        if (usuarioAtualEhAdm()) renderizarDashboardMetas();
         verificarLembretes(false);
       }
     }
 
-    function removerCliente(idCliente) {
-      if (!confirm('Remover este cliente ativo da sua carteira?')) return;
-      const todos = JSON.parse(localStorage.getItem('gestorai_clientes') || '[]');
-      const filtrados = todos.filter(c => c.id !== idCliente);
-      localStorage.setItem('gestorai_clientes', JSON.stringify(filtrados));
-      renderizarClientes();
-      atualizarListaContatosCopiloto();
-      verificarLembretes(false);
-    }
-
     function renderizarClientes() {
-      const meusClientes = carregarClientesDoConsultor();
-      const pagos = meusClientes.filter(c => c.statusBoleto === 'Pago').length;
-      const pendentes = meusClientes.filter(c => c.statusBoleto !== 'Pago').length;
+      const minhasPessoas = carregarPessoasDoConsultor();
+      const termoBusca = (document.getElementById('buscaClienteInput')?.value || '').trim().toLowerCase();
 
-      document.getElementById('countAtivosTab').innerText = meusClientes.length;
-      document.getElementById('statTotalClientes').innerText = meusClientes.length;
-      document.getElementById('statBoletosPagos').innerText = pagos;
-      document.getElementById('statBoletosPendentes').innerText = pendentes;
+      let totalContratos = 0;
+      let totalPendentes = 0;
+      minhasPessoas.forEach(p => {
+        totalContratos += p.contratos.length;
+        totalPendentes += p.contratos.filter(c => c.statusBoleto !== 'Pago').length;
+      });
 
+      document.getElementById('countAtivosTab').innerText = minhasPessoas.length;
+      document.getElementById('statTotalPessoas').innerText = minhasPessoas.length;
+      document.getElementById('statTotalContratos').innerText = totalContratos;
+      document.getElementById('statBoletosPendentes').innerText = totalPendentes;
+
+      const filtradas = minhasPessoas.filter(p => {
+        if (!termoBusca) return true;
+        const batePessoa = p.nome.toLowerCase().includes(termoBusca) ||
+          (p.cpfFormatado || '').includes(termoBusca) ||
+          (p.cpfLimpo || '').includes(termoBusca);
+        const bateContrato = p.contratos.some(c =>
+          (c.grupo || '').toLowerCase().includes(termoBusca) ||
+          (c.cota || '').toLowerCase().includes(termoBusca) ||
+          (c.tipoBem || '').toLowerCase().includes(termoBusca)
+        );
+        return batePessoa || bateContrato;
+      });
+
+      document.getElementById('totalClientesListaBadge').innerText = filtradas.length;
       const container = document.getElementById('listaClientes');
-      if (meusClientes.length === 0) {
-        container.innerHTML = `<p class="sub" style="margin-top:10px;">Nenhum cliente ativo cadastrado ainda na sua carteira.</p>`;
+
+      if (filtradas.length === 0) {
+        container.innerHTML = `<p class="sub" style="margin-top:10px;">Nenhum cliente encontrado.</p>`;
         return;
       }
 
-      container.innerHTML = meusClientes.map(c => {
-        const isPago = c.statusBoleto === 'Pago';
-        const diaVenc = c.dataPrimeira ? c.dataPrimeira.split('-')[2] : '--';
-        return `
-          <div class="item-box ${isPago ? 'boleto-pago' : 'boleto-pendente'}">
-            <span class="badge ${isPago ? 'green' : 'warn'}">${isPago ? '✔ BOLETO PAGO' : '⏳ PENDENTE (Venc. dia ' + diaVenc + ')'}</span>
-            <span class="badge dark">${c.tipoParcela || 'Parcela Reduzida'}</span>
-            <div class="item-title">${c.nome} ${c.telefone ? '— ' + c.telefone : ''}</div>
-            <div class="item-meta">
-              <strong>Grupo:</strong> ${c.grupo || '-'} | <strong>Cota:</strong> ${c.cota || '-'}<br>
-              <strong>Valor da Cota:</strong> R$ ${formatarMoeda(c.valorCota)} | <strong>Valor da Parcela:</strong> R$ ${formatarMoeda(c.valorParcela)}<br>
-              <strong>Plano:</strong> ${c.qtdParcelas || '-'} parcelas | <strong>1ª Parcela:</strong> ${formatarDataBR(c.dataPrimeira)} | <strong>Última Parcela:</strong> ${formatarDataBR(c.dataUltima)}
+      container.innerHTML = filtradas.map(p => {
+        const contratosHTML = p.contratos.map(c => {
+          const isPago = c.statusBoleto === 'Pago';
+          const diaVenc = c.dataPrimeira ? c.dataPrimeira.split('-')[2] : '--';
+          return `
+            <div class="contrato-row ${isPago ? 'pago' : ''}" onclick="abrirDetalheContrato(${p.id}, ${c.idContrato})" title="Clique para ver, calcular lance ou editar este contrato">
+              <div class="contrato-row-top">
+                <div>
+                  <span class="badge blue">${c.tipoBem || 'Consórcio'}</span>
+                  <strong>Grupo ${c.grupo} • Cota ${c.cota}</strong>
+                </div>
+                <span class="badge ${isPago ? 'green' : 'warn'}">${isPago ? '✔ PAGO' : '⏳ Venc. dia ' + diaVenc}</span>
+              </div>
+              <div class="contrato-row-info">
+                <strong>Crédito:</strong> R$ ${formatarMoeda(c.valorCredito)} | <strong>Parcela:</strong> R$ ${formatarMoeda(c.valorParcela)} | <strong>Início:</strong> ${formatarDataBR(c.dataPrimeira)}
+                <span style="float:right; color:var(--info); font-weight:700;">Ver / Lance / Editar ›</span>
+              </div>
             </div>
-            ${c.observacao ? `<div class="obs-cliente-box"><strong>Observações:</strong> ${c.observacao}</div>` : ''}
-            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
-              <button class="btn btn-sm ${isPago ? 'btn-outline' : 'btn-green'}" onclick="alternarStatusBoleto(${c.id})">
-                ${isPago ? 'Marcar Pendente' : '✔ Confirmar Pagamento'}
-              </button>
-              <button class="btn btn-sm btn-outline" style="color:#6b7280; border-color:#d1d5db;" onclick="removerCliente(${c.id})">
-                Excluir
-              </button>
+          `;
+        }).join('');
+
+        const textoCpf = p.cpfFormatado
+          ? `<strong>CPF/CNPJ:</strong> ${p.cpfFormatado}`
+          : `<span style="color:var(--primary); font-weight:700;">⚠️ CPF não cadastrado</span>`;
+
+        return `
+          <div class="item-box">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:6px;">
+              <div>
+                <div class="item-title">👤 ${p.nome}</div>
+                <div class="item-meta">
+                  ${textoCpf} ${p.telefone ? '• 📞 ' + p.telefone : ''} • <strong>${p.contratos.length} contrato(s)</strong>
+                </div>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn btn-xs btn-warn" onclick="abrirModalEditarPessoa(${p.id})" title="Editar dados ou cadastrar CPF">
+                  ✏️ Editar Cadastro / CPF
+                </button>
+                <button class="btn btn-xs btn-green" onclick="prepararNovoContratoParaCpf('${p.cpfFormatado}')" title="Adicionar mais uma cota para este cliente">
+                  + Contrato
+                </button>
+                <button class="btn btn-xs btn-blue" onclick="jogarClienteExistenteParaProspeccao(${p.id})" title="Iniciar nova negociação na base de Prospecção">
+                  💬 Nova Prospecção
+                </button>
+              </div>
+            </div>
+
+            <div class="contratos-sublista">
+              ${contratosHTML}
             </div>
           </div>
         `;
       }).join('');
     }
 
-    // --- CARTEIRA PRIVADA: PROSPECÇÃO (CLIENTES FUTUROS) ---
+    // --- CARTEIRA PRIVADA: PROSPECÇÃO ---
     function carregarProspectosDoConsultor() {
       const todos = JSON.parse(localStorage.getItem('gestorai_prospectos') || '[]');
       return todos.filter(p => p.consultor && p.consultor.toLowerCase() === usuarioLogado.toLowerCase());
@@ -1503,6 +2795,8 @@
 
     function salvarProspecto() {
       const nome = document.getElementById('prosNome').value.trim();
+      const cpfRaw = document.getElementById('prosCpf').value.trim();
+      const cpfLimpo = limparDigitos(cpfRaw);
       const telefone = document.getElementById('prosTelefone').value.trim();
       const interesse = document.getElementById('prosInteresse').value.trim();
       const valorDesejado = lerMoeda(document.getElementById('prosValorDesejado').value);
@@ -1523,7 +2817,10 @@
       todos.unshift({
         id: Date.now(),
         consultor: usuarioLogado,
+        dataRegistro: hojeISO(0),
         nome,
+        cpfLimpo,
+        cpfFormatado: cpfLimpo ? formatarCpfCnpjString(cpfLimpo) : '',
         telefone,
         interesse,
         valorDesejado,
@@ -1533,6 +2830,7 @@
       localStorage.setItem('gestorai_prospectos', JSON.stringify(todos));
 
       document.getElementById('prosNome').value = '';
+      document.getElementById('prosCpf').value = '';
       document.getElementById('prosTelefone').value = '';
       document.getElementById('prosInteresse').value = '';
       document.getElementById('prosValorDesejado').value = '';
@@ -1540,7 +2838,8 @@
       document.getElementById('prosObsInicial').value = '';
 
       renderizarProspectos();
-      atualizarListaContatosCopiloto();
+      aoMudarBaseCopiloto();
+      if (usuarioAtualEhAdm()) renderizarDashboardMetas();
       verificarLembretes(false);
       alert(`Prospecto salvo na base de negociação de ${usuarioLogado}!`);
     }
@@ -1592,19 +2891,37 @@
       if (!pros) return;
 
       prospectoEmConversaoId = pros.id;
+      historicoProspectoParaContrato = pros.historico ? [...pros.historico] : [];
+
       document.getElementById('avisoConversaoBanner').style.display = 'block';
       document.getElementById('cliNome').value = pros.nome;
       document.getElementById('cliTelefone').value = pros.telefone || '';
+
       if (pros.valorDesejado) {
         document.getElementById('cliValorCota').value = formatarMoeda(pros.valorDesejado);
       }
-      if (pros.interesse) {
-        document.getElementById('cliObservacao').value = `Interesse inicial: ${pros.interesse}. `;
-        atualizarContadorObs();
-      }
-      
+
+      const resumoConversas = historicoProspectoParaContrato.map(h => `[${h.dataHora}] ${h.texto}`).join(' | ');
+      const obsCombinada = [
+        pros.interesse ? `Interesse: ${pros.interesse}.` : '',
+        resumoConversas ? `Histórico: ${resumoConversas}` : ''
+      ].filter(Boolean).join(' ').slice(0, 500);
+
+      document.getElementById('cliObservacao').value = obsCombinada;
+      atualizarContadorObs();
+
       trocarSubAbaClientes('ativos');
-      document.getElementById('cliGrupo').focus();
+
+      const campoCpf = document.getElementById('cliCpf');
+      if (pros.cpfLimpo) {
+        campoCpf.value = formatarCpfCnpjString(pros.cpfLimpo);
+        aoDigitarCpfCliente(campoCpf);
+        document.getElementById('cliGrupo').focus();
+      } else {
+        campoCpf.value = '';
+        document.getElementById('boxStatusCpfCliente').innerHTML = '';
+        campoCpf.focus();
+      }
     }
 
     function removerProspecto(idProspecto) {
@@ -1613,7 +2930,8 @@
       const filtrados = todos.filter(p => p.id !== idProspecto);
       localStorage.setItem('gestorai_prospectos', JSON.stringify(filtrados));
       renderizarProspectos();
-      atualizarListaContatosCopiloto();
+      aoMudarBaseCopiloto();
+      if (usuarioAtualEhAdm()) renderizarDashboardMetas();
       verificarLembretes(false);
     }
 
@@ -1630,6 +2948,7 @@
 
       const hoje = hojeISO(0);
       const amanha = hojeISO(1);
+      const minhasPessoas = carregarPessoasDoConsultor();
 
       container.innerHTML = meusProspectos.map(p => {
         let badgeData = '';
@@ -1645,6 +2964,8 @@
           }
         }
 
+        const jaEhCliente = p.cpfLimpo && minhasPessoas.some(cli => cli.cpfLimpo === p.cpfLimpo);
+
         const historicoHTML = (p.historico && p.historico.length > 0)
           ? p.historico.map(h => `
               <div class="historico-item">
@@ -1657,9 +2978,11 @@
         return `
           <div class="item-box prospecto-card">
             <span class="badge blue">💬 EM NEGOCIAÇÃO</span>
+            ${jaEhCliente ? `<span class="badge green">⭐ JÁ É CLIENTE DA CARTEIRA</span>` : ''}
             ${badgeData}
             <div class="item-title">${p.nome} ${p.telefone ? '— ' + p.telefone : ''}</div>
             <div class="item-meta">
+              ${p.cpfFormatado ? `<strong>CPF/CNPJ:</strong> ${p.cpfFormatado} | ` : ''}
               <strong>Interesse:</strong> ${p.interesse || 'Não especificado'} | <strong>Valor Desejado:</strong> R$ ${formatarMoeda(p.valorDesejado)}<br>
               <div style="margin-top:6px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                 <span><strong>Agendar/Alterar Retorno:</strong></span>
@@ -1678,7 +3001,7 @@
 
             <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
               <button class="btn btn-sm btn-green" onclick="converterProspectoEmComprador(${p.id})">
-                🏆 Tornar Cliente Comprador
+                ${jaEhCliente ? '🏆 Fechou! Adicionar Novo Contrato ao Cliente' : '🏆 Tornar Cliente Comprador'}
               </button>
               <button class="btn btn-sm btn-outline" style="color:#6b7280; border-color:#d1d5db;" onclick="removerProspecto(${p.id})">
                 Excluir
@@ -1689,7 +3012,246 @@
       }).join('');
     }
 
-    // --- MÓDULO DE SORTEIOS (LINK CAIXA CONFIGURÁVEL + COLAR RÁPIDO + CRUZAMENTO) ---
+    // --- DASHBOARD DE METAS INDIVIDUAIS E CONSOLIDADAS DA EQUIPE (EXCLUSIVO ADM) ---
+    function carregarMetasPorConsultor() {
+      return JSON.parse(localStorage.getItem('gestorai_metas_consultores') || '{}');
+    }
+
+    function obterMetaDoConsultor(nomeConsultor) {
+      const mapa = carregarMetasPorConsultor();
+      const chave = Object.keys(mapa).find(k => k.toLowerCase() === nomeConsultor.toLowerCase());
+      return chave ? Number(mapa[chave]) : 150000;
+    }
+
+    function inicializarFiltrosDashboardMetas() {
+      if (!usuarioAtualEhAdm()) return;
+
+      const usuarios = carregarUsuarios();
+      const selectConsultor = document.getElementById('filtroMetaConsultor');
+      const valorAtualCons = selectConsultor.value;
+      selectConsultor.innerHTML = `<option value="TODOS">👥 Toda a Equipe (${usuarios.length} consultores — Soma das Metas)</option>` +
+        usuarios.map(u => `<option value="${u.usuario}">👤 ${u.usuario}</option>`).join('');
+      if (valorAtualCons) selectConsultor.value = valorAtualCons;
+
+      const todasPessoas = JSON.parse(localStorage.getItem('gestorai_pessoas_v2') || '[]');
+      const mesesSet = new Set();
+      const mesAtual = hojeISO(0).slice(0, 7);
+      mesesSet.add(mesAtual);
+
+      todasPessoas.forEach(p => {
+        p.contratos.forEach(c => {
+          if (c.dataPrimeira && c.dataPrimeira.length >= 7) {
+            mesesSet.add(c.dataPrimeira.slice(0, 7));
+          }
+        });
+      });
+
+      const mesesOrdenados = Array.from(mesesSet).sort((a, b) => b.localeCompare(a));
+      const nomesMeses = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+      const selectMes = document.getElementById('filtroMetaMes');
+      const valorAtualMes = selectMes.value;
+
+      selectMes.innerHTML = `<option value="TODOS">📅 Todo o Período Acumulado</option>` +
+        mesesOrdenados.map(ym => {
+          const [ano, mes] = ym.split('-');
+          const label = `${nomesMeses[Number(mes) - 1]}/${ano}`;
+          return `<option value="${ym}">${label}</option>`;
+        }).join('');
+
+      selectMes.value = valorAtualMes || 'TODOS';
+    }
+
+    function salvarMetaDinamica() {
+      const filtroConsultor = document.getElementById('filtroMetaConsultor').value || 'TODOS';
+      const val = lerMoeda(document.getElementById('inputMetaValor').value);
+      if (val <= 0) {
+        alert('Informe um valor válido para a meta.');
+        return;
+      }
+
+      const mapa = carregarMetasPorConsultor();
+      const usuarios = carregarUsuarios();
+
+      if (filtroConsultor === 'TODOS') {
+        const porConsultor = usuarios.length > 0 ? Math.round((val / usuarios.length) * 100) / 100 : val;
+        usuarios.forEach(u => {
+          mapa[u.usuario] = porConsultor;
+        });
+        localStorage.setItem('gestorai_metas_consultores', JSON.stringify(mapa));
+        renderizarDashboardMetas();
+        alert(`Meta da equipe definida em R$ ${formatarMoeda(val)} (R$ ${formatarMoeda(porConsultor)} por consultor)!`);
+      } else {
+        mapa[filtroConsultor] = val;
+        localStorage.setItem('gestorai_metas_consultores', JSON.stringify(mapa));
+        renderizarDashboardMetas();
+        alert(`Meta individual de ${filtroConsultor} salva em R$ ${formatarMoeda(val)} e acumulada na meta da equipe!`);
+      }
+    }
+
+    function renderizarDashboardMetas() {
+      if (!usuarioAtualEhAdm()) return;
+
+      const filtroMes = document.getElementById('filtroMetaMes').value || 'TODOS';
+      const filtroConsultor = document.getElementById('filtroMetaConsultor').value || 'TODOS';
+      const todosUsuarios = carregarUsuarios();
+
+      let metaAlvo = 0;
+      if (filtroConsultor === 'TODOS') {
+        metaAlvo = todosUsuarios.reduce((acc, u) => acc + obterMetaDoConsultor(u.usuario), 0);
+        document.getElementById('tituloMetaAlvoBox').innerText = '🎯 Meta Acumulada da Equipe:';
+        document.getElementById('subtituloMetaModo').innerText = 'Soma automática das metas individuais de todos os consultores (ou digite um total acima para dividir entre a equipe).';
+        document.getElementById('btnSalvarMetaDinamica').innerText = 'Dividir na Equipe';
+      } else {
+        metaAlvo = obterMetaDoConsultor(filtroConsultor);
+        document.getElementById('tituloMetaAlvoBox').innerText = `🎯 Meta Individual (${filtroConsultor}):`;
+        document.getElementById('subtituloMetaModo').innerText = `Altere o valor acima e clique em Salvar Meta Individual — o sistema acumula automaticamente na meta total da equipe.`;
+        document.getElementById('btnSalvarMetaDinamica').innerText = 'Salvar Meta Individual';
+      }
+
+      document.getElementById('labelMetaAlvoTexto').innerText = `R$ ${formatarMoeda(metaAlvo)}`;
+      document.getElementById('inputMetaValor').value = formatarMoeda(metaAlvo);
+
+      const todasPessoas = JSON.parse(localStorage.getItem('gestorai_pessoas_v2') || '[]');
+      const todosProspectos = JSON.parse(localStorage.getItem('gestorai_prospectos') || '[]');
+
+      const contratosFiltrados = [];
+      todasPessoas.forEach(p => {
+        if (filtroConsultor !== 'TODOS' && p.consultor.toLowerCase() !== filtroConsultor.toLowerCase()) return;
+        p.contratos.forEach(c => {
+          if (filtroMes !== 'TODOS' && (!c.dataPrimeira || !c.dataPrimeira.startsWith(filtroMes))) return;
+          contratosFiltrados.push({ consultor: p.consultor, contrato: c });
+        });
+      });
+
+      const prospectosFiltrados = todosProspectos.filter(pr => {
+        if (filtroConsultor !== 'TODOS' && pr.consultor.toLowerCase() !== filtroConsultor.toLowerCase()) return false;
+        if (filtroMes !== 'TODOS' && pr.dataRegistro && !pr.dataRegistro.startsWith(filtroMes)) return false;
+        return true;
+      });
+
+      const volumeTotal = contratosFiltrados.reduce((acc, item) => acc + (Number(item.contrato.valorCredito) || 0), 0);
+      const qtdContratos = contratosFiltrados.length;
+      const qtdProspectos = prospectosFiltrados.length;
+      const totalFunil = qtdContratos + qtdProspectos;
+      const taxaConversao = totalFunil > 0 ? Math.round((qtdContratos / totalFunil) * 100) : 0;
+
+      const pctMeta = metaAlvo > 0 ? Math.min(100, Math.round((volumeTotal / metaAlvo) * 100)) : 0;
+      document.getElementById('barraProgressoMeta').style.width = `${pctMeta}%`;
+      document.getElementById('metaRealizadoTxt').innerText = `R$ ${formatarMoeda(volumeTotal)}`;
+      document.getElementById('metaPercentualTxt').innerText = `${pctMeta}% atingido`;
+
+      document.getElementById('kpiVolumeVendido').innerText = `R$ ${formatarMoeda(volumeTotal)}`;
+      document.getElementById('kpiContratosFechados').innerText = qtdContratos;
+      document.getElementById('kpiProspeccoesAbertas').innerText = qtdProspectos;
+      document.getElementById('kpiTaxaConversao').innerText = `${taxaConversao}%`;
+
+      const porSegmento = {};
+      contratosFiltrados.forEach(({ contrato }) => {
+        const seg = contrato.tipoBem || 'Outros';
+        if (!porSegmento[seg]) porSegmento[seg] = { qtd: 0, valor: 0 };
+        porSegmento[seg].qtd += 1;
+        porSegmento[seg].valor += Number(contrato.valorCredito) || 0;
+      });
+
+      const segmentosOrdenados = Object.entries(porSegmento).sort((a, b) => b[1].valor - a[1].valor);
+      const coresBarras = ['#b91c1c', '#1d4ed8', '#047857', '#6d28d9', '#b45309', '#0f766e'];
+      const areaSeg = document.getElementById('graficoPorSegmentoArea');
+
+      if (segmentosOrdenados.length === 0) {
+        areaSeg.innerHTML = `<p class="sub">Nenhum contrato efetivado neste filtro.</p>`;
+      } else {
+        areaSeg.innerHTML = segmentosOrdenados.map(([seg, dados], idx) => {
+          const pct = volumeTotal > 0 ? Math.round((dados.valor / volumeTotal) * 100) : 0;
+          const cor = coresBarras[idx % coresBarras.length];
+          return `
+            <div class="chart-row">
+              <div class="chart-row-header">
+                <span>${seg} — ${dados.qtd} cota${dados.qtd > 1 ? 's' : ''}</span>
+                <span>R$ ${formatarMoeda(dados.valor)} (${pct}%)</span>
+              </div>
+              <div class="chart-bar-bg">
+                <div class="chart-bar-fill" style="width:${pct}%; background:${cor};"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const liderPorCategoria = (filtroTipos) => {
+        const mapaCons = {};
+        contratosFiltrados.forEach(({ consultor, contrato }) => {
+          if (filtroTipos.some(t => (contrato.tipoBem || '').toLowerCase().includes(t))) {
+            mapaCons[consultor] = (mapaCons[consultor] || 0) + (Number(contrato.valorCredito) || 0);
+          }
+        });
+        const top = Object.entries(mapaCons).sort((a, b) => b[1] - a[1])[0];
+        return top ? `${top[0]} (R$ ${formatarMoeda(top[1])})` : 'Sem vendas no período';
+      };
+
+      document.getElementById('destaquesPorTipoArea').innerHTML = `
+        <div class="destaque-card">
+          <span>🏠 Líder em Imóveis / Invest.</span>
+          <strong>${liderPorCategoria(['imóvel', 'imóveis'])}</strong>
+        </div>
+        <div class="destaque-card">
+          <span>🚗 Líder em Veículos / Pesados</span>
+          <strong>${liderPorCategoria(['veículo', 'pesados'])}</strong>
+        </div>
+        <div class="destaque-card">
+          <span>✨ Líder em Estética / Serviços</span>
+          <strong>${liderPorCategoria(['estética', 'serviços'])}</strong>
+        </div>
+      `;
+
+      const rankingConsultores = todosUsuarios.map(u => {
+        const nomeCons = u.usuario;
+        const metaCons = obterMetaDoConsultor(nomeCons);
+        const cDoCons = contratosFiltrados.filter(x => x.consultor.toLowerCase() === nomeCons.toLowerCase());
+        const pDoCons = prospectosFiltrados.filter(x => x.consultor.toLowerCase() === nomeCons.toLowerCase());
+        const vol = cDoCons.reduce((acc, x) => acc + (Number(x.contrato.valorCredito) || 0), 0);
+
+        const mixTipos = {};
+        cDoCons.forEach(({ contrato }) => {
+          const t = contrato.tipoBem || 'Outros';
+          mixTipos[t] = (mixTipos[t] || 0) + (Number(contrato.valorCredito) || 0);
+        });
+        const mixTexto = Object.entries(mixTipos)
+          .map(([tipo, v]) => `${tipo}: R$ ${formatarMoeda(v)}`)
+          .join(' • ');
+
+        return {
+          usuario: nomeCons,
+          meta: metaCons,
+          contratos: cDoCons.length,
+          prospectos: pDoCons.length,
+          volume: vol,
+          mixTexto
+        };
+      }).sort((a, b) => b.volume - a.volume);
+
+      const areaCons = document.getElementById('graficoPorConsultorArea');
+
+      areaCons.innerHTML = rankingConsultores.map(r => {
+        const pctIndiv = r.meta > 0 ? Math.min(100, Math.round((r.volume / r.meta) * 100)) : 0;
+        return `
+          <div class="item-box" style="margin-top:8px; padding:12px;">
+            <div class="chart-row-header">
+              <span>👤 ${r.usuario} <small style="color:var(--muted); font-weight:normal;">(Meta: R$ ${formatarMoeda(r.meta)})</small></span>
+              <span style="color:var(--primary);">R$ ${formatarMoeda(r.volume)} (${pctIndiv}%)</span>
+            </div>
+            <div class="chart-bar-bg" style="margin-bottom:6px;">
+              <div class="chart-bar-fill" style="width:${pctIndiv}%; background:var(--primary);"></div>
+            </div>
+            <div style="font-size:0.8rem; color:var(--muted); line-height:1.45;">
+              ✅ <strong>${r.contratos}</strong> contrato(s) efetivado(s) • 💬 <strong>${r.prospectos}</strong> prospecção(ões) em aberto<br>
+              ${r.mixTexto ? `📦 <strong>Mix vendido:</strong> ${r.mixTexto}` : '<em>Nenhuma venda registrada no período selecionado.</em>'}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- MÓDULO DE SORTEIOS ---
     function obterUrlLoteriaCaixa() {
       return localStorage.getItem('gestorai_url_loteria') || URL_LOTERIA_PADRAO;
     }
@@ -1745,7 +3307,16 @@
     }
 
     function carregarSorteios() {
-      return JSON.parse(localStorage.getItem('gestorai_sorteios') || '[]');
+      const todos = JSON.parse(localStorage.getItem('gestorai_sorteios') || '[]');
+      const limite12Meses = hojeISO(-365);
+      const validos = todos
+        .filter(s => !s.dataSorteio || s.dataSorteio >= limite12Meses)
+        .sort((a, b) => (b.dataSorteio || '').localeCompare(a.dataSorteio || ''));
+
+      if (validos.length !== todos.length) {
+        localStorage.setItem('gestorai_sorteios', JSON.stringify(validos));
+      }
+      return validos;
     }
 
     function calcularCotaAdemicon(numeroPremioStr, tamanhoGrupo) {
@@ -1790,8 +3361,12 @@
 
       const historico = carregarSorteios();
       historico.unshift(novoSorteio);
-      const historicoLimitado = historico.slice(0, 12);
-      localStorage.setItem('gestorai_sorteios', JSON.stringify(historicoLimitado));
+      const limite12Meses = hojeISO(-365);
+      const historico12Meses = historico
+        .filter(s => !s.dataSorteio || s.dataSorteio >= limite12Meses)
+        .sort((a, b) => (b.dataSorteio || '').localeCompare(a.dataSorteio || ''));
+
+      localStorage.setItem('gestorai_sorteios', JSON.stringify(historico12Meses));
 
       document.getElementById('sortColarTexto').value = '';
       renderizarHistoricoSorteios();
@@ -1816,11 +3391,18 @@
 
     function exibirConferenciaSorteio(sorteio) {
       const area = document.getElementById('resultadoSorteioArea');
-      const meusClientes = carregarClientesDoConsultor();
+      const minhasPessoas = carregarPessoasDoConsultor();
 
-      const analiseClientes = meusClientes.map(c => {
-        const numCota = parseInt(String(c.cota || '').replace(/\D/g, ''), 10);
-        const tamanhoGrupo = obterTotalCotasDoGrupo(c.grupo);
+      const todosContratos = [];
+      minhasPessoas.forEach(p => {
+        p.contratos.forEach(c => {
+          todosContratos.push({ pessoa: p, contrato: c });
+        });
+      });
+
+      const analiseContratos = todosContratos.map(({ pessoa, contrato }) => {
+        const numCota = parseInt(String(contrato.cota || '').replace(/\D/g, ''), 10);
+        const tamanhoGrupo = obterTotalCotasDoGrupo(contrato.grupo);
         const padLen = tamanhoGrupo >= 2000 ? 4 : 3;
         const fmtCota = n => (n !== null ? String(n).padStart(padLen, '0') : '--');
 
@@ -1828,29 +3410,29 @@
         const cotaP1 = cotasDoGrupo[0];
 
         if (!numCota || isNaN(numCota)) {
-          return { cliente: c, numCota: null, tamanhoGrupo, cotaP1, fmtCota, distanciaP1: 999999, premioBatido: null };
+          return { pessoa, contrato, numCota: null, tamanhoGrupo, cotaP1, fmtCota, distanciaP1: 999999, premioBatido: null };
         }
 
         const idxPremio = cotasDoGrupo.findIndex(cp => cp === numCota);
         const premioBatido = idxPremio !== -1 ? idxPremio + 1 : null;
         const distanciaP1 = cotaP1 !== null ? calcularDistanciaCircular(numCota, cotaP1, tamanhoGrupo) : 999999;
 
-        return { cliente: c, numCota, tamanhoGrupo, cotaP1, fmtCota, distanciaP1, premioBatido };
+        return { pessoa, contrato, numCota, tamanhoGrupo, cotaP1, fmtCota, distanciaP1, premioBatido };
       }).sort((a, b) => a.distanciaP1 - b.distanciaP1);
 
-      const clientesHTML = meusClientes.length === 0
-        ? `<p class="sub">Você ainda não possui clientes ativos cadastrados na sua carteira para cruzar com este sorteio.</p>`
-        : analiseClientes.map(item => {
+      const clientesHTML = todosContratos.length === 0
+        ? `<p class="sub">Você ainda não possui contratos ativos cadastrados na sua carteira para cruzar com este sorteio.</p>`
+        : analiseContratos.map(item => {
             if (item.numCota === null) {
               return `
                 <div class="item-box">
-                  <div class="item-title">${item.cliente.nome} (${item.cliente.grupo})</div>
-                  <div class="item-meta">Cota "${item.cliente.cota}" sem número válido para comparação.</div>
+                  <div class="item-title">${item.pessoa.nome} (Grupo ${item.contrato.grupo})</div>
+                  <div class="item-meta">Cota "${item.contrato.cota}" sem número válido para comparação.</div>
                 </div>
               `;
             }
             const isContempladoDireto = item.premioBatido !== null;
-            const isMuitoProximo = !isContempladoDireto && item.distanciaP1 <= 15;
+            const isMuitoProximo = !isContempladoDireto && item.distanciaP1 <= 20;
             let badgeHtml = `<span class="badge dark">Distância ao 1º Prêmio: ${item.distanciaP1} cota(s)</span>`;
             if (isContempladoDireto) {
               badgeHtml = `<span class="badge green">🏆 BATEU NO ${item.premioBatido}º PRÊMIO!</span>`;
@@ -1862,7 +3444,7 @@
               <div class="item-box ${isContempladoDireto ? 'match-top' : ''}">
                 ${badgeHtml}
                 <span class="badge dark">Base ${item.tamanhoGrupo.toLocaleString('pt-BR')} cotas</span>
-                <div class="item-title">${item.cliente.nome} — ${item.cliente.grupo} | Cota ${item.fmtCota(item.numCota)}</div>
+                <div class="item-title">${item.pessoa.nome} — Grupo ${item.contrato.grupo} | Cota ${item.fmtCota(item.numCota)}</div>
                 <div class="item-meta">
                   <strong>Cota Apurada 1º Prêmio neste Grupo:</strong> ${item.fmtCota(item.cotaP1)} | <strong>Diferença:</strong> ${item.distanciaP1} posição(ões) (+1/-1)<br>
                   <em>${isContempladoDireto
@@ -1885,12 +3467,12 @@
               <div class="cota-pill ${i === 0 ? 'premio1' : ''}">
                 <small>${i + 1}º Prêmio</small>
                 <strong>${num || '--'}</strong>
-                <span>${num ? 'Final ' + num.slice(-3) : ''}</span>
+                <span>${num ? 'Final ' + num.slice(-4) : ''}</span>
               </div>
             `).join('')}
           </div>
 
-          <h3 style="font-size:1rem; margin:14px 0 6px; color:var(--text);">Cruzamento Automático com Seus Clientes (${usuarioLogado})</h3>
+          <h3 style="font-size:1rem; margin:14px 0 6px; color:var(--text);">Cruzamento Automático com Seus Contratos (${usuarioLogado})</h3>
           ${clientesHTML}
         </div>
       `;
@@ -1902,7 +3484,7 @@
       const container = document.getElementById('listaHistoricoSorteios');
 
       if (historico.length === 0) {
-        container.innerHTML = `<p class="sub" style="margin-top:8px;">Nenhum sorteio registrado ainda. Preencha acima para iniciar o histórico de 12 extrações.</p>`;
+        container.innerHTML = `<p class="sub" style="margin-top:8px;">Nenhum sorteio registrado nos últimos 12 meses. Preencha acima para iniciar o histórico.</p>`;
         return;
       }
 
@@ -1930,79 +3512,138 @@
       }).join('');
     }
 
-    // --- MÓDULO COPILOTO IA (WHATSAPP & ANÚNCIOS) ---
+    // --- MÓDULO COPILOTO IA ---
     function atualizarOpcoesCopiloto() {
       const tipo = document.getElementById('copTipo').value;
       const selectCenario = document.getElementById('copCenario');
-      const rowCliente = document.getElementById('copDadosClienteRow');
+      const cascataWrapper = document.getElementById('copCascataWrapper');
       const btnWhats = document.getElementById('btnAbrirWhatsCopiloto');
 
       if (tipo === 'whatsapp') {
-        rowCliente.style.display = 'grid';
+        cascataWrapper.style.display = 'block';
         btnWhats.style.display = 'inline-block';
         selectCenario.innerHTML = `
-          <option value="followup">Retomada de Prospecção (Cliente em Negociação)</option>
+          <option value="followup">Retomada de Prospecção / Nova Cota</option>
           <option value="boleto">Envio / Lembrete Amigável de Boleto</option>
           <option value="assembleia">Aviso de Assembleia / Oportunidade de Lance</option>
           <option value="objecao_juros">Quebra de Objeção: Consórcio vs Financiamento</option>
         `;
       } else {
-        rowCliente.style.display = 'none';
+        cascataWrapper.style.display = 'none';
         btnWhats.style.display = 'none';
+        registroSelecionadoCopiloto = null;
         selectCenario.innerHTML = `
           <option value="ads_imovel">Anúncio Imóvel / Construção (Parcela Reduzida)</option>
           <option value="ads_veiculo">Anúncio Troca de Carro / Sem Juros de Banco</option>
+          <option value="ads_estetica">Anúncio Estética / Procedimentos Planejados</option>
           <option value="ads_investimento">Anúncio Alavancagem Patrimonial / Investidor</option>
         `;
       }
     }
 
-    function atualizarListaContatosCopiloto() {
+    function aoMudarBaseCopiloto() {
       if (!usuarioLogado) return;
-      const select = document.getElementById('copSelectContato');
-      const ativos = carregarClientesDoConsultor();
-      const prospectos = carregarProspectosDoConsultor();
+      const base = document.getElementById('copBaseOrigem').value;
+      const selectNomeWrapper = document.getElementById('copSelectNomeWrapper');
+      const selectNome = document.getElementById('copSelectNome');
+      const resumoBox = document.getElementById('copResumoFichaLida');
 
-      let options = `<option value="">-- Digitar manualmente abaixo --</option>`;
-      if (prospectos.length > 0) {
-        options += `<optgroup label="💬 Prospecção (Em Negociação)">` +
-          prospectos.map(p => `<option value="pros_${p.id}">${p.nome} (${p.interesse || 'Interessado'})</option>`).join('') +
-          `</optgroup>`;
+      registroSelecionadoCopiloto = null;
+      telefoneCopilotoAtual = '';
+      resumoBox.style.display = 'none';
+
+      if (!base) {
+        selectNomeWrapper.style.display = 'none';
+        selectNome.innerHTML = `<option value="">-- Escolha um nome --</option>`;
+        return;
       }
-      if (ativos.length > 0) {
-        options += `<optgroup label="✅ Clientes Ativos">` +
-          ativos.map(c => `<option value="cli_${c.id}">${c.nome} (${c.grupo} - Cota ${c.cota})</option>`).join('') +
-          `</optgroup>`;
+
+      selectNomeWrapper.style.display = 'block';
+
+      if (base === 'ativos') {
+        document.getElementById('copLabelSelectNome').innerText = '2. Selecione o Cliente Ativo';
+        const ativos = carregarPessoasDoConsultor().sort((a, b) => a.nome.localeCompare(b.nome));
+        if (ativos.length === 0) {
+          selectNome.innerHTML = `<option value="">(Nenhum cliente ativo cadastrado)</option>`;
+        } else {
+          selectNome.innerHTML = `<option value="">-- Escolha o cliente pelo nome --</option>` +
+            ativos.map(p => `<option value="${p.id}">${p.nome} (${p.contratos.length} contrato(s))</option>`).join('');
+        }
+      } else if (base === 'prospeccao') {
+        document.getElementById('copLabelSelectNome').innerText = '2. Selecione o Prospecto';
+        const prospectos = carregarProspectosDoConsultor().sort((a, b) => a.nome.localeCompare(b.nome));
+        if (prospectos.length === 0) {
+          selectNome.innerHTML = `<option value="">(Nenhum prospecto cadastrado)</option>`;
+        } else {
+          selectNome.innerHTML = `<option value="">-- Escolha o prospecto pelo nome --</option>` +
+            prospectos.map(p => `<option value="${p.id}">${p.nome}${p.interesse ? ' (' + p.interesse + ')' : ''}</option>`).join('');
+        }
       }
-      select.innerHTML = options;
     }
 
-    function preencherDadosCopiloto() {
-      const val = document.getElementById('copSelectContato').value;
+    function aoSelecionarPessoaCopiloto() {
+      const base = document.getElementById('copBaseOrigem').value;
+      const id = Number(document.getElementById('copSelectNome').value);
+      const resumoBox = document.getElementById('copResumoFichaLida');
+
+      registroSelecionadoCopiloto = null;
       telefoneCopilotoAtual = '';
-      if (!val) return;
+      resumoBox.style.display = 'none';
 
-      const [tipo, idStr] = val.split('_');
-      const id = Number(idStr);
+      if (!base || !id) return;
 
-      if (tipo === 'pros') {
+      if (base === 'ativos') {
+        const p = carregarPessoasDoConsultor().find(item => item.id === id);
+        if (!p || p.contratos.length === 0) return;
+
+        const contratoPrincipal = p.contratos.find(c => c.statusBoleto !== 'Pago') || p.contratos[0];
+        registroSelecionadoCopiloto = { tipo: 'ativos', pessoa: p, contrato: contratoPrincipal };
+        telefoneCopilotoAtual = limparDigitos(p.telefone);
+
+        const diaVenc = contratoPrincipal.dataPrimeira ? contratoPrincipal.dataPrimeira.split('-')[2] : '';
+        document.getElementById('copNome').value = p.nome;
+        document.getElementById('copObjetivo').value = `Grupo ${contratoPrincipal.grupo} - Cota ${contratoPrincipal.cota} (${contratoPrincipal.tipoBem})`;
+        document.getElementById('copValor').value = contratoPrincipal.valorParcela
+          ? formatarMoeda(contratoPrincipal.valorParcela)
+          : formatarMoeda(contratoPrincipal.valorCredito);
+        document.getElementById('copDetalhe').value = [
+          diaVenc ? `Venc. dia ${diaVenc}` : '',
+          contratoPrincipal.observacao ? contratoPrincipal.observacao : ''
+        ].filter(Boolean).join(' | ');
+
+        if (contratoPrincipal.statusBoleto !== 'Pago') {
+          document.getElementById('copCenario').value = 'boleto';
+        }
+
+        const listaCotasResumo = p.contratos.map(c =>
+          `• Grupo ${c.grupo} / Cota ${c.cota} (${c.tipoBem}) — Crédito R$ ${formatarMoeda(c.valorCredito)} | Parcela R$ ${formatarMoeda(c.valorParcela)} [${c.statusBoleto}]`
+        ).join('<br>');
+
+        resumoBox.innerHTML = `
+          <strong>📋 Ficha Cruzada (Cliente Ativo):</strong> ${p.nome} (${p.cpfFormatado || 'Sem CPF'})<br>
+          ${listaCotasResumo}<br>
+          ${contratoPrincipal.observacao ? `<strong>Obs. Contrato Principal:</strong> <em>"${contratoPrincipal.observacao}"</em>` : ''}
+        `;
+        resumoBox.style.display = 'block';
+      } else if (base === 'prospeccao') {
         const p = carregarProspectosDoConsultor().find(item => item.id === id);
-        if (p) {
-          document.getElementById('copNome').value = p.nome;
-          document.getElementById('copObjetivo').value = p.interesse || '';
-          document.getElementById('copValor').value = p.valorDesejado ? formatarMoeda(p.valorDesejado) : '';
-          telefoneCopilotoAtual = (p.telefone || '').replace(/\D/g, '');
-        }
-      } else if (tipo === 'cli') {
-        const c = carregarClientesDoConsultor().find(item => item.id === id);
-        if (c) {
-          document.getElementById('copNome').value = c.nome;
-          document.getElementById('copObjetivo').value = `${c.grupo} - Cota ${c.cota}`;
-          document.getElementById('copValor').value = c.valorParcela ? formatarMoeda(c.valorParcela) : formatarMoeda(c.valorCota);
-          const diaVenc = c.dataPrimeira ? c.dataPrimeira.split('-')[2] : '';
-          document.getElementById('copDetalhe').value = diaVenc ? `Vencimento dia ${diaVenc}` : '';
-          telefoneCopilotoAtual = (c.telefone || '').replace(/\D/g, '');
-        }
+        if (!p) return;
+        registroSelecionadoCopiloto = { tipo: 'prospeccao', dados: p };
+        telefoneCopilotoAtual = limparDigitos(p.telefone);
+
+        const ultimaNota = (p.historico && p.historico.length > 0) ? p.historico[0].texto : '';
+        document.getElementById('copNome').value = p.nome;
+        document.getElementById('copObjetivo').value = p.interesse || '';
+        document.getElementById('copValor').value = p.valorDesejado ? formatarMoeda(p.valorDesejado) : '';
+        document.getElementById('copDetalhe').value = ultimaNota;
+        document.getElementById('copCenario').value = 'followup';
+
+        resumoBox.innerHTML = `
+          <strong>💬 Ficha Cruzada (Prospecção):</strong> ${p.nome} | <strong>Interesse:</strong> ${p.interesse || '-'} | <strong>Carta:</strong> R$ ${formatarMoeda(p.valorDesejado)}<br>
+          ${p.dataContato ? `<strong>Retorno agendado:</strong> ${formatarDataBR(p.dataContato)}<br>` : ''}
+          ${ultimaNota ? `<strong>Última anotação do histórico:</strong> <em>"${ultimaNota}"</em>` : '<em>Nenhuma anotação no histórico ainda.</em>'}
+        `;
+        resumoBox.style.display = 'block';
       }
     }
 
@@ -2020,37 +3661,55 @@
 
       if (tipo === 'whatsapp') {
         if (cenario === 'followup') {
-          texto = `Olá, ${primeiroNome}! Tudo bem por aí?\n\nEstava revisando aqui o seu estudo para *${objetivo}* (${valorTxt}) e surgiu uma condição excelente nos grupos vigentes desta semana aqui na Ademicon.\n\n${detalhe ? `Lembrei do que conversamos (${detalhe}) e ` : ''}consegui simular um cenário com parcela reduzida até a contemplação que encaixa certinho no seu planejamento.\n\nPosso te mandar os números atualizados por aqui mesmo para você dar uma olhada sem compromisso?`;
+          const trechoContexto = detalhe
+            ? `\n\nInclusive, levei em conta o que conversamos anteriormente (*${detalhe}*) e já deixei tudo alinhado para facilitar o seu fechamento.`
+            : '';
+          texto = `Olá, ${primeiroNome}! Tudo bem por aí?\n\nEstava revisando aqui o seu planejamento para *${objetivo}* no valor de *${valorTxt}* e temos uma oportunidade muito boa nos grupos vigentes desta semana aqui na Ademicon Olímpia.${trechoContexto}\n\nConsigo te enviar agora a simulação atualizada com parcela reduzida até a contemplação. Podemos falar rapidinho por aqui?`;
         } else if (cenario === 'boleto') {
-          texto = `Olá, ${primeiroNome}! Tudo bem?\n\nPassando apenas para te lembrar com antecedência sobre a parcela deste mês referente à sua cota (${objetivo})${valor ? ` no valor de *${valorTxt}*` : ''}${detalhe ? ` (${detalhe})` : ''}.\n\nManter o pagamento em dia garante sua participação ativa nos sorteios da Loteria Federal e nas ofertas de lance desta assembleia!\n\nQualquer dúvida ou se precisar da 2ª via do boleto, é só me chamar aqui.`;
+          let infoExtraCliente = '';
+          if (registroSelecionadoCopiloto && registroSelecionadoCopiloto.tipo === 'ativos') {
+            const c = registroSelecionadoCopiloto.contrato;
+            const diaVenc = c.dataPrimeira ? c.dataPrimeira.split('-')[2] : '';
+            infoExtraCliente = `\n• *Cota:* Grupo ${c.grupo} — Cota ${c.cota}\n• *Parcela (${c.tipoParcela}):* R$ ${formatarMoeda(c.valorParcela)}${diaVenc ? `\n• *Vencimento:* dia ${diaVenc}` : ''}`;
+          } else {
+            infoExtraCliente = `\n• *Referência:* ${objetivo}${valor ? `\n• *Valor:* ${valorTxt}` : ''}${detalhe ? `\n• *Info:* ${detalhe}` : ''}`;
+          }
+          texto = `Olá, ${primeiroNome}! Tudo bem?\n\nPassando apenas para te lembrar com antecedência sobre o boleto deste mês da sua cota na Ademicon:${infoExtraCliente}\n\nManter o pagamento em dia garante sua participação ativa nos sorteios da Loteria Federal e nas ofertas de lance desta assembleia!\n\nSe precisar que eu te encaminhe a 2ª via por aqui, é só me avisar.`;
         } else if (cenario === 'assembleia') {
-          texto = `Olá, ${primeiroNome}! Tudo bem?\n\nPassando para avisar que o calendário da próxima assembleia do seu grupo (${objetivo}) já está aberto para registro de lances!\n\n${detalhe ? `Observação: ${detalhe}.\n\n` : ''}Se você estiver pensando em acelerar a sua contemplação este mês (seja com recurso próprio ou lance embutido da própria carta), me avise agora que eu já calculo o percentual estratégico e registro o lance para você no sistema.`;
+          const obsContrato = (registroSelecionadoCopiloto && registroSelecionadoCopiloto.tipo === 'ativos' && registroSelecionadoCopiloto.contrato.observacao)
+            ? `\n\nLembrando das condições da sua cota (*${registroSelecionadoCopiloto.contrato.observacao}*), esse pode ser um ótimo momento para avaliarmos o lance.`
+            : (detalhe ? `\n\nObservação: ${detalhe}.` : '');
+          texto = `Olá, ${primeiroNome}! Tudo bem?\n\nPassando para avisar que o calendário da próxima assembleia do seu grupo (*${objetivo}*) já está aberto para registro de lances (lembrando que o prazo vai até 1 dia antes da assembleia às 17h)!${obsContrato}\n\nSe quiser ofertar lance este mês (recurso próprio ou lance embutido da própria carta), me avise agora que eu já calculo e registro para você no sistema.`;
         } else if (cenario === 'objecao_juros') {
-          texto = `Olá, ${primeiroNome}! Entendo perfeitamente o seu ponto.\n\nA grande diferença do consórcio planejado na Ademicon para o financiamento bancário é que, no financiamento, você acaba pagando praticamente *dois bens* por conta dos juros compostos.\n\nNo plano de *${objetivo}* (${valorTxt}), você não paga juros, pode usar a *parcela reduzida* até ser contemplado e ainda tem flexibilidade para usar lance embutido ou FGTS (no caso de imóvel).${detalhe ? ` (${detalhe})` : ''}\n\nQuer que eu te mostre lado a lado a economia real no seu bolso?`;
+          texto = `Olá, ${primeiroNome}! Entendo perfeitamente o seu ponto.\n\nA grande diferença do consórcio planejado na Ademicon para o financiamento bancário é que, no financiamento, você acaba pagando praticamente *dois bens* por conta dos juros compostos.\n\nNo plano de *${objetivo}* (${valorTxt}), você não paga juros, pode usar a *parcela reduzida* até ser contemplado e ainda tem flexibilidade para usar lance embutido ou FGTS (no caso de imóvel).${detalhe ? `\n\nConsiderando o seu cenário (${detalhe}), a economia no seu bolso fica ainda maior.` : ''}\n\nQuer que eu te mostre esse comparativo lado a lado?`;
         }
       } else {
         if (cenario === 'ads_imovel') {
-          texto = `🏡 SAIA DO ALUGUEL OU CONSTRUA SEM PAGAR JUROS ABUSIVOS DE BANCO!\n\nPlaneje a compra da sua casa, terreno ou construção (${valorTxt}) com parcelas reduzidas até a contemplação na Ademicon.\n\n✅ Sem juros e sem entrada obrigatória\n✅ Possibilidade de usar seu FGTS\n✅ Poder de compra à vista na hora de negociar o imóvel\n${detalhe ? `✅ ${detalhe}\n` : ''}\n👇 Clique em "Saiba Mais" e receba uma simulação personalizada agora mesmo no WhatsApp!`;
+          texto = `🏡 SAIA DO ALUGUEL OU CONSTRUA SEM PAGAR JUROS ABUSIVOS DE BANCO!\n\nPlaneje a compra da sua casa, terreno ou construção (${valorTxt}) com parcelas reduzidas até a contemplação na Ademicon Olímpia.\n\n✅ Sem juros e sem entrada obrigatória\n✅ Possibilidade de usar seu FGTS\n✅ Poder de compra à vista na hora de negociar o imóvel\n${detalhe ? `✅ ${detalhe}\n` : ''}\n👇 Clique em "Saiba Mais" e receba uma simulação personalizada agora mesmo no WhatsApp!`;
         } else if (cenario === 'ads_veiculo') {
           texto = `🚗 TROQUE DE CARRO DE FORMA INTELIGENTE E SEM ENTRADA!\n\nChega de perder dinheiro com taxas altas de financiamento. Conquiste seu veículo (${valorTxt}) com planejamento, transparência e parcelas que cabem no seu orçamento.\n\n✅ Parcela reduzida até a contemplação\n✅ Possibilidade de usar parte da própria carta como lance\n✅ Escolha o carro novo ou seminovo que quiser\n${detalhe ? `✅ ${detalhe}\n` : ''}\n📲 Toque no botão abaixo e peça sua simulação gratuita!`;
+        } else if (cenario === 'ads_estetica') {
+          texto = `✨ REALIZE SEU PROCEDIMENTO ESTÉTICO OU DE SAÚDE COM PLANEJAMENTO E SEM JUROS!\n\nConquiste o valor de ${valorTxt} com parcelas leves que cabem no seu mês na Ademicon Olímpia.\n\n✅ Sem juros abusivos de cartão ou empréstimo\n✅ Liberdade para escolher o médico ou clínica de sua preferência\n✅ Parcela reduzida até a contemplação\n${detalhe ? `✅ ${detalhe}\n` : ''}\n📲 Clique abaixo e receba uma simulação discreta e personalizada no WhatsApp!`;
         } else if (cenario === 'ads_investimento') {
-          texto = `📈 ALAVANCAGEM PATRIMONIAL: MULTIPLIQUE SEU PATRIMÔNIO COM CONSÓRCIO!\n\nDescubra como investidores estão usando cartas de crédito (${valorTxt}) para construir renda com imóveis ou ampliar capital sem descapitalizar o caixa.\n\n✅ Custo administrativo muito abaixo de qualquer linha de crédito\n✅ Estratégia de lance embutido para acelerar a contemplação\n✅ Gestão consultiva completa do início à entrega do crédito\n${detalhe ? `✅ ${detalhe}\n` : ''}\n👇 Fale com um especialista e receba um estudo de viabilidade!`;
+          texto = `📈 ALAVANCAGEM PATRIMONIAL: MULTIPLIQUE SEU PATRIMÔNIO COM CONSÓRCIO!\n\nDescubra como investidores de Olímpia e região estão usando cartas de crédito (${valorTxt}) para construir renda com imóveis ou ampliar capital sem descapitalizar o caixa.\n\n✅ Custo administrativo muito abaixo de qualquer linha de crédito\n✅ Estratégia de lance embutido para acelerar a contemplação\n✅ Gestão consultiva completa do início à entrega do crédito\n${detalhe ? `✅ ${detalhe}\n` : ''}\n👇 Fale com um especialista e receba um estudo de viabilidade!`;
         }
       }
 
-      document.getElementById('textoGeradoCopiloto').innerText = texto;
-      document.getElementById('areaResultadoCopiloto').style.display = 'block';
+      const area = document.getElementById('areaResultadoCopiloto');
+      const campoTexto = document.getElementById('textoGeradoCopiloto');
+      campoTexto.value = texto;
+      area.style.display = 'block';
     }
 
     function copiarTextoCopiloto() {
-      const texto = document.getElementById('textoGeradoCopiloto').innerText;
+      const texto = document.getElementById('textoGeradoCopiloto').value;
       navigator.clipboard.writeText(texto).then(() => {
         alert('Texto copiado! Agora é só colar no WhatsApp ou no Gerenciador de Anúncios.');
       });
     }
 
     function abrirWhatsAppCopiloto() {
-      const texto = encodeURIComponent(document.getElementById('textoGeradoCopiloto').innerText);
+      const texto = encodeURIComponent(document.getElementById('textoGeradoCopiloto').value);
       let fone = telefoneCopilotoAtual;
       if (fone && !fone.startsWith('55')) {
         fone = '55' + fone;
@@ -2059,7 +3718,7 @@
       window.open(url, '_blank');
     }
 
-    // --- POP-UP DE LEMBRETES (PROSPECÇÃO HOJE/AMANHÃ + ADIAR 1 DIA + BOLETOS EM 3 DIAS) ---
+    // --- POP-UP DE LEMBRETES ---
     function verificarLembretes(forcarAbertura = false) {
       if (!usuarioLogado) return;
       document.getElementById('modalConsultorNome').innerText = usuarioLogado;
@@ -2076,19 +3735,26 @@
         diasAlvo.push({ dia: Number(iso.split('-')[2]), offset: i, dataBR: formatarDataBR(iso) });
       }
 
-      const meusClientes = carregarClientesDoConsultor();
+      const minhasPessoas = carregarPessoasDoConsultor();
       const boletosAlertar = [];
-      meusClientes.forEach(c => {
-        if (c.statusBoleto !== 'Pago' && c.dataPrimeira) {
-          const diaVenc = Number(c.dataPrimeira.split('-')[2]);
-          const match = diasAlvo.find(d => d.dia === diaVenc);
-          if (match) {
-            boletosAlertar.push({ cliente: c, offset: match.offset, dataBR: match.dataBR });
+      minhasPessoas.forEach(p => {
+        p.contratos.forEach(c => {
+          if (c.statusBoleto !== 'Pago' && c.dataPrimeira) {
+            const diaVenc = Number(c.dataPrimeira.split('-')[2]);
+            const match = diasAlvo.find(d => d.dia === diaVenc);
+            if (match) {
+              boletosAlertar.push({ pessoa: p, contrato: c, offset: match.offset, dataBR: match.dataBR });
+            }
           }
-        }
+        });
       });
 
-      const totalAvisos = contatosAlertar.length + boletosAlertar.length;
+      const diaHoje = Number(hoje.split('-')[2]);
+      const diaAmanha = Number(amanha.split('-')[2]);
+      const grupos = carregarGrupos();
+      const assembleiasAlertar = grupos.filter(g => g.diaAssembleia && (Number(g.diaAssembleia) === diaHoje || Number(g.diaAssembleia) === diaAmanha));
+
+      const totalAvisos = contatosAlertar.length + boletosAlertar.length + assembleiasAlertar.length;
       document.getElementById('badgeAvisos').innerText = totalAvisos;
 
       if (totalAvisos === 0 && !forcarAbertura) {
@@ -2097,6 +3763,21 @@
       }
 
       let html = '';
+
+      if (assembleiasAlertar.length > 0) {
+        html += `<div class="alerta-secao">
+          <h4>⏰ Calendário de Assembleias & Corte de Lance (17h)</h4>
+          ${assembleiasAlertar.map(g => {
+            const ehAmanha = Number(g.diaAssembleia) === diaAmanha;
+            return `
+              <div class="alerta-item assembleia">
+                <strong>[${ehAmanha ? 'HOJE ATÉ ÀS 17H: CORTE DE LANCE' : 'ASSEMBLEIA HOJE'}] Grupo ${g.codigo} (${g.segmento})</strong><br>
+                <span>Assembleia todo dia <strong>${g.diaAssembleia}</strong>. ${ehAmanha ? 'Prazo final para registrar lances dos clientes encerra hoje às 17h!' : 'Dia de assembleia e apuração da Loteria Federal.'}</span>
+              </div>
+            `;
+          }).join('')}
+        </div>`;
+      }
 
       if (contatosAlertar.length > 0) {
         html += `<div class="alerta-secao">
@@ -2127,9 +3808,9 @@
             const quando = item.offset === 0 ? 'Vence HOJE' : (item.offset === 1 ? 'Vence AMANHÃ' : `Vence em ${item.offset} dias`);
             return `
               <div class="alerta-item boleto">
-                <strong>[${quando} - ${item.dataBR}] ${item.cliente.nome}</strong><br>
-                Grupo: ${item.cliente.grupo} | Cota: ${item.cliente.cota}<br>
-                Crédito: R$ ${formatarMoeda(item.cliente.valorCota)} | Parcela: <strong>R$ ${formatarMoeda(item.cliente.valorParcela)}</strong>
+                <strong>[${quando} - ${item.dataBR}] ${item.pessoa.nome}</strong><br>
+                Grupo ${item.contrato.grupo} • Cota ${item.contrato.cota} (${item.contrato.tipoBem})<br>
+                Crédito: R$ ${formatarMoeda(item.contrato.valorCredito)} | Parcela: <strong>R$ ${formatarMoeda(item.contrato.valorParcela)}</strong>
               </div>
             `;
           }).join('')}
@@ -2137,7 +3818,7 @@
       }
 
       if (totalAvisos === 0 && forcarAbertura) {
-        html = `<p class="sub">Nenhum contato agendado para hoje/amanhã e nenhum boleto pendente vencendo nos próximos 3 dias.</p>`;
+        html = `<p class="sub">Nenhum contato agendado, nenhuma assembleia próxima e nenhum boleto pendente vencendo nos próximos 3 dias.</p>`;
       }
 
       document.getElementById('conteudoModalLembretes').innerHTML = html;
@@ -2154,6 +3835,10 @@
       document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
       document.getElementById(idTela).classList.add('active');
       botaoClicado.classList.add('active');
+      if (idTela === 'tela-metas' && usuarioAtualEhAdm()) {
+        inicializarFiltrosDashboardMetas();
+        renderizarDashboardMetas();
+      }
     }
 
     function trocarSubAbaClientes(qual) {
@@ -2166,8 +3851,8 @@
       document.getElementById(`view-${qual}`).classList.add('active');
     }
 
-    // Verifica se já existe sessão ativa ao carregar a página
     window.addEventListener('DOMContentLoaded', () => {
+      aplicarPreferenciasVisuais();
       carregarUsuarios();
       const sessaoSalva = sessionStorage.getItem('gestorai_sessao');
       if (sessaoSalva) {
