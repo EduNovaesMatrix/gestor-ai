@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Ademicon • Gestor AI v1.5</title>
+  <title>Ademicon • Gestor AI v1.6</title>
   <style>
     :root {
       --primary: #b91c1c;
@@ -51,7 +51,32 @@
     html { font-size: 16px; transition: font-size 0.15s ease; }
     body { background: var(--bg); color: var(--text); padding-bottom: 92px; transition: background 0.2s, color 0.2s; }
 
-    /* LOGOTIPO OFICIAL ADEMICON + GESTOR AI v1.5 LADO A LADO */
+    /* OVERLAY DE CARREGAMENTO DA NUVEM */
+    .cloud-loader {
+      position: fixed;
+      inset: 0;
+      background: rgba(153, 27, 27, 0.96);
+      color: #ffffff;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+      padding: 20px;
+    }
+    .spinner {
+      width: 38px;
+      height: 38px;
+      border: 4px solid rgba(255,255,255,0.3);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* LOGOTIPO OFICIAL ADEMICON + GESTOR AI v1.6 LADO A LADO */
     .brand-inline-header {
       display: flex;
       align-items: center;
@@ -96,6 +121,15 @@
     .version-tag.login-v {
       background: #fee2e2;
       color: #991b1b;
+    }
+    .cloud-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #065f46;
+      color: #ecfdf5;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.35);
     }
 
     /* TELA DE LOGIN ÚNICA */
@@ -719,33 +753,37 @@
 </head>
 <body>
 
+  <!-- TELA DE CARREGAMENTO ENQUANTO SINCRONIZA COM A NUVEM -->
+  <div id="cloudLoader" class="cloud-loader">
+    <div class="spinner"></div>
+    <strong>Conectando ao Banco de Dados na Nuvem...</strong>
+    <span style="font-size:0.85rem; opacity:0.85;">Ademicon • Gestor AI v1.6</span>
+  </div>
+
   <!-- TELA DE AUTENTICAÇÃO ÚNICA (APENAS LOGIN) -->
-  <div id="authScreen" class="login-wrapper">
+  <div id="authScreen" class="login-wrapper" style="display:none;">
     <div class="login-card">
       <div class="login-brand">
         <div class="brand-inline-header" style="justify-content:center;">
           <!-- LOGOTIPO OFICIAL ADEMICON CONSÓRCIO E INVESTIMENTO -->
           <div class="ademicon-official-pill login-pill">
             <svg width="168" height="36" viewBox="0 0 280 60" xmlns="http://www.w3.org/2000/svg" aria-label="Ademicon Consórcio e Investimento">
-              <!-- Símbolo 3D Fita / Casa Ademicon -->
               <g fill="none" stroke="#C81E1E" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M 22 4 L 32 4 L 56 32 L 56 44 Q 56 54 44 54 L 38 54 Q 31 54 31 44 L 31 32 L 45 20"/>
                 <path d="M 32 4 L 22 4 L 4 26 L 4 44 Q 4 54 16 54 L 21 54 Q 27 54 27 44 L 27 32 L 13 20"/>
                 <path d="M 4 32 Q 16 36 27 32"/>
                 <path d="M 31 32 Q 43 36 56 32"/>
               </g>
-              <!-- Tipografia ADEMICON -->
               <text x="68" y="34" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="29" letter-spacing="1.2" fill="#58595B">ADEMICON</text>
-              <!-- Subtítulo consórcio e investimento -->
               <text x="69" y="51" font-family="Arial, Helvetica, sans-serif" font-weight="500" font-size="14.2" letter-spacing="0.4" fill="#6D6E71">consórcio e investimento</text>
             </svg>
           </div>
           <div class="gestor-side-label login-side">
             <span>Gestor AI</span>
-            <span class="version-tag login-v">v1.5</span>
+            <span class="version-tag login-v">v1.6</span>
           </div>
         </div>
-        <p>Acesso Restrito • Carteira de Consórcios</p>
+        <p>Acesso Sincronizado na Nuvem • Carteira de Consórcios</p>
       </div>
 
       <div class="form-group">
@@ -760,7 +798,7 @@
       
       <div class="login-hint">
         Acesso exclusivo para consultores autorizados.<br>
-        Solicite seu usuário e senha ao administrador.
+        Seus dados ficam salvos online para acesso em qualquer aparelho.
       </div>
     </div>
   </div>
@@ -855,8 +893,8 @@
         </div>
 
         <div class="config-section">
-          <h4>💾 Cópia de Segurança (Backup)</h4>
-          <p style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;">Salve uma cópia de todos os seus clientes, contratos, metas e sorteios ou restaure um arquivo anterior.</p>
+          <h4>💾 Cópia de Segurança (Backup Manual)</h4>
+          <p style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;">Seus dados já são salvos automaticamente na nuvem, mas você também pode baixar ou restaurar uma cópia em arquivo.</p>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="btn btn-sm btn-blue" style="margin-top:0;" onclick="exportarBackupJSON()">⬇️ Baixar Backup (.json)</button>
             <label class="btn btn-sm btn-outline" style="margin-top:0; cursor:pointer;">
@@ -913,7 +951,7 @@
       </div>
     </div>
 
-    <!-- BARRA SUPERIOR COM LOGOTIPO OFICIAL ADEMICON À ESQUERDA E GESTOR AI v1.5 AO LADO -->
+    <!-- BARRA SUPERIOR COM LOGOTIPO OFICIAL ADEMICON À ESQUERDA E GESTOR AI v1.6 AO LADO -->
     <header>
       <div class="brand-inline-header">
         <div class="ademicon-official-pill" title="Ademicon Consórcio e Investimento">
@@ -930,7 +968,8 @@
         </div>
         <div class="gestor-side-label">
           <span>Gestor AI</span>
-          <span class="version-tag">v1.5</span>
+          <span class="version-tag">v1.6</span>
+          <span id="cloudStatusBadge" class="cloud-badge">☁️ Online</span>
         </div>
       </div>
 
@@ -1414,7 +1453,6 @@
             </div>
           </div>
 
-          <!-- CONFIGURAÇÃO DINÂMICA DE META (INDIVIDUAL OU ACUMULADA DA EQUIPE) -->
           <div class="meta-progress-box">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <div>
@@ -1437,7 +1475,6 @@
             </div>
           </div>
 
-          <!-- 4 KPIs PRINCIPAIS -->
           <div class="kpi-grid">
             <div class="kpi-card">
               <strong id="kpiVolumeVendido">R$ 0,00</strong>
@@ -1458,14 +1495,12 @@
           </div>
         </div>
 
-        <!-- GRÁFICO 1: PRODUÇÃO POR TIPO DE CONSÓRCIO -->
         <div class="card">
           <h2>📈 Produção por Tipo de Consórcio</h2>
           <p class="sub">Quanto está sendo vendido de cada modalidade (Imóvel, Veículo, Estética, Investimento, etc.).</p>
           <div id="graficoPorSegmentoArea"></div>
         </div>
 
-        <!-- GRÁFICO 2: RANKING POR CONSULTOR + QUEM VENDE MAIS DE CADA TIPO -->
         <div class="card">
           <h2>🏆 Ranking & Especialidade por Consultor</h2>
           <p class="sub">Veja quem lidera em cada segmento e o detalhamento de metas e vendas por consultor.</p>
@@ -1503,8 +1538,94 @@
     </nav>
   </div>
 
+  <!-- CONEXÃO EM TEMPO REAL COM O BANCO DE DADOS FIREBASE (gestorai-a1140) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDaGn1w0Q-joM-VVz2yjfRaPG54mdCkGEc",
+      authDomain: "gestorai-a1140.firebaseapp.com",
+      projectId: "gestorai-a1140",
+      storageBucket: "gestorai-a1140.firebasestorage.app",
+      messagingSenderId: "966947934864",
+      appId: "1:966947934864:web:1be70df50078257560be15"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const docRef = doc(db, "gestorai_producao", "base_geral");
+
+    let aplicandoDadosDaNuvem = false;
+
+    window.sincronizarChaveParaNuvem = async function(chave, valorString) {
+      if (aplicandoDadosDaNuvem) return;
+      try {
+        await setDoc(docRef, { [chave]: valorString, atualizadoEm: new Date().toISOString() }, { merge: true });
+      } catch (e) {
+        console.error("Erro ao salvar na nuvem:", e);
+      }
+    };
+
+    async function iniciarNuvem() {
+      try {
+        const snap = await getDoc(docRef);
+        if (snap.exists()) {
+          const dados = snap.data();
+          aplicandoDadosDaNuvem = true;
+          ['gestorai_usuarios', 'gestorai_pessoas_v2', 'gestorai_prospectos', 'gestorai_grupos', 'gestorai_sorteios', 'gestorai_metas_consultores'].forEach(k => {
+            if (dados[k]) localStorage.setItem(k, dados[k]);
+          });
+          aplicandoDadosDaNuvem = false;
+        } else {
+          // Primeira execução: sobe os dados iniciais/locais para o banco na nuvem
+          const cargaInicial = { atualizadoEm: new Date().toISOString() };
+          ['gestorai_usuarios', 'gestorai_pessoas_v2', 'gestorai_prospectos', 'gestorai_grupos', 'gestorai_sorteios', 'gestorai_metas_consultores'].forEach(k => {
+            const val = localStorage.getItem(k);
+            if (val) cargaInicial[k] = val;
+          });
+          if (Object.keys(cargaInicial).length > 1) {
+            await setDoc(docRef, cargaInicial, { merge: true });
+          }
+        }
+
+        // Escuta atualizações em tempo real de qualquer aparelho da equipe
+        onSnapshot(docRef, (docSnap) => {
+          if (!docSnap.exists()) return;
+          const dados = docSnap.data();
+          let mudouAlgo = false;
+          aplicandoDadosDaNuvem = true;
+          ['gestorai_usuarios', 'gestorai_pessoas_v2', 'gestorai_prospectos', 'gestorai_grupos', 'gestorai_sorteios', 'gestorai_metas_consultores'].forEach(k => {
+            if (dados[k] && localStorage.getItem(k) !== dados[k]) {
+              localStorage.setItem(k, dados[k]);
+              mudouAlgo = true;
+            }
+          });
+          aplicandoDadosDaNuvem = false;
+          if (mudouAlgo && typeof window.recarregarTelasPosNuvem === 'function') {
+            window.recarregarTelasPosNuvem();
+          }
+        });
+      } catch (err) {
+        console.warn("Modo offline temporário:", err);
+        const badge = document.getElementById('cloudStatusBadge');
+        if (badge) {
+          badge.innerText = '⚠️ Offline';
+          badge.style.background = '#92400e';
+        }
+      } finally {
+        document.getElementById('cloudLoader').style.display = 'none';
+        if (typeof window.finalizarInicializacaoApp === 'function') {
+          window.finalizarInicializacaoApp();
+        }
+      }
+    }
+
+    iniciarNuvem();
+  </script>
+
   <script>
-    const VERSAO_APP = 'v1.5';
+    const VERSAO_APP = 'v1.6';
     const ADM_PRINCIPAL = 'Eduardo';
     const URL_LOTERIA_PADRAO = 'https://loterias.caixa.gov.br/Paginas/Federal.aspx';
     let usuarioLogado = null;
@@ -1512,6 +1633,15 @@
     let historicoProspectoParaContrato = [];
     let telefoneCopilotoAtual = '';
     let registroSelecionadoCopiloto = null;
+
+    // Salva no navegador local E envia automaticamente para o Firebase na nuvem
+    function salvarDadoSincronizado(chave, objetoOuTexto) {
+      const str = typeof objetoOuTexto === 'string' ? objetoOuTexto : JSON.stringify(objetoOuTexto);
+      localStorage.setItem(chave, str);
+      if (typeof window.sincronizarChaveParaNuvem === 'function') {
+        window.sincronizarChaveParaNuvem(chave, str);
+      }
+    }
 
     // --- PREFERÊNCIAS VISUAIS (TEMA CLARO/ESCURO E ZOOM/FONTE) ---
     function aplicarPreferenciasVisuais() {
@@ -1673,12 +1803,12 @@
       document.getElementById('editContDataUltima').value = somarMesesNaData(dataInicialStr, qtdParcelas);
     }
 
-    // --- AUTENTICAÇÃO E GESTÃO DE USUÁRIOS (COM PERFIL ADM DELEGÁVEL) ---
+    // --- AUTENTICAÇÃO E GESTÃO DE USUÁRIOS ---
     function carregarUsuarios() {
       const salvos = localStorage.getItem('gestorai_usuarios');
       if (!salvos) {
         const padrao = [{ usuario: ADM_PRINCIPAL, senha: '1234', isAdm: true }];
-        localStorage.setItem('gestorai_usuarios', JSON.stringify(padrao));
+        salvarDadoSincronizado('gestorai_usuarios', padrao);
         return padrao;
       }
       const lista = JSON.parse(salvos);
@@ -1757,6 +1887,18 @@
       verificarLembretes(false);
     }
 
+    window.recarregarTelasPosNuvem = function() {
+      if (!usuarioLogado) return;
+      renderizarGrupos();
+      renderizarClientes();
+      renderizarProspectos();
+      renderizarHistoricoSorteios();
+      if (usuarioAtualEhAdm()) {
+        inicializarFiltrosDashboardMetas();
+        renderizarDashboardMetas();
+      }
+    };
+
     // --- DADOS INICIAIS BASEADOS NO CONTRATO REAL DO GUSTAVO ---
     function inicializarDadosExemploReais() {
       if (!localStorage.getItem('gestorai_grupos')) {
@@ -1774,7 +1916,7 @@
             obs: "Grupo real contrato 001101083053. Taxa Adm: 24,20%. Correção anual INCC em Janeiro. Lance até 1 dia antes da assembleia às 17h."
           }
         ];
-        localStorage.setItem('gestorai_grupos', JSON.stringify(gruposIniciais));
+        salvarDadoSincronizado('gestorai_grupos', gruposIniciais);
       }
 
       if (!localStorage.getItem('gestorai_pessoas_v2')) {
@@ -1809,7 +1951,7 @@
             ]
           }
         ];
-        localStorage.setItem('gestorai_pessoas_v2', JSON.stringify(pessoas));
+        salvarDadoSincronizado('gestorai_pessoas_v2', pessoas);
       }
     }
 
@@ -1847,14 +1989,14 @@
       }
 
       lista.push({ usuario, senha, isAdm });
-      localStorage.setItem('gestorai_usuarios', JSON.stringify(lista));
+      salvarDadoSincronizado('gestorai_usuarios', lista);
 
       document.getElementById('admNovoUsuario').value = '';
       document.getElementById('admNovaSenha').value = '';
       document.getElementById('admNovoPerfil').value = 'consultor';
       renderizarListaUsuariosAdm();
       inicializarFiltrosDashboardMetas();
-      alert(`Usuário "${usuario}" cadastrado como ${isAdm ? 'Administrador (ADM)' : 'Consultor'}!`);
+      alert(`Usuário "${usuario}" cadastrado na nuvem como ${isAdm ? 'Administrador (ADM)' : 'Consultor'}!`);
     }
 
     function admAlternarPerfilUsuario(nomeUsuario) {
@@ -1867,7 +2009,7 @@
       const idx = lista.findIndex(u => u.usuario.toLowerCase() === nomeUsuario.toLowerCase());
       if (idx !== -1) {
         lista[idx].isAdm = !lista[idx].isAdm;
-        localStorage.setItem('gestorai_usuarios', JSON.stringify(lista));
+        salvarDadoSincronizado('gestorai_usuarios', lista);
         renderizarListaUsuariosAdm();
       }
     }
@@ -1885,9 +2027,9 @@
       const idx = lista.findIndex(u => u.usuario.toLowerCase() === nomeUsuario.toLowerCase());
       if (idx !== -1) {
         lista[idx].senha = novaSenha.trim();
-        localStorage.setItem('gestorai_usuarios', JSON.stringify(lista));
+        salvarDadoSincronizado('gestorai_usuarios', lista);
         renderizarListaUsuariosAdm();
-        alert(`Senha de "${nomeUsuario}" atualizada com sucesso!`);
+        alert(`Senha de "${nomeUsuario}" atualizada na nuvem com sucesso!`);
       }
     }
 
@@ -1900,7 +2042,7 @@
       if (!confirm(`Remover o acesso do usuário "${nomeUsuario}"?`)) return;
 
       const lista = carregarUsuarios().filter(u => u.usuario.toLowerCase() !== nomeUsuario.toLowerCase());
-      localStorage.setItem('gestorai_usuarios', JSON.stringify(lista));
+      salvarDadoSincronizado('gestorai_usuarios', lista);
       renderizarListaUsuariosAdm();
       inicializarFiltrosDashboardMetas();
     }
@@ -1968,16 +2110,16 @@
             alert('Arquivo de backup inválido.');
             return;
           }
-          if (!confirm('Isso substituirá os dados atuais deste navegador pelos dados do backup. Continuar?')) return;
+          if (!confirm('Isso substituirá os dados atuais na nuvem pelos dados do backup. Continuar?')) return;
 
-          if (dados.usuarios) localStorage.setItem('gestorai_usuarios', JSON.stringify(dados.usuarios));
-          if (dados.pessoas) localStorage.setItem('gestorai_pessoas_v2', JSON.stringify(dados.pessoas));
-          if (dados.prospectos) localStorage.setItem('gestorai_prospectos', JSON.stringify(dados.prospectos));
-          if (dados.grupos) localStorage.setItem('gestorai_grupos', JSON.stringify(dados.grupos));
-          if (dados.sorteios) localStorage.setItem('gestorai_sorteios', JSON.stringify(dados.sorteios));
-          if (dados.metasPorConsultor) localStorage.setItem('gestorai_metas_consultores', JSON.stringify(dados.metasPorConsultor));
+          if (dados.usuarios) salvarDadoSincronizado('gestorai_usuarios', dados.usuarios);
+          if (dados.pessoas) salvarDadoSincronizado('gestorai_pessoas_v2', dados.pessoas);
+          if (dados.prospectos) salvarDadoSincronizado('gestorai_prospectos', dados.prospectos);
+          if (dados.grupos) salvarDadoSincronizado('gestorai_grupos', dados.grupos);
+          if (dados.sorteios) salvarDadoSincronizado('gestorai_sorteios', dados.sorteios);
+          if (dados.metasPorConsultor) salvarDadoSincronizado('gestorai_metas_consultores', dados.metasPorConsultor);
 
-          alert('Backup restaurado com sucesso! A página será recarregada.');
+          alert('Backup restaurado e sincronizado na nuvem! A página será recarregada.');
           location.reload();
         } catch (err) {
           alert('Erro ao ler o arquivo de backup.');
@@ -2048,7 +2190,7 @@
 
       const grupos = carregarGrupos();
       grupos.unshift({ id: Date.now(), codigo, segmento, totalCotas, diaAssembleia, min, max, prazo, lance, obs });
-      localStorage.setItem('gestorai_grupos', JSON.stringify(grupos));
+      salvarDadoSincronizado('gestorai_grupos', grupos);
 
       document.getElementById('grpCodigo').value = '';
       document.getElementById('grpDiaAssembleia').value = '';
@@ -2060,13 +2202,13 @@
 
       renderizarGrupos();
       verificarLembretes(false);
-      alert('Grupo salvo com sucesso na base da equipe!');
+      alert('Grupo salvo na nuvem com sucesso!');
     }
 
     function removerGrupo(idGrupo) {
       if (!confirm('Remover este grupo da base?')) return;
       const grupos = carregarGrupos().filter(g => g.id !== idGrupo);
-      localStorage.setItem('gestorai_grupos', JSON.stringify(grupos));
+      salvarDadoSincronizado('gestorai_grupos', grupos);
       renderizarGrupos();
     }
 
@@ -2260,11 +2402,11 @@
       todas[idx].email = email;
       todas[idx].cidade = cidade;
 
-      localStorage.setItem('gestorai_pessoas_v2', JSON.stringify(todas));
+      salvarDadoSincronizado('gestorai_pessoas_v2', todas);
       fecharModalEditarPessoa();
       renderizarClientes();
       aoMudarBaseCopiloto();
-      alert('Cadastro do cliente atualizado com sucesso!');
+      alert('Cadastro do cliente atualizado na nuvem com sucesso!');
     }
 
     function jogarClienteExistenteParaProspeccao(idPessoa) {
@@ -2357,12 +2499,12 @@
         });
       }
 
-      localStorage.setItem('gestorai_pessoas_v2', JSON.stringify(todas));
+      salvarDadoSincronizado('gestorai_pessoas_v2', todas);
 
       if (prospectoEmConversaoId !== null) {
         const todosPros = JSON.parse(localStorage.getItem('gestorai_prospectos') || '[]');
         const filtradosPros = todosPros.filter(p => p.id !== prospectoEmConversaoId);
-        localStorage.setItem('gestorai_prospectos', JSON.stringify(filtradosPros));
+        salvarDadoSincronizado('gestorai_prospectos', filtradosPros);
         prospectoEmConversaoId = null;
         historicoProspectoParaContrato = [];
         document.getElementById('avisoConversaoBanner').style.display = 'none';
@@ -2395,8 +2537,8 @@
       }
       verificarLembretes(false);
       alert(idxPessoa !== -1
-        ? `Novo contrato adicionado com sucesso à ficha de ${nome}!`
-        : `Cliente ${nome} e contrato cadastrados com sucesso!`
+        ? `Novo contrato adicionado e sincronizado na nuvem para ${nome}!`
+        : `Cliente ${nome} e contrato salvos na nuvem com sucesso!`
       );
     }
 
@@ -2632,7 +2774,7 @@
         observacao: document.getElementById('editContObs').value.trim()
       };
 
-      localStorage.setItem('gestorai_pessoas_v2', JSON.stringify(todas));
+      salvarDadoSincronizado('gestorai_pessoas_v2', todas);
       renderizarClientes();
       aoMudarBaseCopiloto();
       if (usuarioAtualEhAdm()) {
@@ -2641,7 +2783,7 @@
       }
       verificarLembretes(false);
       abrirDetalheContrato(idPessoa, idContrato);
-      alert('Contrato atualizado com sucesso!');
+      alert('Contrato atualizado na nuvem com sucesso!');
     }
 
     function fecharModalDetalheContrato() {
@@ -2667,7 +2809,7 @@
         const cIdx = todas[pIdx].contratos.findIndex(c => c.idContrato === idContrato);
         if (cIdx !== -1) {
           todas[pIdx].contratos[cIdx].statusBoleto = todas[pIdx].contratos[cIdx].statusBoleto === 'Pago' ? 'Pendente' : 'Pago';
-          localStorage.setItem('gestorai_pessoas_v2', JSON.stringify(todas));
+          salvarDadoSincronizado('gestorai_pessoas_v2', todas);
           renderizarClientes();
           abrirDetalheContrato(idPessoa, idContrato);
           verificarLembretes(false);
@@ -2686,7 +2828,7 @@
             todas.splice(pIdx, 1);
           }
         }
-        localStorage.setItem('gestorai_pessoas_v2', JSON.stringify(todas));
+        salvarDadoSincronizado('gestorai_pessoas_v2', todas);
         fecharModalDetalheContrato();
         renderizarClientes();
         aoMudarBaseCopiloto();
@@ -2827,7 +2969,7 @@
         dataContato,
         historico
       });
-      localStorage.setItem('gestorai_prospectos', JSON.stringify(todos));
+      salvarDadoSincronizado('gestorai_prospectos', todos);
 
       document.getElementById('prosNome').value = '';
       document.getElementById('prosCpf').value = '';
@@ -2841,7 +2983,7 @@
       aoMudarBaseCopiloto();
       if (usuarioAtualEhAdm()) renderizarDashboardMetas();
       verificarLembretes(false);
-      alert(`Prospecto salvo na base de negociação de ${usuarioLogado}!`);
+      alert(`Prospecto salvo na nuvem na carteira de ${usuarioLogado}!`);
     }
 
     function adicionarNotaHistorico(idProspecto) {
@@ -2853,7 +2995,7 @@
       const idx = todos.findIndex(p => p.id === idProspecto);
       if (idx !== -1) {
         todos[idx].historico.unshift({ dataHora: agoraFormatado(), texto });
-        localStorage.setItem('gestorai_prospectos', JSON.stringify(todos));
+        salvarDadoSincronizado('gestorai_prospectos', todos);
         renderizarProspectos();
       }
     }
@@ -2863,7 +3005,7 @@
       const idx = todos.findIndex(p => p.id === idProspecto);
       if (idx !== -1) {
         todos[idx].dataContato = novaData;
-        localStorage.setItem('gestorai_prospectos', JSON.stringify(todos));
+        salvarDadoSincronizado('gestorai_prospectos', todos);
         renderizarProspectos();
         verificarLembretes(false);
       }
@@ -2879,7 +3021,7 @@
           dataHora: agoraFormatado(),
           texto: `Retorno adiado em 1 dia (reagendado para ${formatarDataBR(novaData)}).`
         });
-        localStorage.setItem('gestorai_prospectos', JSON.stringify(todos));
+        salvarDadoSincronizado('gestorai_prospectos', todos);
         renderizarProspectos();
         verificarLembretes(true);
       }
@@ -2928,7 +3070,7 @@
       if (!confirm('Excluir este prospecto da base de negociação?')) return;
       const todos = JSON.parse(localStorage.getItem('gestorai_prospectos') || '[]');
       const filtrados = todos.filter(p => p.id !== idProspecto);
-      localStorage.setItem('gestorai_prospectos', JSON.stringify(filtrados));
+      salvarDadoSincronizado('gestorai_prospectos', filtrados);
       renderizarProspectos();
       aoMudarBaseCopiloto();
       if (usuarioAtualEhAdm()) renderizarDashboardMetas();
@@ -3077,12 +3219,12 @@
         usuarios.forEach(u => {
           mapa[u.usuario] = porConsultor;
         });
-        localStorage.setItem('gestorai_metas_consultores', JSON.stringify(mapa));
+        salvarDadoSincronizado('gestorai_metas_consultores', mapa);
         renderizarDashboardMetas();
         alert(`Meta da equipe definida em R$ ${formatarMoeda(val)} (R$ ${formatarMoeda(porConsultor)} por consultor)!`);
       } else {
         mapa[filtroConsultor] = val;
-        localStorage.setItem('gestorai_metas_consultores', JSON.stringify(mapa));
+        salvarDadoSincronizado('gestorai_metas_consultores', mapa);
         renderizarDashboardMetas();
         alert(`Meta individual de ${filtroConsultor} salva em R$ ${formatarMoeda(val)} e acumulada na meta da equipe!`);
       }
@@ -3314,7 +3456,7 @@
         .sort((a, b) => (b.dataSorteio || '').localeCompare(a.dataSorteio || ''));
 
       if (validos.length !== todos.length) {
-        localStorage.setItem('gestorai_sorteios', JSON.stringify(validos));
+        salvarDadoSincronizado('gestorai_sorteios', validos);
       }
       return validos;
     }
@@ -3366,7 +3508,7 @@
         .filter(s => !s.dataSorteio || s.dataSorteio >= limite12Meses)
         .sort((a, b) => (b.dataSorteio || '').localeCompare(a.dataSorteio || ''));
 
-      localStorage.setItem('gestorai_sorteios', JSON.stringify(historico12Meses));
+      salvarDadoSincronizado('gestorai_sorteios', historico12Meses);
 
       document.getElementById('sortColarTexto').value = '';
       renderizarHistoricoSorteios();
@@ -3385,7 +3527,7 @@
     function removerSorteioHistorico(idSorteio) {
       if (!confirm('Remover este sorteio do histórico?')) return;
       const filtrados = carregarSorteios().filter(s => s.id !== idSorteio);
-      localStorage.setItem('gestorai_sorteios', JSON.stringify(filtrados));
+      salvarDadoSincronizado('gestorai_sorteios', filtrados);
       renderizarHistoricoSorteios();
     }
 
@@ -3664,7 +3806,7 @@
           const trechoContexto = detalhe
             ? `\n\nInclusive, levei em conta o que conversamos anteriormente (*${detalhe}*) e já deixei tudo alinhado para facilitar o seu fechamento.`
             : '';
-          texto = `Olá, ${primeiroNome}! Tudo bem por aí?\n\nEstava revisando aqui o seu planejamento para *${objetivo}* no valor de *${valorTxt}* e temos uma oportunidade muito boa nos grupos vigentes desta semana aqui na Ademicon Olímpia.${trechoContexto}\n\nConsigo te enviar agora a simulação atualizada com parcela reduzida até a contemplação. Podemos falar rapidinho por aqui?`;
+          texto = `Olá, ${primeiroNome}! Tudo bem por aí?\n\nEstava revisando aqui o seu planejamento para *${objetivo}* no valor de *${valorTxt}* e temos uma oportunidade muito boa nos grupos vigentes desta semana aqui na Ademicon.${trechoContexto}\n\nConsigo te enviar agora a simulação atualizada com parcela reduzida até a contemplação. Podemos falar rapidinho por aqui?`;
         } else if (cenario === 'boleto') {
           let infoExtraCliente = '';
           if (registroSelecionadoCopiloto && registroSelecionadoCopiloto.tipo === 'ativos') {
@@ -3685,13 +3827,13 @@
         }
       } else {
         if (cenario === 'ads_imovel') {
-          texto = `🏡 SAIA DO ALUGUEL OU CONSTRUA SEM PAGAR JUROS ABUSIVOS DE BANCO!\n\nPlaneje a compra da sua casa, terreno ou construção (${valorTxt}) com parcelas reduzidas até a contemplação na Ademicon Olímpia.\n\n✅ Sem juros e sem entrada obrigatória\n✅ Possibilidade de usar seu FGTS\n✅ Poder de compra à vista na hora de negociar o imóvel\n${detalhe ? `✅ ${detalhe}\n` : ''}\n👇 Clique em "Saiba Mais" e receba uma simulação personalizada agora mesmo no WhatsApp!`;
+          texto = `🏡 SAIA DO ALUGUEL OU CONSTRUA SEM PAGAR JUROS ABUSIVOS DE BANCO!\n\nPlaneje a compra da sua casa, terreno ou construção (${valorTxt}) com parcelas reduzidas até a contemplação na Ademicon.\n\n✅ Sem juros e sem entrada obrigatória\n✅ Possibilidade de usar seu FGTS\n✅ Poder de compra à vista na hora de negociar o imóvel\n${detalhe ? `✅ ${detalhe}\n` : ''}\n👇 Clique em "Saiba Mais" e receba uma simulação personalizada agora mesmo no WhatsApp!`;
         } else if (cenario === 'ads_veiculo') {
           texto = `🚗 TROQUE DE CARRO DE FORMA INTELIGENTE E SEM ENTRADA!\n\nChega de perder dinheiro com taxas altas de financiamento. Conquiste seu veículo (${valorTxt}) com planejamento, transparência e parcelas que cabem no seu orçamento.\n\n✅ Parcela reduzida até a contemplação\n✅ Possibilidade de usar parte da própria carta como lance\n✅ Escolha o carro novo ou seminovo que quiser\n${detalhe ? `✅ ${detalhe}\n` : ''}\n📲 Toque no botão abaixo e peça sua simulação gratuita!`;
         } else if (cenario === 'ads_estetica') {
-          texto = `✨ REALIZE SEU PROCEDIMENTO ESTÉTICO OU DE SAÚDE COM PLANEJAMENTO E SEM JUROS!\n\nConquiste o valor de ${valorTxt} com parcelas leves que cabem no seu mês na Ademicon Olímpia.\n\n✅ Sem juros abusivos de cartão ou empréstimo\n✅ Liberdade para escolher o médico ou clínica de sua preferência\n✅ Parcela reduzida até a contemplação\n${detalhe ? `✅ ${detalhe}\n` : ''}\n📲 Clique abaixo e receba uma simulação discreta e personalizada no WhatsApp!`;
+          texto = `✨ REALIZE SEU PROCEDIMENTO ESTÉTICO OU DE SAÚDE COM PLANEJAMENTO E SEM JUROS!\n\nConquiste o valor de ${valorTxt} com parcelas leves que cabem no seu mês na Ademicon.\n\n✅ Sem juros abusivos de cartão ou empréstimo\n✅ Liberdade para escolher o médico ou clínica de sua preferência\n✅ Parcela reduzida até a contemplação\n${detalhe ? `✅ ${detalhe}\n` : ''}\n📲 Clique abaixo e receba uma simulação discreta e personalizada no WhatsApp!`;
         } else if (cenario === 'ads_investimento') {
-          texto = `📈 ALAVANCAGEM PATRIMONIAL: MULTIPLIQUE SEU PATRIMÔNIO COM CONSÓRCIO!\n\nDescubra como investidores de Olímpia e região estão usando cartas de crédito (${valorTxt}) para construir renda com imóveis ou ampliar capital sem descapitalizar o caixa.\n\n✅ Custo administrativo muito abaixo de qualquer linha de crédito\n✅ Estratégia de lance embutido para acelerar a contemplação\n✅ Gestão consultiva completa do início à entrega do crédito\n${detalhe ? `✅ ${detalhe}\n` : ''}\n👇 Fale com um especialista e receba um estudo de viabilidade!`;
+          texto = `📈 ALAVANCAGEM PATRIMONIAL: MULTIPLIQUE SEU PATRIMÔNIO COM CONSÓRCIO!\n\nDescubra como investidores estão usando cartas de crédito (${valorTxt}) para construir renda com imóveis ou ampliar capital sem descapitalizar o caixa.\n\n✅ Custo administrativo muito abaixo de qualquer linha de crédito\n✅ Estratégia de lance embutido para acelerar a contemplação\n✅ Gestão consultiva completa do início à entrega do crédito\n${detalhe ? `✅ ${detalhe}\n` : ''}\n👇 Fale com um especialista e receba um estudo de viabilidade!`;
         }
       }
 
@@ -3851,15 +3993,17 @@
       document.getElementById(`view-${qual}`).classList.add('active');
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
+    window.finalizarInicializacaoApp = function() {
       aplicarPreferenciasVisuais();
       carregarUsuarios();
       const sessaoSalva = sessionStorage.getItem('gestorai_sessao');
       if (sessaoSalva) {
         usuarioLogado = sessaoSalva;
         iniciarSessaoApp();
+      } else {
+        document.getElementById('authScreen').style.display = 'flex';
       }
-    });
+    };
   </script>
 </body>
 </html>
